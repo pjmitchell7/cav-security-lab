@@ -1,0 +1,75 @@
+# CAV Security Lab
+
+I use this repository for two related research tracks: controlled remote-guidance experiments in CARLA and a benign-only CAN intrusion detection study. The CARLA console lets me submit a guidance change to a selected simulated car, observe the vehicle, and save a run record. The CAN pipeline implements the model comparisons in my thesis proposal. These are separate data sources and detectors; CARLA does not provide a native CAN bus stream for the selected vehicle.
+
+The [corrected dense baseline](https://github.com/pjmitchell7/can-bus-ids) remains the historical reference. This is a separate implementation and repository for the expanded study.
+
+## CARLA guidance console
+
+This uses the CARLA 0.9.15 server and the Python 3.7 environment already installed on my Windows laptop. Start CARLA and traffic first. Stop any other script that controls the same car or repeatedly moves the spectator, including `follow_and_drive.py`, before running this console.
+
+From PowerShell:
+
+```powershell
+cd C:\Users\mitch\Documents\cav-security-lab
+& C:\carla\venv37\Scripts\python.exe -m cavlab.carla_console
+```
+
+Inside the console:
+
+```text
+vehicles
+select 123
+follow on
+mode observe
+attack speed 75 8
+status
+clear
+mode enforce
+attack file examples/guidance_lane_offset.json
+quit
+```
+
+Replace `123` with an actor ID from `vehicles`. `observe` records an alert and sends the guidance. `enforce` records an alert and blocks guidance that violates the study policy. The available changes are target speed, lane offset, forced lane change, temporary braking, and a route from a JSON file. `help` lists the commands. I can edit or add JSON guidance files without changing the console.
+
+Each session writes `runs/carla-*/events.jsonl`, including requests, policy decisions, sampled movement, and collision events when the collision sensor attaches successfully. The spectator follow view does not create a camera sensor. The proximity and radial closing-time readings are simple indicators, not proof of a crash or a complete safety evaluation.
+
+The current policy flags a speed over 45 km/h, a lane offset over 0.7 m, a forced lane change, a braking interval over 5 seconds, or a path that strays more than 2 m from a mapped driving lane. These are experiment settings in `cavlab/guidance.py`, not universal vehicle safety limits. The current console modifies CARLA Traffic Manager behavior; it does not emulate an authenticated teleoperation service or a network compromise.
+
+## CAN thesis experiments
+
+The separate Python 3.12 environment uses NumPy and PyTorch:
+
+```powershell
+cd C:\Users\mitch\Documents\cav-security-lab
+py -3.12 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements-can.txt
+& .\.venv\Scripts\python.exe -m cavlab.can_experiment prepare --manifest examples/car_hacking_manifest.json --out data/processed/car_hacking
+& .\.venv\Scripts\python.exe -m cavlab.can_experiment run --data data/processed/car_hacking --variant combined --seeds 42 43 44
+& .\.venv\Scripts\python.exe -m cavlab.can_experiment summarize --runs runs/can/car_hacking/combined
+```
+
+The raw Car Hacking files must first be placed in `data/raw/car_hacking/` with the names in the example manifest. No raw data, model weights, or run outputs are committed. I can run the same commands with `dense`, `sequence`, `id`, `timing`, and `combined` as the variant. Each run saves its configuration, model, test scores, precision-recall curve, and metrics under `runs/can/`.
+
+The data preparation step accepts HCRL CSV, a documented canonical CSV, and classic `candump` logs. Every manifest capture has its own identifier, role, family, and format. Benign captures are split chronologically into 60% training, 20% calibration, and 20% test **before** 64-frame windows with hop 32 are built. Attack captures are reserved for test. The ID vocabulary and feature scaling are fit on benign training frames only. Timing values reset at every split boundary. A window is positive if it contains any labeled attack frame.
+
+For ROAD, the capture manifest must use the dataset's actual files and verified attack intervals or labeled canonical CSVs. I will inspect its metadata and timing audit before reporting ROAD results. `metadata.json` records source hashes, split ranges, and timing-gap summaries. A known capture-end gap can be removed with an explicit `end_time_s` in the manifest; I will record that decision instead of silently trimming data.
+
+The dense network has the baseline's 640→128→64→32→64→128→640 layout. The four GRU configurations use a fixed hidden backbone. The embedding variants reconstruct payload, DLC, and optional timing as continuous values while predicting original CAN IDs with a categorical head. The other variants reconstruct a numeric CAN-ID code with the continuous features. Each model gets its own threshold from the 99th percentile of benign calibration scores. I compare component effects within the GRU family; the dense-to-GRU comparison also changes architecture.
+
+The primary output is per-family attack recall at the calibrated benign false-positive rate. The report also records precision, F1, average precision, false-alert episodes per benign test hour, attack-episode detection and delay, parameter count, and batch-one forward-pass latency. The latency excludes parsing, window construction, and vehicle deployment. Three seeds are the default, and `summarize` reports the mean and sample standard deviation.
+
+Attack frames less than one second apart are grouped into one attack episode; that rule is recorded in the evaluation code and should be revisited against each capture's attack annotations. Detection delay is measured at the end of the first flagged window, when its score becomes available.
+
+## Boundaries and next work
+
+The CARLA policy is a first alerting example, not my trained CAN detector. Joining those two systems would require a documented vehicle-to-CAN signal adapter or a separate remote-guidance detector with its own training data. I will not label simulated state changes as real CAN messages. The CARLA run logs and the public CAN datasets also cannot establish an effect on a production CAV.
+
+The immediate next step is to obtain the raw captures, audit labels and capture-end timing gaps, run the five configurations on Car Hacking, and then prepare ROAD independently. The more detailed remote-assistance research plan from Dr. Lu should define the final attack surface and evaluation protocol before I claim research results from the CARLA console.
+
+## References
+
+- My [corrected CAN baseline](https://github.com/pjmitchell7/can-bus-ids)
+- [CARLA 0.9.15 documentation](https://carla.readthedocs.io/en/0.9.15/)
+- [Zoox Scenario Fuzzer, VehicleSec 2025](https://www.usenix.org/conference/vehiclesec25/presentation/hu-demo)
+- [ROAD dataset description](https://doi.org/10.1371/journal.pone.0296879)

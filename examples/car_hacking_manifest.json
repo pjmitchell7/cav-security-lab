@@ -1,0 +1,10 @@
+{
+  "dataset": "car_hacking",
+  "captures": [
+    {"id": "normal", "path": "../data/raw/car_hacking/train_normal.csv", "format": "hcrl", "role": "benign", "family": "normal"},
+    {"id": "dos", "path": "../data/raw/car_hacking/DoS_dataset.csv", "format": "hcrl", "role": "attack", "family": "DoS"},
+    {"id": "fuzzy", "path": "../data/raw/car_hacking/Fuzzy_dataset.csv", "format": "hcrl", "role": "attack", "family": "Fuzzy"},
+    {"id": "gear", "path": "../data/raw/car_hacking/gear_dataset.csv", "format": "hcrl", "role": "attack", "family": "Gear"},
+    {"id": "rpm", "path": "../data/raw/car_hacking/RPM_dataset.csv", "format": "hcrl", "role": "attack", "family": "RPM"}
+  ]
+}

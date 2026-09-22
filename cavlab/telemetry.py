@@ -31,18 +31,20 @@ def proximity(ego, actors):
 def sample(world, ego):
     position = ego.get_location()
     velocity = ego.get_velocity()
-    waypoint = world.get_map().get_waypoint(position, project_to_road=False)
+    waypoint = world.get_map().get_waypoint(position, project_to_road=True)
     road_gap = None
+    road_lane = False
     if waypoint is not None:
         center = waypoint.transform.location
         road_gap = math.hypot(position.x - center.x, position.y - center.y)
+        road_lane = road_gap <= waypoint.lane_width / 2 + 0.75
     nearby = proximity(ego, world.get_actors().filter("vehicle.*"))
     return {
         "sim_time_s": round(world.get_snapshot().timestamp.elapsed_seconds, 3),
         "actor_id": ego.id,
         "x": round(position.x, 3), "y": round(position.y, 3), "z": round(position.z, 3),
         "speed_kmh": round(3.6 * math.sqrt(velocity.x ** 2 + velocity.y ** 2 + velocity.z ** 2), 3),
-        "road_lane": waypoint is not None,
+        "road_lane": road_lane,
         "lane_center_gap_m": round(road_gap, 3) if road_gap is not None else None,
         "nearest_vehicle": nearby,
     }

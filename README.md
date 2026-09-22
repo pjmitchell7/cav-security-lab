@@ -57,6 +57,8 @@ For ROAD, the capture manifest must use the dataset's actual files and verified 
 
 The dense network has the baseline's 640→128→64→32→64→128→640 layout. The four GRU configurations use a fixed hidden backbone. The embedding variants reconstruct payload, DLC, and optional timing as continuous values while predicting original CAN IDs with a categorical head. The other variants reconstruct a numeric CAN-ID code with the continuous features. Each model gets its own threshold from the 99th percentile of benign calibration scores. I compare component effects within the GRU family; the dense-to-GRU comparison also changes architecture.
 
+The current embedding runs weight categorical ID loss by 0.2 relative to continuous reconstruction loss. I will keep that value fixed across the two embedding configurations and record any later change as a separate experiment.
+
 The primary output is per-family attack recall at the calibrated benign false-positive rate. The report also records precision, F1, average precision, false-alert episodes per benign test hour, attack-episode detection and delay, parameter count, and batch-one forward-pass latency. The latency excludes parsing, window construction, and vehicle deployment. Three seeds are the default, and `summarize` reports the mean and sample standard deviation.
 
 Attack frames less than one second apart are grouped into one attack episode; that rule is recorded in the evaluation code and should be revisited against each capture's attack annotations. Detection delay is measured at the end of the first flagged window, when its score becomes available.

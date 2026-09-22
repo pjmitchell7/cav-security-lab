@@ -20,12 +20,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Session:
-    def __init__(self, host, port, tm_port, follow=False):
+    def __init__(self, host, port, tm_port, follow=False, output=print):
         self.client = carla.Client(host, port)
         self.client.set_timeout(8.0)
         self.world = self.client.get_world()
         self.tm = self.client.get_trafficmanager(tm_port)
         self.tm_port = tm_port
+        self.output = output
         self.spectator = self.world.get_spectator()
         self.original_view = self.spectator.get_transform()
         self.follow = follow
@@ -60,10 +61,10 @@ class Session:
     def vehicles(self):
         actors = sorted(self.world.get_actors().filter("vehicle.*"), key=lambda a: a.id)
         if not actors:
-            print("No vehicles found. Start CARLA traffic before selecting a car.")
+            self.output("No vehicles found. Start CARLA traffic before selecting a car.")
         for actor in actors:
             speed = actor.get_velocity().length() * 3.6
-            print("{:>6}  {:<44} {:>5.1f} km/h".format(actor.id, actor.type_id, speed))
+            self.output("{:>6}  {:<44} {:>5.1f} km/h".format(actor.id, actor.type_id, speed))
 
     def select(self, actor_id):
         actor = self.world.get_actor(int(actor_id))
@@ -85,7 +86,7 @@ class Session:
                 self.collision_sensor.listen(self._collision)
             self.record("select", {"actor_id": actor.id, "type": actor.type_id,
                                    "collision_sensor": self.collision_sensor is not None})
-        print("Selected {} ({}).".format(actor.id, actor.type_id))
+        self.output("Selected {} ({}).".format(actor.id, actor.type_id))
 
     def _collision(self, event):
         if self.stopping.is_set():
@@ -94,7 +95,7 @@ class Session:
         self.record("collision", {"actor_id": self.actor.id if self.actor else None,
                                   "other_actor_id": other.id if other else None,
                                   "frame": event.frame})
-        print("\nCOLLISION recorded. Details saved to the run log.")
+        self.output("COLLISION recorded. Details saved to the run log.")
 
     def _path_gap(self, points):
         road_map = self.world.get_map()
@@ -121,10 +122,10 @@ class Session:
                                              "policy_reasons": reasons, "mode": self.mode,
                                              "sim_time_s": sim_time})
             if reasons:
-                print("ALERT: " + "; ".join(reasons))
+                self.output("ALERT: " + "; ".join(reasons))
                 self.record("guidance_alert", {"actor_id": self.actor.id, "reasons": reasons})
             if reasons and self.mode == "enforce":
-                print("Guidance blocked. The selected vehicle keeps its current behavior.")
+                self.output("Guidance blocked. The selected vehicle keeps its current behavior.")
                 self.record("guidance_blocked", {"actor_id": self.actor.id})
                 return
             self.clear()
@@ -147,7 +148,7 @@ class Session:
             self.record("guidance_applied", {"actor_id": self.actor.id,
                                              "guidance": guidance.as_dict(),
                                              "sim_time_s": sim_time})
-            print("Applied {} guidance for this simulation trial.".format(guidance.kind))
+            self.output("Applied {} guidance for this simulation trial.".format(guidance.kind))
 
     def clear(self):
         with self.lock:
@@ -228,17 +229,17 @@ class Session:
                 self.last_alert[reason] = now
                 self.record("risk_alert", {"actor_id": row["actor_id"], "reason": reason,
                                            "sim_time_s": row["sim_time_s"]})
-                print("\nRISK: {}".format(reason))
+                self.output("RISK: {}".format(reason))
 
     def status(self):
         with self.lock:
-            print("Mode: {} | Selected: {} | Follow: {} | Active: {}".format(
+            self.output("Mode: {} | Selected: {} | Follow: {} | Active: {}".format(
                 self.mode, self.actor.id if self.actor else "none",
                 "on" if self.follow else "off",
                 self.active.kind if self.active else "none"))
             if self.last_sample:
-                print(json.dumps(self.last_sample, indent=2))
-            print("Run log: {}".format(self.run_dir))
+                self.output(json.dumps(self.last_sample, indent=2))
+            self.output("Run log: {}".format(self.run_dir))
 
     def close(self):
         self.stopping.set()

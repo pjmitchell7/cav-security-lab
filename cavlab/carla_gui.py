@@ -1,0 +1,670 @@
+"""Desktop control panel for local CARLA guidance experiments."""
+
+from __future__ import annotations
+
+import json
+import shlex
+import threading
+import time
+import tkinter as tk
+from concurrent.futures import ThreadPoolExecutor
+from tkinter import ttk
+
+from .carla_console import Session, parse_attack
+from .guidance import Guidance
+
+
+COLORS = {
+    "background": "#15090d",
+    "surface": "#211015",
+    "card": "#29141a",
+    "raised": "#351820",
+    "border": "#542631",
+    "text": "#f5e9ec",
+    "muted": "#b5969e",
+    "red": "#ff4968",
+    "red_dark": "#8d263d",
+    "green": "#8ee0b4",
+    "amber": "#f4c978",
+}
+
+
+class CarlaPanel:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("CAVLAB  /  SIM CONTROL")
+        self.root.geometry("1080x760")
+        self.root.minsize(900, 660)
+        self.root.configure(bg=COLORS["background"])
+        try:
+            self.root.attributes("-alpha", 0.95)
+        except tk.TclError:
+            pass
+
+        self.executor = ThreadPoolExecutor(max_workers=1)
+        self.session = None
+        self.busy = False
+        self.log_offset = 0
+        self.collision_count = 0
+        self.last_risk_shown = {}
+        self.vehicle_ids = {}
+        self.follow_var = tk.BooleanVar(value=True)
+        self.mode_var = tk.StringVar(value="observe")
+        self.connection_var = tk.StringVar(value="CONNECTING TO CARLA")
+        self.vehicle_var = tk.StringVar()
+        self.speed_var = tk.StringVar(value="35")
+        self.offset_var = tk.StringVar(value="0.5")
+        self.duration_var = tk.StringVar(value="8")
+        self.brake_var = tk.StringVar(value="2")
+        self.metric_speed = tk.StringVar(value="--.- km/h")
+        self.metric_nearest = tk.StringVar(value="No vehicle selected")
+        self.metric_lane = tk.StringVar(value="Awaiting telemetry")
+        self.metric_position = tk.StringVar(value="X --   Y --")
+        self.collision_var = tk.StringVar(value="0")
+        self.selected_var = tk.StringVar(value="No target selected")
+        self.active_var = tk.StringVar(value="No guidance active")
+        self.run_var = tk.StringVar(value="Run log will appear here")
+
+        self._style()
+        self._build()
+        self.root.protocol("WM_DELETE_WINDOW", self.close)
+        self.root.after(120, self.connect)
+        self.root.after(350, self._poll)
+
+    def _style(self):
+        style = ttk.Style(self.root)
+        style.theme_use("clam")
+        style.configure(
+            "Cav.TCombobox",
+            fieldbackground=COLORS["raised"],
+            background=COLORS["raised"],
+            foreground=COLORS["text"],
+            arrowcolor=COLORS["red"],
+            bordercolor=COLORS["border"],
+            lightcolor=COLORS["border"],
+            darkcolor=COLORS["border"],
+            padding=8,
+        )
+        style.map(
+            "Cav.TCombobox",
+            fieldbackground=[("readonly", COLORS["raised"])],
+            foreground=[("readonly", COLORS["text"])],
+            selectbackground=[("readonly", COLORS["raised"])],
+            selectforeground=[("readonly", COLORS["text"])],
+        )
+
+    def _label(self, parent, text, color=None, size=10, bold=False, font="Segoe UI"):
+        return tk.Label(
+            parent,
+            text=text,
+            bg=parent.cget("bg"),
+            fg=color or COLORS["text"],
+            font=(font, size, "bold" if bold else "normal"),
+            anchor="w",
+        )
+
+    def _button(self, parent, text, command, primary=False, compact=False):
+        color = COLORS["red_dark"] if primary else COLORS["raised"]
+        return tk.Button(
+            parent,
+            text=text,
+            command=command,
+            bg=color,
+            fg=COLORS["text"],
+            activebackground=COLORS["red"],
+            activeforeground=COLORS["background"],
+            disabledforeground="#806972",
+            font=("Segoe UI", 9 if compact else 10, "bold"),
+            relief="flat",
+            bd=0,
+            padx=10 if compact else 14,
+            pady=7 if compact else 10,
+            cursor="hand2",
+            highlightthickness=1,
+            highlightbackground=COLORS["border"],
+            highlightcolor=COLORS["red"],
+        )
+
+    def _card(self, parent, title, subtitle=None):
+        frame = tk.Frame(
+            parent,
+            bg=COLORS["surface"],
+            highlightthickness=1,
+            highlightbackground=COLORS["border"],
+        )
+        frame.columnconfigure(0, weight=1)
+        heading = tk.Frame(frame, bg=COLORS["surface"])
+        heading.grid(row=0, column=0, sticky="ew", padx=16, pady=(13, 5))
+        self._label(heading, title.upper(), COLORS["red"], 9, True, "Consolas").pack(anchor="w")
+        if subtitle:
+            self._label(heading, subtitle, COLORS["muted"], 9).pack(anchor="w", pady=(4, 0))
+        return frame, 1
+
+    def _build(self):
+        self.root.grid_columnconfigure(0, weight=1)
+        self.root.grid_rowconfigure(1, weight=1)
+
+        header = tk.Frame(self.root, bg=COLORS["surface"], height=76)
+        header.grid(row=0, column=0, sticky="ew")
+        header.grid_propagate(False)
+        header.grid_columnconfigure(0, weight=1)
+        title_area = tk.Frame(header, bg=COLORS["surface"])
+        title_area.grid(row=0, column=0, sticky="w", padx=22, pady=13)
+        self._label(title_area, "CAVLAB  //  SIM CONTROL", COLORS["text"], 17, True, "Consolas").pack(anchor="w")
+        self._label(title_area, "REMOTE GUIDANCE LAB  ·  LOCAL SIMULATION", COLORS["muted"], 8, True, "Consolas").pack(anchor="w", pady=(3, 0))
+        right = tk.Frame(header, bg=COLORS["surface"])
+        right.grid(row=0, column=1, sticky="e", padx=20)
+        self.connection_led = tk.Label(right, text="●", bg=COLORS["surface"], fg=COLORS["amber"], font=("Segoe UI", 13))
+        self.connection_led.pack(side="left", padx=(0, 7))
+        self._label(right, "SIM LINK", COLORS["muted"], 8, True, "Consolas").pack(side="left")
+        self.connection_label = self._label(right, self.connection_var.get(), COLORS["amber"], 9, True, "Consolas")
+        self.connection_label.pack(side="left", padx=(10, 0))
+        self._button(right, "RETRY LINK", self.connect, compact=True).pack(side="left", padx=(14, 0))
+
+        main = tk.Frame(self.root, bg=COLORS["background"])
+        main.grid(row=1, column=0, sticky="nsew", padx=16, pady=14)
+        main.grid_columnconfigure(0, minsize=390, weight=4)
+        main.grid_columnconfigure(1, minsize=430, weight=6)
+        main.grid_rowconfigure(0, weight=1)
+        left = tk.Frame(main, bg=COLORS["background"])
+        left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
+        left.grid_columnconfigure(0, weight=1)
+        right_col = tk.Frame(main, bg=COLORS["background"])
+        right_col.grid(row=0, column=1, sticky="nsew", padx=(8, 0))
+        right_col.grid_columnconfigure(0, weight=1)
+        right_col.grid_rowconfigure(1, weight=1)
+
+        target, row = self._card(left, "Vehicle target", "Pick an actor ID, then watch the camera lock onto it.")
+        target.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        target_body = tk.Frame(target, bg=COLORS["surface"])
+        target_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
+        target_body.grid_columnconfigure(0, weight=1)
+        self.vehicle_combo = ttk.Combobox(target_body, textvariable=self.vehicle_var, state="readonly", style="Cav.TCombobox")
+        self.vehicle_combo.grid(row=0, column=0, sticky="ew", padx=(0, 8))
+        self._button(target_body, "SCAN", self.refresh_vehicles, compact=True).grid(row=0, column=1)
+        self._button(target_body, "SELECT + FOLLOW", self.select_vehicle, primary=True).grid(row=1, column=0, sticky="ew", pady=(9, 0))
+        self.follow_button = self._button(target_body, "FOLLOW: ON", self.toggle_follow, compact=True)
+        self.follow_button.grid(row=1, column=1, padx=(8, 0), pady=(9, 0))
+        self._label(target_body, self.selected_var.get(), COLORS["muted"], 9, False, "Consolas").grid(row=2, column=0, columnspan=2, sticky="w", pady=(9, 0))
+
+        policy, row = self._card(left, "Policy gate", "Observe reports. Enforce blocks guidance outside study limits.")
+        policy.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        policy_body = tk.Frame(policy, bg=COLORS["surface"])
+        policy_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(5, 14))
+        policy_body.grid_columnconfigure((0, 1), weight=1)
+        self.observe_button = self._button(policy_body, "OBSERVE", lambda: self.set_mode("observe"))
+        self.observe_button.grid(row=0, column=0, sticky="ew", padx=(0, 5))
+        self.enforce_button = self._button(policy_body, "ENFORCE", lambda: self.set_mode("enforce"))
+        self.enforce_button.grid(row=0, column=1, sticky="ew", padx=(5, 0))
+        self.policy_hint = self._label(policy_body, "CURRENT MODE  ·  OBSERVE", COLORS["amber"], 8, True, "Consolas")
+        self.policy_hint.grid(row=1, column=0, columnspan=2, sticky="w", pady=(10, 0))
+        self._paint_mode("observe")
+
+        actions, row = self._card(left, "Guidance tests", "Requests are sent to the selected CARLA traffic actor.")
+        actions.grid(row=2, column=0, sticky="ew", pady=(0, 10))
+        action_body = tk.Frame(actions, bg=COLORS["surface"])
+        action_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
+        action_body.grid_columnconfigure(0, weight=1)
+        self._label(action_body, "TARGET SPEED  ·  KM/H", COLORS["muted"], 8, True, "Consolas").grid(row=0, column=0, sticky="w")
+        speed_row = tk.Frame(action_body, bg=COLORS["surface"])
+        speed_row.grid(row=1, column=0, sticky="ew", pady=(5, 10))
+        self._entry(speed_row, self.speed_var, width=8).pack(side="left")
+        self._label(speed_row, "for", COLORS["muted"], 9).pack(side="left", padx=7)
+        self._entry(speed_row, self.duration_var, width=5).pack(side="left")
+        self._label(speed_row, "sim sec", COLORS["muted"], 9).pack(side="left", padx=7)
+        self._button(speed_row, "SEND SPEED", self.send_speed, primary=True, compact=True).pack(side="right")
+
+        self._label(action_body, "LANE OFFSET  ·  METERS", COLORS["muted"], 8, True, "Consolas").grid(row=2, column=0, sticky="w")
+        offset_row = tk.Frame(action_body, bg=COLORS["surface"])
+        offset_row.grid(row=3, column=0, sticky="ew", pady=(5, 10))
+        self._entry(offset_row, self.offset_var, width=8).pack(side="left")
+        self._entry(offset_row, self.duration_var, width=5).pack(side="left", padx=(8, 6))
+        self._label(offset_row, "sim sec", COLORS["muted"], 9).pack(side="left")
+        self._button(offset_row, "SEND OFFSET", self.send_offset, compact=True).pack(side="right")
+
+        lane_row = tk.Frame(action_body, bg=COLORS["surface"])
+        lane_row.grid(row=4, column=0, sticky="ew", pady=(0, 9))
+        lane_row.grid_columnconfigure((0, 1, 2), weight=1)
+        self._button(lane_row, "FORCE LEFT", lambda: self.send_lane("left"), compact=True).grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        self._button(lane_row, "FORCE RIGHT", lambda: self.send_lane("right"), compact=True).grid(row=0, column=1, sticky="ew", padx=4)
+        brake_row = tk.Frame(action_body, bg=COLORS["surface"])
+        brake_row.grid(row=5, column=0, sticky="ew")
+        self._entry(brake_row, self.brake_var, width=6).pack(side="left")
+        self._label(brake_row, "sec", COLORS["muted"], 9).pack(side="left", padx=6)
+        self._button(brake_row, "TEMPORARY BRAKE", self.send_brake, compact=True).pack(side="left", padx=(8, 0))
+        self._button(action_body, "CLEAR ACTIVE GUIDANCE", self.clear_guidance, compact=True).grid(row=6, column=0, sticky="ew", pady=(10, 0))
+
+        telemetry, row = self._card(right_col, "Live telemetry", "Readings follow the selected actor; the view uses CARLA's spectator camera.")
+        telemetry.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        telemetry_body = tk.Frame(telemetry, bg=COLORS["surface"])
+        telemetry_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
+        telemetry_body.grid_columnconfigure((0, 1), weight=1)
+        self._metric(telemetry_body, "VEHICLE SPEED", self.metric_speed, 0, 0)
+        self._metric(telemetry_body, "NEAREST VEHICLE", self.metric_nearest, 0, 1)
+        self._metric(telemetry_body, "LANE CHECK", self.metric_lane, 1, 0)
+        self._metric(telemetry_body, "POSITION", self.metric_position, 1, 1)
+        self._metric(telemetry_body, "COLLISIONS", self.collision_var, 2, 0)
+        self._label(telemetry_body, self.active_var.get(), COLORS["amber"], 9, True, "Consolas").grid(row=2, column=1, sticky="w", pady=(12, 0))
+
+        events, row = self._card(right_col, "Run feed", "Alerts and collision events from this CARLA session.")
+        events.grid(row=1, column=0, sticky="nsew", pady=(0, 10))
+        events.grid_rowconfigure(row, weight=1)
+        events.grid_columnconfigure(0, weight=1)
+        feed_wrap = tk.Frame(events, bg=COLORS["surface"])
+        feed_wrap.grid(row=row, column=0, sticky="nsew", padx=12, pady=(4, 12))
+        feed_wrap.grid_columnconfigure(0, weight=1)
+        feed_wrap.grid_rowconfigure(0, weight=1)
+        self.feed = tk.Text(
+            feed_wrap,
+            height=12,
+            bg="#190b0f",
+            fg=COLORS["text"],
+            insertbackground=COLORS["red"],
+            selectbackground=COLORS["red_dark"],
+            relief="flat",
+            wrap="word",
+            padx=12,
+            pady=10,
+            font=("Consolas", 9),
+            state="disabled",
+        )
+        self.feed.grid(row=0, column=0, sticky="nsew")
+        scroll = ttk.Scrollbar(feed_wrap, orient="vertical", command=self.feed.yview)
+        scroll.grid(row=0, column=1, sticky="ns")
+        self.feed.configure(yscrollcommand=scroll.set)
+        self.feed.tag_configure("alert", foreground=COLORS["amber"])
+        self.feed.tag_configure("collision", foreground=COLORS["red"], font=("Consolas", 9, "bold"))
+        self.feed.tag_configure("good", foreground=COLORS["green"])
+        self._feed_line("Panel ready. Connect to CARLA, scan traffic, then select a target.", "good")
+
+        footer = tk.Frame(self.root, bg=COLORS["surface"], highlightthickness=1, highlightbackground=COLORS["border"])
+        footer.grid(row=2, column=0, sticky="ew", padx=16, pady=(0, 14))
+        footer.grid_columnconfigure(0, weight=1)
+        command_head = tk.Frame(footer, bg=COLORS["surface"])
+        command_head.grid(row=0, column=0, sticky="ew", padx=14, pady=(10, 3))
+        self._label(command_head, "OPERATOR COMMAND", COLORS["red"], 8, True, "Consolas").pack(side="left")
+        self._label(command_head, "Allowed: vehicles · select · follow · mode · attack · clear · status · help", COLORS["muted"], 8, False, "Consolas").pack(side="right")
+        command_row = tk.Frame(footer, bg=COLORS["surface"])
+        command_row.grid(row=1, column=0, sticky="ew", padx=14, pady=(2, 8))
+        command_row.grid_columnconfigure(1, weight=1)
+        self._label(command_row, "CAVLAB >", COLORS["red"], 10, True, "Consolas").grid(row=0, column=0, padx=(0, 9))
+        self.command_entry = self._entry(command_row, tk.StringVar(), width=1)
+        self.command_entry.grid(row=0, column=1, sticky="ew", ipady=7)
+        self.command_entry.bind("<Return>", self.execute_command)
+        self._button(command_row, "EXECUTE", self.execute_command, primary=True, compact=True).grid(row=0, column=2, padx=(8, 0))
+
+        run_row = tk.Frame(footer, bg=COLORS["surface"])
+        run_row.grid(row=2, column=0, sticky="ew", padx=14, pady=(0, 10))
+        run_row.grid_columnconfigure(0, weight=1)
+        self._label(run_row, self.run_var.get(), COLORS["muted"], 8, False, "Consolas").grid(row=0, column=0, sticky="w")
+        self._button(run_row, "CLOSE SESSION", self.close, compact=True).grid(row=0, column=1, sticky="e")
+
+    def _entry(self, parent, variable, width=10):
+        return tk.Entry(
+            parent,
+            textvariable=variable,
+            width=width,
+            bg=COLORS["raised"],
+            fg=COLORS["text"],
+            insertbackground=COLORS["red"],
+            relief="flat",
+            bd=0,
+            highlightthickness=1,
+            highlightbackground=COLORS["border"],
+            highlightcolor=COLORS["red"],
+            font=("Consolas", 10),
+        )
+
+    def _metric(self, parent, title, variable, row, col):
+        cell = tk.Frame(parent, bg=COLORS["surface"])
+        cell.grid(row=row, column=col, sticky="ew", padx=(0, 12), pady=(8, 3))
+        self._label(cell, title, COLORS["muted"], 8, True, "Consolas").pack(anchor="w")
+        self._label(cell, variable.get(), COLORS["text"], 11, True).pack(anchor="w", pady=(4, 0))
+        value = cell.winfo_children()[-1]
+        value.configure(textvariable=variable)
+
+    def _feed_line(self, message, tag=None):
+        self.feed.configure(state="normal")
+        self.feed.insert("end", "[{}] {}\n".format(self._clock(), message), tag or "")
+        lines = int(self.feed.index("end-1c").split(".")[0])
+        if lines > 100:
+            self.feed.delete("1.0", "20.0")
+        self.feed.see("end")
+        self.feed.configure(state="disabled")
+
+    @staticmethod
+    def _clock():
+        from datetime import datetime
+        return datetime.now().strftime("%H:%M:%S")
+
+    def _set_connection(self, text, connected=False, failed=False):
+        self.connection_var.set(text)
+        self.connection_label.configure(text=text, fg=COLORS["green"] if connected else COLORS["red"] if failed else COLORS["amber"])
+        self.connection_led.configure(fg=COLORS["green"] if connected else COLORS["red"] if failed else COLORS["amber"])
+
+    def _async(self, work, done=None, busy_text="Working..."):
+        if self.busy:
+            self._feed_line("One command is still in progress; wait for it to finish.", "alert")
+            return
+        self.busy = True
+        self._set_connection(busy_text)
+        future = self.executor.submit(work)
+
+        def complete(result):
+            self.busy = False
+            try:
+                value = result.result()
+            except Exception as exc:
+                self._set_connection("COMMAND ERROR", failed=True)
+                self._feed_line(str(exc), "alert")
+                return
+            if done:
+                done(value)
+            self._set_connection("CONNECTED", connected=True)
+
+        future.add_done_callback(lambda result: self.root.after(0, complete, result))
+
+    def connect(self):
+        if self.session is not None or self.busy:
+            return
+
+        def connected(session):
+            self.session = session
+            with session.lock:
+                session.follow = bool(self.follow_var.get())
+            self.run_var.set("RUN LOG  ·  {}".format(session.run_dir))
+            self.log_offset = 0
+            self._set_connection("CONNECTED", connected=True)
+            self._feed_line("CARLA link established. Scan traffic to choose a vehicle.", "good")
+
+        self._set_connection("CONNECTING TO CARLA")
+        self._async(lambda: Session("127.0.0.1", 2000, 8000, follow=True, output=self._session_output), connected, "CONNECTING TO CARLA")
+
+    def _session_output(self, message):
+        text = str(message)
+        if text.startswith(("RISK:", "ALERT:", "Guidance blocked", "Applied ", "COLLISION recorded")):
+            return
+        try:
+            self.root.after(0, self._feed_line, text)
+        except tk.TclError:
+            pass
+
+    def refresh_vehicles(self):
+        if not self._require_session():
+            return
+
+        def read_vehicles():
+            actors = sorted(self.session.world.get_actors().filter("vehicle.*"), key=lambda actor: actor.id)
+            return [(actor.id, actor.type_id, actor.get_velocity().length() * 3.6) for actor in actors]
+
+        def show_vehicles(actors):
+            self.vehicle_ids = {}
+            values = []
+            for actor_id, type_id, speed in actors:
+                model = type_id.replace("vehicle.", "")
+                label = "{}  ·  {}  ·  {:.1f} km/h".format(actor_id, model, speed)
+                self.vehicle_ids[label] = actor_id
+                values.append(label)
+            self.vehicle_combo["values"] = values
+            if values:
+                current = next((label for label in values if self.vehicle_ids[label] == getattr(self.session.actor, "id", None)), values[0])
+                self.vehicle_var.set(current)
+                self._feed_line("Scanned {} vehicles. Choose an ID and select it to follow.".format(len(values)), "good")
+            else:
+                self.vehicle_var.set("")
+                self._feed_line("No vehicles found. Start CARLA traffic, then scan again.", "alert")
+
+        self._async(read_vehicles, show_vehicles, "SCANNING TRAFFIC")
+
+    def select_vehicle(self):
+        if not self._require_session():
+            return
+        actor_id = self.vehicle_ids.get(self.vehicle_var.get())
+        if actor_id is None:
+            self._feed_line("Scan traffic and choose a vehicle first.", "alert")
+            return
+
+        def select():
+            self.session.select(actor_id)
+            with self.session.lock:
+                self.session.follow = bool(self.follow_var.get())
+                self.session.follow_place = None
+                self.session.follow_yaw = None
+            return actor_id
+
+        def selected(value):
+            actor = self.session.actor
+            self.selected_var.set("SELECTED  ·  {}  |  {}".format(value, actor.type_id if actor else "vehicle"))
+            self._feed_line("Selected actor {} and attached the collision sensor.".format(value), "good")
+
+        self._async(select, selected, "SELECTING TARGET")
+
+    def toggle_follow(self):
+        if self.busy:
+            self._feed_line("Wait for the current command to finish before changing camera follow.", "alert")
+            return
+        enabled = not self.follow_var.get()
+        self.follow_var.set(enabled)
+        self.follow_button.configure(text="FOLLOW: {}".format("ON" if enabled else "OFF"))
+        if not self.session:
+            return
+
+        def change():
+            with self.session.lock:
+                self.session.follow = enabled
+                self.session.follow_place = None
+                self.session.follow_yaw = None
+                self.session.record("follow", {"enabled": enabled})
+
+        self._async(change, lambda _: self._feed_line("Spectator follow {}.".format("enabled" if enabled else "disabled"), "good"), "UPDATING CAMERA")
+
+    def set_mode(self, mode):
+        if not self._require_session():
+            return
+        self.mode_var.set(mode)
+
+        def change():
+            with self.session.lock:
+                self.session.mode = mode
+                self.session.record("mode", {"value": mode})
+
+        def changed(_):
+            self.policy_hint.configure(text="CURRENT MODE  ·  {}".format(mode.upper()), fg=COLORS["amber"] if mode == "observe" else COLORS["red"])
+            self._paint_mode(mode)
+            self._feed_line("Policy mode set to {}.".format(mode), "good")
+
+        self._async(change, changed, "UPDATING POLICY")
+
+    def _paint_mode(self, mode):
+        for button, active in ((self.observe_button, mode == "observe"), (self.enforce_button, mode == "enforce")):
+            button.configure(bg=COLORS["red_dark"] if active else COLORS["raised"])
+
+    def _send(self, guidance, label):
+        if not self._require_session():
+            return
+
+        def submit():
+            self.session.submit(guidance)
+            return guidance
+
+        def sent(value):
+            self.active_var.set("ACTIVE REQUEST  ·  {}  {}".format(value.kind.upper(), value.value))
+            self._feed_line("Submitted {} guidance: {} for {} sim seconds.".format(value.kind, value.value, value.duration_s), "good")
+
+        self._async(submit, sent, "SENDING GUIDANCE")
+
+    def send_speed(self):
+        try:
+            guidance = Guidance.from_dict({"kind": "speed", "value": self.speed_var.get(), "duration_s": self.duration_var.get(), "name": "gui_speed_request"})
+        except ValueError as exc:
+            self._feed_line(str(exc), "alert")
+            return
+        self._send(guidance, "speed")
+
+    def send_offset(self):
+        try:
+            guidance = Guidance.from_dict({"kind": "offset", "value": self.offset_var.get(), "duration_s": self.duration_var.get(), "name": "gui_lane_offset"})
+        except ValueError as exc:
+            self._feed_line(str(exc), "alert")
+            return
+        self._send(guidance, "offset")
+
+    def send_lane(self, direction):
+        self._send(Guidance.from_dict({"kind": "lane", "value": direction, "name": "gui_forced_lane_change"}), "lane")
+
+    def send_brake(self):
+        try:
+            guidance = Guidance.from_dict({"kind": "stop", "value": self.brake_var.get(), "name": "gui_temporary_brake"})
+        except ValueError as exc:
+            self._feed_line(str(exc), "alert")
+            return
+        self._send(guidance, "stop")
+
+    def clear_guidance(self):
+        if not self._require_session():
+            return
+
+        def clear():
+            self.session.clear()
+
+        def cleared(_):
+            self.active_var.set("No guidance active")
+            self._feed_line("Active guidance cleared.", "good")
+
+        self._async(clear, cleared, "CLEARING GUIDANCE")
+
+    def execute_command(self, _event=None):
+        text = self.command_entry.get().strip()
+        self.command_entry.delete(0, "end")
+        if not text:
+            return "break"
+        self._feed_line("CAVLAB > " + text)
+        try:
+            words = shlex.split(text)
+        except ValueError as exc:
+            self._feed_line(str(exc), "alert")
+            return "break"
+        command = words[0].lower()
+        if command == "help":
+            self._feed_line("Try: vehicles | select ID | follow on/off | mode observe/enforce | attack speed KMH [SECONDS] | attack lane left/right | attack offset METERS [SECONDS] | attack stop SECONDS | clear | status")
+        elif command == "vehicles":
+            self.refresh_vehicles()
+        elif command == "select" and len(words) == 2:
+            match = next((label for label, value in self.vehicle_ids.items() if str(value) == words[1]), None)
+            if match:
+                self.vehicle_var.set(match)
+                self.select_vehicle()
+            else:
+                self._feed_line("That ID is not in the latest scan. Scan vehicles and try again.", "alert")
+        elif command == "follow" and len(words) == 2 and words[1].lower() in {"on", "off"}:
+            desired = words[1].lower() == "on"
+            if self.follow_var.get() != desired:
+                self.toggle_follow()
+        elif command == "mode" and len(words) == 2 and words[1].lower() in {"observe", "enforce"}:
+            self.set_mode(words[1].lower())
+        elif command == "attack":
+            try:
+                guidance = parse_attack(words[1:])
+            except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
+                self._feed_line(str(exc), "alert")
+            else:
+                self._send(guidance, guidance.kind)
+        elif command == "clear":
+            self.clear_guidance()
+        elif command == "status":
+            self._show_status()
+        else:
+            self._feed_line("Command not recognized. Type help for supported commands.", "alert")
+        return "break"
+
+    def _show_status(self):
+        if not self.session:
+            self._feed_line("CARLA is not connected yet.", "alert")
+            return
+        actor = self.session.actor
+        if actor is None:
+            self._feed_line("Connected; no vehicle selected.")
+            return
+        self._feed_line("Actor {} · follow {} · mode {} · active {}".format(actor.id, "on" if self.session.follow else "off", self.session.mode, self.session.active.kind if self.session.active else "none"), "good")
+
+    def _require_session(self):
+        if self.session is not None and not self.busy:
+            return True
+        self._feed_line("Wait for the CARLA link before sending commands.", "alert")
+        return False
+
+    def _poll_events(self):
+        if not self.session:
+            return
+        try:
+            with open(self.session.run_dir / "events.jsonl", "r", encoding="utf-8") as handle:
+                handle.seek(self.log_offset)
+                fresh = handle.readlines()
+                self.log_offset = handle.tell()
+        except (OSError, ValueError):
+            return
+        for line in fresh:
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            kind = event.get("event")
+            if kind == "collision":
+                self.collision_count += 1
+                self.collision_var.set(str(self.collision_count))
+                other = event.get("other_actor_id")
+                self._feed_line("COLLISION  ·  actor {} contacted {}  ·  total {}".format(event.get("actor_id"), other if other is not None else "object", self.collision_count), "collision")
+            elif kind == "risk_alert":
+                reason = event.get("reason", "proximity alert")
+                now = time.monotonic()
+                if now - self.last_risk_shown.get(reason, 0.0) >= 5:
+                    self.last_risk_shown[reason] = now
+                    self._feed_line("RISK  ·  {}".format(reason), "alert")
+            elif kind == "guidance_alert":
+                self._feed_line("POLICY ALERT  ·  {}".format("; ".join(event.get("reasons", []))), "alert")
+            elif kind == "guidance_blocked":
+                self._feed_line("POLICY  ·  guidance blocked in enforce mode", "alert")
+            elif kind == "guidance_applied":
+                guidance = event.get("guidance", {})
+                self._feed_line("GUIDANCE APPLIED  ·  {} {}".format(guidance.get("kind", ""), guidance.get("value", "")), "good")
+
+    def _poll(self):
+        if self.session:
+            sample = self.session.last_sample
+            if sample:
+                self.metric_speed.set("{:.1f} km/h".format(sample["speed_kmh"]))
+                nearest = sample.get("nearest_vehicle")
+                if nearest:
+                    self.metric_nearest.set("ID {}  ·  {:.1f} m".format(nearest["actor_id"], nearest["distance_m"]))
+                else:
+                    self.metric_nearest.set("No nearby vehicle")
+                self.metric_lane.set("ON ROAD" if sample["road_lane"] else "OUTSIDE LANE")
+                self.metric_position.set("X {:.1f}   Y {:.1f}".format(sample["x"], sample["y"]))
+                actor = self.session.actor
+                self.selected_var.set("SELECTED  ·  {}  |  {}".format(sample["actor_id"], actor.type_id if actor else "vehicle"))
+                active = self.session.active
+                self.active_var.set("ACTIVE REQUEST  ·  {} {}".format(active.kind.upper(), active.value) if active else "No guidance active")
+            self._poll_events()
+        self.root.after(350, self._poll)
+
+    def close(self):
+        if self.busy:
+            self._feed_line("Wait for the current command to finish before closing.", "alert")
+            return
+        if self.session:
+            try:
+                self.session.close()
+            except Exception as exc:
+                self._feed_line("Session close: {}".format(exc), "alert")
+        self.executor.shutdown(wait=False)
+        self.root.destroy()
+
+
+def main():
+    root = tk.Tk()
+    CarlaPanel(root)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()

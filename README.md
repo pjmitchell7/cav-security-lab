@@ -1,8 +1,21 @@
 # CAV Security Lab
 
-I use this repository for two related research tracks: controlled remote-guidance experiments in CARLA and a benign-only CAN intrusion detection study. The CARLA console lets me submit a guidance change to a selected simulated car, observe the vehicle, and save a run record. The CAN pipeline implements the model comparisons in my thesis proposal. These are separate data sources and detectors; CARLA does not provide a native CAN bus stream for the selected vehicle.
+I use this repository for two related research tracks: controlled remote-guidance experiments in CARLA and a benign-only CAN intrusion detection study. The CARLA desktop panel and command-line console let me submit a guidance change to a selected simulated car, observe the vehicle, and save a run record. The CAN pipeline implements the model comparisons in my thesis proposal. These are separate data sources and detectors; CARLA does not provide a native CAN bus stream for the selected vehicle.
 
 The [corrected dense baseline](https://github.com/pjmitchell7/can-bus-ids) remains the historical reference. This is a separate implementation and repository for the expanded study.
+
+## Desktop CARLA panel
+
+I can use the desktop panel instead of typing every action into the command-line console. Start CARLA and traffic, then double-click `Start_CAVLAB.bat` or run this from PowerShell:
+
+```powershell
+cd C:\Users\mitch\Documents\cav-security-lab
+& C:\carla\venv37\Scripts\pythonw.exe -m cavlab.carla_gui
+```
+
+The panel scans vehicle IDs, selects a target, and follows it with CARLA's spectator camera. It has Observe and Enforce policy buttons, controls for speed, lane offset, lane changes, and temporary braking, a live telemetry view, and a run feed for policy and collision events. Repeated risk warnings are grouped in the feed; every event remains in the JSONL run log. I close the command-line console with `quit` before opening the panel so only one session moves the spectator or controls the selected car.
+
+The command field accepts the console's supported commands, such as `attack speed 40 8`, `attack lane left`, `vehicles`, and `status`. It is a CARLA command field, not a general PowerShell or Python terminal.
 
 ## CARLA guidance console
 

@@ -76,7 +76,7 @@ python -m scripts.audit_hcrl_timing --directory data/raw/car_hacking
 
 The [capture-end audit](docs/CAPTURE_AUDIT.md) records the timestamp cutoffs applied to the four attack captures. The seven prepared segments and their metadata are in `data/processed/car_hacking/`. No raw data, model weights, or run outputs are committed. I can run the same experiment commands with `dense`, `sequence`, `id`, `timing`, and `combined` as the variant. Each run saves its configuration, model, test scores, precision-recall curve, and metrics under `runs/can/`.
 
-A one-epoch dense run completed on my laptop CPU to check that training and evaluation execute end to end. It is saved under `runs/dev/can/` and is not a research result. Its weak DoS and Gear recall means I need to investigate the labels, threshold, and training duration before drawing conclusions.
+A one-epoch setup check and a [ten-epoch dense development run](docs/DEVELOPMENT_RUN.md) completed on my laptop CPU. Both are saved under `runs/dev/` and are not research results. Weak DoS and Gear recall in the longer run means I need to investigate those captures and compare the remaining configurations before drawing conclusions.
 
 The data preparation step accepts HCRL CSV, a documented canonical CSV, and classic `candump` logs. Every manifest capture has its own identifier, role, family, and format. Benign captures are split chronologically into 60% training, 20% calibration, and 20% test **before** 64-frame windows with hop 32 are built. Attack captures are reserved for test. The ID vocabulary and feature scaling are fit on benign training frames only. Timing values reset at every split boundary. A window is positive if it contains any labeled attack frame.
 

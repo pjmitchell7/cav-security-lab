@@ -8,6 +8,14 @@ The [corrected dense baseline](https://github.com/pjmitchell7/can-bus-ids) remai
 
 This uses the CARLA 0.9.15 server and the Python 3.7 environment already installed on my Windows laptop. Start CARLA and traffic first. Stop any other script that controls the same car or repeatedly moves the spectator, including `follow_and_drive.py`, before running this console.
 
+If the map has only parked cars, I can add moving traffic from a separate PowerShell window:
+
+```powershell
+& C:\carla\venv37\Scripts\python.exe C:\carla\WindowsNoEditor\PythonAPI\examples\generate_traffic.py --asynch -n 15 -w 0 --safe -s 42
+```
+
+I leave that window running while using the simulator; closing it removes the traffic it spawned.
+
 From PowerShell:
 
 ```powershell
@@ -34,6 +42,16 @@ Replace `123` with an actor ID from `vehicles`. `observe` records an alert and s
 
 Each session writes `runs/carla-*/events.jsonl`, including requests, policy decisions, sampled movement, and collision events when the collision sensor attaches successfully. The spectator follow view does not create a camera sensor. The proximity and radial closing-time readings are simple indicators, not proof of a crash or a complete safety evaluation.
 
+Guidance durations and telemetry sampling use CARLA simulation time. Wall-clock time can differ substantially when the simulator runs faster or slower than real time.
+
+With traffic already running, a short policy pilot is available:
+
+```powershell
+& C:\carla\venv37\Scripts\python.exe -m scripts.pilot --seconds 12
+```
+
+It sends normal speed guidance, blocks a 75 km/h request, then applies that request in alert-only mode. It saves both `events.jsonl` and `pilot_summary.json` in the session folder. This sequence demonstrates the interface; changing traffic and signal conditions mean the phases are not matched causal trials.
+
 The current policy flags a speed over 45 km/h, a lane offset over 0.7 m, a forced lane change, a braking interval over 5 seconds, or a path that strays more than 2 m from a mapped driving lane. These are experiment settings in `cavlab/guidance.py`, not universal vehicle safety limits. The current console modifies CARLA Traffic Manager behavior; it does not emulate an authenticated teleoperation service or a network compromise.
 
 ## CAN thesis experiments
@@ -49,7 +67,16 @@ py -3.12 -m venv .venv
 & .\.venv\Scripts\python.exe -m cavlab.can_experiment summarize --runs runs/can/car_hacking/combined
 ```
 
-The raw Car Hacking files must first be placed in `data/raw/car_hacking/` with the names in the example manifest. No raw data, model weights, or run outputs are committed. I can run the same commands with `dense`, `sequence`, `id`, `timing`, and `combined` as the variant. Each run saves its configuration, model, test scores, precision-recall curve, and metrics under `runs/can/`.
+The official Car Hacking archive contains four attack CSVs and a benign text log. I imported the archive into `data/raw/car_hacking/` and verified all five resulting files against the corrected baseline's hashes with:
+
+```powershell
+python -m scripts.import_hcrl --archive data/raw/car_hacking_official.zip --out data/raw/car_hacking
+python -m scripts.audit_hcrl_timing --directory data/raw/car_hacking
+```
+
+The [capture-end audit](docs/CAPTURE_AUDIT.md) records the timestamp cutoffs applied to the four attack captures. The seven prepared segments and their metadata are in `data/processed/car_hacking/`. No raw data, model weights, or run outputs are committed. I can run the same experiment commands with `dense`, `sequence`, `id`, `timing`, and `combined` as the variant. Each run saves its configuration, model, test scores, precision-recall curve, and metrics under `runs/can/`.
+
+A one-epoch dense run completed on my laptop CPU to check that training and evaluation execute end to end. It is saved under `runs/dev/can/` and is not a research result. Its weak DoS and Gear recall means I need to investigate the labels, threshold, and training duration before drawing conclusions.
 
 The data preparation step accepts HCRL CSV, a documented canonical CSV, and classic `candump` logs. Every manifest capture has its own identifier, role, family, and format. Benign captures are split chronologically into 60% training, 20% calibration, and 20% test **before** 64-frame windows with hop 32 are built. Attack captures are reserved for test. The ID vocabulary and feature scaling are fit on benign training frames only. Timing values reset at every split boundary. A window is positive if it contains any labeled attack frame.
 
@@ -67,11 +94,12 @@ Attack frames less than one second apart are grouped into one attack episode; th
 
 The CARLA policy is a first alerting example, not my trained CAN detector. Joining those two systems would require a documented vehicle-to-CAN signal adapter or a separate remote-guidance detector with its own training data. I will not label simulated state changes as real CAN messages. The CARLA run logs and the public CAN datasets also cannot establish an effect on a production CAV.
 
-The immediate next step is to obtain the raw captures, audit labels and capture-end timing gaps, run the five configurations on Car Hacking, and then prepare ROAD independently. The more detailed remote-assistance research plan from Dr. Lu should define the final attack surface and evaluation protocol before I claim research results from the CARLA console.
+The immediate next step is to review the Car Hacking attack labels and timing features, run the five configurations with enough training and repeated seeds, and then prepare ROAD independently. The more detailed remote-assistance research plan from Dr. Lu should define the final attack surface and evaluation protocol before I claim research results from the CARLA console.
 
 ## References
 
 - My [corrected CAN baseline](https://github.com/pjmitchell7/can-bus-ids)
+- [HCRL Car-Hacking Dataset](https://ocslab.hksecurity.net/Datasets/car-hacking-dataset) (Song, Woo, and Kim, *Vehicular Communications*, 2020)
 - [CARLA 0.9.15 documentation](https://carla.readthedocs.io/en/0.9.15/)
 - [Zoox Scenario Fuzzer, VehicleSec 2025](https://www.usenix.org/conference/vehiclesec25/presentation/hu-demo)
 - [ROAD dataset description](https://doi.org/10.1371/journal.pone.0296879)

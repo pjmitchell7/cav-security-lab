@@ -50,13 +50,13 @@ def assess(guidance: Guidance, waypoint_distance_m: float | None = None) -> list
     """Return policy violations. These are research defaults, not vehicle limits."""
     reasons = []
     if guidance.kind == "speed" and not 0 <= guidance.value <= 45:
-        reasons.append("requested speed exceeds the 0–45 km/h study range")
+        reasons.append("requested speed exceeds the 0 to 45 km/h study range")
     if guidance.kind == "offset" and abs(guidance.value) > 0.7:
         reasons.append("requested lane offset exceeds 0.7 m")
     if guidance.kind == "lane":
         reasons.append("forced lane change requires review")
     if guidance.kind == "stop" and not 0 < guidance.value <= 5:
-        reasons.append("braking interval exceeds the 0–5 s study range")
+        reasons.append("braking interval exceeds the 0 to 5 s study range")
     if guidance.kind == "path":
         if len(guidance.value) > 20:
             reasons.append("path has more than 20 locations")

@@ -7,7 +7,6 @@ import json
 import math
 import shlex
 import threading
-import time
 from datetime import datetime
 from pathlib import Path
 
@@ -36,7 +35,7 @@ class Session:
         self.collision_sensor = None
         self.mode = "observe"
         self.active = None
-        self.active_until = None
+        self.active_until_sim = None
         self.last_sample = None
         self.last_alert = {}
         self.lock = threading.RLock()
@@ -116,9 +115,11 @@ class Session:
                 raise ValueError("Select a live vehicle first")
             gap = self._path_gap(guidance.value) if guidance.kind == "path" else None
             reasons = assess(guidance, gap)
+            sim_time = self.world.get_snapshot().timestamp.elapsed_seconds
             self.record("guidance_request", {"actor_id": self.actor.id,
                                              "guidance": guidance.as_dict(),
-                                             "policy_reasons": reasons, "mode": self.mode})
+                                             "policy_reasons": reasons, "mode": self.mode,
+                                             "sim_time_s": sim_time})
             if reasons:
                 print("ALERT: " + "; ".join(reasons))
                 self.record("guidance_alert", {"actor_id": self.actor.id, "reasons": reasons})
@@ -141,10 +142,11 @@ class Session:
                 self.actor.set_autopilot(False, self.tm_port)
                 self.actor.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0))
             self.active = guidance
-            self.active_until = time.monotonic() + (
+            self.active_until_sim = sim_time + (
                 guidance.value if guidance.kind == "stop" else guidance.duration_s)
             self.record("guidance_applied", {"actor_id": self.actor.id,
-                                             "guidance": guidance.as_dict()})
+                                             "guidance": guidance.as_dict(),
+                                             "sim_time_s": sim_time})
             print("Applied {} guidance for this simulation trial.".format(guidance.kind))
 
     def clear(self):
@@ -154,7 +156,7 @@ class Session:
             guidance = self.active
             actor = self.actor
             self.active = None
-            self.active_until = None
+            self.active_until_sim = None
             if actor is not None and actor.is_alive:
                 if guidance.kind == "speed":
                     limit = actor.get_speed_limit()
@@ -166,7 +168,8 @@ class Session:
                 elif guidance.kind == "stop":
                     actor.set_autopilot(True, self.tm_port)
             self.record("guidance_cleared", {"actor_id": actor.id if actor else None,
-                                             "kind": guidance.kind})
+                                             "kind": guidance.kind,
+                                             "sim_time_s": self.world.get_snapshot().timestamp.elapsed_seconds})
 
     def _follow(self, actor):
         transform = actor.get_transform()
@@ -189,22 +192,23 @@ class Session:
             self.follow_place, carla.Rotation(pitch=-15, yaw=self.follow_yaw)))
 
     def _monitor(self):
-        last_sample_at = 0.0
+        last_sample_sim = None
         while not self.stopping.is_set():
             try:
                 with self.lock:
                     actor = self.actor
                     if actor is not None and actor.is_alive:
-                        if self.active_until is not None and time.monotonic() >= self.active_until:
+                        sim_time = self.world.get_snapshot().timestamp.elapsed_seconds
+                        if self.active_until_sim is not None and sim_time >= self.active_until_sim:
                             self.clear()
                         if self.follow:
                             self._follow(actor)
-                        if time.monotonic() - last_sample_at >= 0.25:
+                        if last_sample_sim is None or sim_time - last_sample_sim >= 0.25:
                             row = sample(self.world, actor)
                             self.last_sample = row
                             self.record("sample", row)
                             self._risk_alerts(row)
-                            last_sample_at = time.monotonic()
+                            last_sample_sim = row["sim_time_s"]
             except Exception as exc:
                 self.record("monitor_error", {"message": str(exc)})
             self.stopping.wait(0.05)
@@ -219,8 +223,8 @@ class Session:
         if nearest and nearest["radial_ttc_s"] is not None and nearest["radial_ttc_s"] < 1.5:
             candidates.append("radial closing time below 1.5 s")
         for reason in candidates:
-            now = time.monotonic()
-            if now - self.last_alert.get(reason, 0) >= 2:
+            now = row["sim_time_s"]
+            if now - self.last_alert.get(reason, float("-inf")) >= 2:
                 self.last_alert[reason] = now
                 self.record("risk_alert", {"actor_id": row["actor_id"], "reason": reason,
                                            "sim_time_s": row["sim_time_s"]})

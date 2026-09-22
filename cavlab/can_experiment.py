@@ -125,9 +125,9 @@ def _episodes(processed_dir, scored, flagged):
         if segment["split"] != "test":
             continue
         frames = np.load(Path(processed_dir) / segment["file"], mmap_mode="r")
-        alerts = _merged(by_capture[segment["capture"]])
+        alerts = by_capture[segment["capture"]]
         if segment["role"] == "benign":
-            false_count += len(alerts)
+            false_count += len(_merged(alerts))
             benign_seconds += max(0, float(frames["timestamp"][-1] - frames["timestamp"][0]))
             continue
         attack_times = frames["timestamp"][frames["label"] == 1]

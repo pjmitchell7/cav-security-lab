@@ -10,7 +10,7 @@ import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from tkinter import ttk
 
-from .carla_console import Session, parse_attack
+from .carla_console import ROOT, Session, parse_attack
 from .guidance import Guidance
 
 
@@ -36,6 +36,12 @@ class CarlaPanel:
         self.root.geometry("1080x760")
         self.root.minsize(900, 660)
         self.root.configure(bg=COLORS["background"])
+        icon_path = ROOT / "assets" / "cavlab.ico"
+        if icon_path.is_file():
+            try:
+                self.root.iconbitmap(default=str(icon_path))
+            except tk.TclError:
+                pass
         try:
             self.root.attributes("-alpha", 0.95)
         except tk.TclError:

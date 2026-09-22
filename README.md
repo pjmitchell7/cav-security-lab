@@ -6,7 +6,7 @@ The [corrected dense baseline](https://github.com/pjmitchell7/can-bus-ids) remai
 
 ## Desktop CARLA panel
 
-I can use the desktop panel instead of typing every action into the command-line console. Start CARLA and traffic, then double-click `Start_CAVLAB.bat` or run this from PowerShell:
+I can use the desktop panel instead of typing every action into the command-line console. A `CAVLAB Sim Control` shortcut is on my Windows desktop. Start CARLA and traffic, then double-click that shortcut or `Start_CAVLAB.bat`; I can also run this from PowerShell:
 
 ```powershell
 cd C:\Users\mitch\Documents\cav-security-lab

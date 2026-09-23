@@ -1,19 +1,31 @@
 # CAV Security Lab
 
-I use this repository for two related research tracks: controlled remote-guidance experiments in CARLA and a benign-only CAN intrusion detection study. The CARLA desktop panel and command-line console let me submit a guidance change to a selected simulated car, observe the vehicle, and save a run record. The CAN pipeline implements the model comparisons in my thesis proposal. These are separate data sources and detectors; CARLA does not provide a native CAN bus stream for the selected vehicle.
+I use this repository for two related research tracks: a benign-only CAN intrusion detection study and controlled vehicle experiments in CARLA. The CAVLAB desktop workspace brings experiment settings, reusable recipes, and saved evidence into one place. The CAN pipeline implements the model comparisons in my thesis proposal. CAN evaluation is offline; no live CAN adapter or detector-to-CARLA connection is implemented.
 
 The [corrected dense baseline](https://github.com/pjmitchell7/can-bus-ids) remains the historical reference. This is a separate implementation and repository for the expanded study.
 
-## Desktop CARLA panel
+## Desktop research workspace
 
-I can use the desktop panel instead of typing every action into the command-line console. A `CAVLAB Sim Control` shortcut is on my Windows desktop. Start CARLA and traffic, then double-click that shortcut or `Start_CAVLAB.bat`; I can also run this from PowerShell:
+Double-click the existing `CAVLAB Sim Control` desktop shortcut or `Start_CAVLAB.bat`. The workspace opens without connecting to a CARLA server. I can also launch it from PowerShell:
 
 ```powershell
 cd C:\Users\mitch\Documents\cav-security-lab
 & C:\carla\venv37\Scripts\pythonw.exe -m cavlab.carla_gui
 ```
 
-The panel scans vehicle IDs, selects a target, and follows it with CARLA's spectator camera. The center area scrolls independently from the header and command bar, so the controls remain reachable in a half-screen window; the run feed has its own scroll bar. There are two control paths: direct vehicle control for collision experiments, and timed guidance sent through Traffic Manager.
+The three tabs follow the research workflow:
+
+| Tab | Purpose |
+| --- | --- |
+| **01 CAN experiments** | Write a research question, choose data and model settings, save a recipe, and generate a PowerShell command for preparation, training, or summarization. |
+| **02 Simulation** | Save a trial setup, connect to CARLA explicitly, select a vehicle, and apply direct control or timed guidance. |
+| **03 Evidence** | Review saved CAN configurations and measurements, inspect current collision reports, and open archived session folders. Development runs remain labeled. |
+
+The CAN page generates commands; training starts when I paste and run one in PowerShell using the separate Python 3.12 `.venv`. Saving a recipe records settings and provenance. Loading one fills the form without starting training, selecting a CARLA actor, or replaying a world. Repeated saves create timestamped files under `runs/recipes/`. See the [workspace guide](docs/RESEARCH_WORKSPACE.md) for the full workflow and reproducibility limits.
+
+For simulation, start CARLA and traffic, click **Connect CARLA**, and open **Simulation**. Scan vehicle IDs, select a target, and follow it with the spectator camera. The pages scroll, and simulation controls reflow into one column in a narrow window. Direct control supports collision experiments; timed guidance uses Traffic Manager.
+
+After updating CAVLAB, close the old panel normally and reopen it to load the new interface and taskbar icon. The shortcut can be refreshed with `scripts/install_shortcut.ps1`; its changes apply to newly launched windows. If an old pinned entry still uses a generic icon, unpin it and pin the newly opened CAVLAB window.
 
 ### Direct control and collisions
 
@@ -23,7 +35,7 @@ After selecting a vehicle, I use **DIRECT CONTROL** to enter a target in mph and
 
 The **Collision response** choice applies with the next **Apply Target**. **Coast after impact** is the default: the selected car and contacted vehicles leave autopilot and receive zero throttle, brake, and steering. Their motion continues through CARLA's physics. **Freeze after impact** deliberately zeros linear/angular velocity and holds the brakes for inspection. **Leave controls unchanged** keeps the existing control input after contact. The report records the chosen response and the command submission interval because every imposed response affects measured outcomes. Apply Target or Return to Autopilot ends the response; Brake & Hold ends coasting and brakes the selected vehicle. Other involved vehicles resume autopilot only when their `role_name` was `autopilot`; that attribute is the restoration hint because CARLA has no public autopilot-state getter.
 
-The **Collision reports** panel retains selectable incidents. **View** opens a scrollable report, **Open HTML** opens the report with its speed chart, and **Export** saves HTML, CSV trajectory data, and JSON under the run's `collisions/` folder. A report shows the participants, sampled pre-contact speeds and sample age, relative speed and radial approach speed where both vehicles were observed, peak impulse in N s, contact count, sampled vector velocity change, displacement, heading change, and roll angle. The raw sensor position is the sensor's location, not a measured point of contact.
+The **Collision reports** panel in **Evidence** retains selectable incidents. **View** opens a scrollable report, **Open HTML** opens the report with its speed chart, and **Export** saves HTML, CSV trajectory data, and JSON under the run's `collisions/` folder. A report shows the participants, sampled pre-contact speeds and sample age, relative speed and radial approach speed where both vehicles were observed, peak impulse in N s, contact count, sampled vector velocity change, displacement, heading change, and roll angle. The raw sensor position is the sensor's location, not a measured point of contact.
 
 All sensor contacts are preserved in the JSONL log. Contacts involving the selected vehicle within 0.75 simulation seconds form one research incident, including secondary objects. Motion capture uses coherent CARLA world snapshots with frame IDs and velocity vectors. The report normally collects three seconds after the latest contact, with a ten-second incident limit; sustained contact at the limit is flagged. A new operator command interrupts an unfinished report and records why. Missing samples and gaps remain visible. Interval velocity change includes the effects of control inputs, friction, and subsequent contacts; it is not an isolated impact measurement or an injury estimate. More details are in [Collision measurement notes](docs/COLLISION_RESEARCH.md).
 

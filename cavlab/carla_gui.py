@@ -1,4 +1,4 @@
-"""Desktop control panel for local CARLA guidance experiments."""
+"""CAN research workspace and CARLA experiment controls."""
 
 from __future__ import annotations
 
@@ -12,24 +12,27 @@ import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from tkinter import ttk
 
-from .carla_console import ROOT, Session, parse_attack
+from .carla_console import Session, parse_attack
 from .collision_research import format_report
 from .direct_drive import DirectDrive
 from .guidance import Guidance
+from .research_ui import ResearchWorkspace, ScrollPage
+from .windows_identity import apply_window_icon, set_app_identity
 
 
 COLORS = {
-    "background": "#15090d",
-    "surface": "#211015",
-    "card": "#29141a",
-    "raised": "#351820",
-    "border": "#542631",
-    "text": "#f5e9ec",
-    "muted": "#b5969e",
-    "red": "#ff4968",
-    "red_dark": "#8d263d",
-    "green": "#8ee0b4",
-    "amber": "#f4c978",
+    "background": "#101318",
+    "surface": "#191e26",
+    "card": "#191e26",
+    "raised": "#252d39",
+    "border": "#35404e",
+    "text": "#eef1f6",
+    "muted": "#a4afc0",
+    "red": "#fa7b89",
+    "red_dark": "#853d50",
+    "green": "#81cfb1",
+    "amber": "#e6be77",
+    "accent": "#aebfdf",
 }
 
 COLLISION_RESPONSES = {
@@ -48,20 +51,11 @@ COLLISION_DESCRIPTIONS = {
 class CarlaPanel:
     def __init__(self, root):
         self.root = root
-        self.root.title("CAVLAB  /  SIM CONTROL")
-        self.root.geometry("1080x760")
-        self.root.minsize(900, 660)
+        self.root.title("CAVLAB | CAN Security Lab")
+        self.root.geometry("1180x820")
+        self.root.minsize(760, 600)
         self.root.configure(bg=COLORS["background"])
-        icon_path = ROOT / "assets" / "cavlab-guidance.ico"
-        if icon_path.is_file():
-            try:
-                self.root.iconbitmap(default=str(icon_path))
-            except tk.TclError:
-                pass
-        try:
-            self.root.attributes("-alpha", 0.985)
-        except tk.TclError:
-            pass
+        apply_window_icon(self.root)
 
         self.executor = ThreadPoolExecutor(max_workers=1)
         self.session = None
@@ -84,11 +78,11 @@ class CarlaPanel:
         self.vehicle_ids = {}
         self.follow_var = tk.BooleanVar(value=True)
         self.mode_var = tk.StringVar(value="observe")
-        self.connection_var = tk.StringVar(value="CONNECTING TO CARLA")
+        self.connection_var = tk.StringVar(value="NOT CONNECTED")
         self.vehicle_var = tk.StringVar()
         self.speed_var = tk.StringVar(value="20")
         self.speed_unit_var = tk.StringVar(value="mph")
-        self.direct_speed_var = tk.StringVar(value="100")
+        self.direct_speed_var = tk.StringVar(value="20")
         self.direct_unit_var = tk.StringVar(value="mph")
         self.direct_steer_var = tk.DoubleVar(value=0.0)
         self.road_follow_var = tk.BooleanVar(value=True)
@@ -113,12 +107,29 @@ class CarlaPanel:
         self._style()
         self._build()
         self.root.protocol("WM_DELETE_WINDOW", self.close)
-        self.root.after(120, self.connect)
         self.root.after(350, self._poll)
 
     def _style(self):
         style = ttk.Style(self.root)
         style.theme_use("clam")
+        self.root.option_add("*TCombobox*Listbox.background", COLORS["raised"])
+        self.root.option_add("*TCombobox*Listbox.foreground", COLORS["text"])
+        self.root.option_add("*TCombobox*Listbox.selectBackground", COLORS["red_dark"])
+        self.root.option_add("*TCombobox*Listbox.selectForeground", COLORS["text"])
+        style.configure("Cav.TNotebook", background=COLORS["background"], borderwidth=0)
+        style.configure("Cav.TNotebook.Tab", background=COLORS["surface"],
+                        foreground=COLORS["muted"], padding=(24, 12), font=("Segoe UI", 10, "bold"))
+        style.map("Cav.TNotebook.Tab", background=[("selected", COLORS["raised"])],
+                  foreground=[("selected", COLORS["text"])])
+        style.configure("Cav.Treeview", background=COLORS["surface"],
+                        fieldbackground=COLORS["surface"], foreground=COLORS["text"],
+                        rowheight=30, borderwidth=0, font=("Segoe UI", 9))
+        style.configure("Cav.Treeview.Heading", background=COLORS["raised"],
+                        foreground=COLORS["text"], font=("Segoe UI", 9, "bold"), relief="flat")
+        style.map("Cav.Treeview", background=[("selected", COLORS["red_dark"])],
+                  foreground=[("selected", COLORS["text"])])
+        style.configure("Vertical.TScrollbar", background=COLORS["raised"],
+                        troughcolor=COLORS["background"], arrowcolor=COLORS["muted"], borderwidth=0)
         style.configure(
             "Cav.TCombobox",
             fieldbackground=COLORS["raised"],
@@ -183,93 +194,89 @@ class CarlaPanel:
         frame.columnconfigure(0, weight=1)
         heading = tk.Frame(frame, bg=COLORS["surface"])
         heading.grid(row=0, column=0, sticky="ew", padx=16, pady=(13, 5))
-        self._label(heading, title.upper(), COLORS["red"], 9, True, "Consolas").pack(anchor="w")
+        self._label(heading, title, COLORS["text"], 12, True).pack(anchor="w")
         if subtitle:
             subtitle_label = self._label(heading, subtitle, COLORS["muted"], 9)
             if subtitle_wrap:
                 subtitle_label.configure(wraplength=subtitle_wrap)
+            subtitle_label.configure(justify="left")
+            heading.bind("<Configure>", lambda event: subtitle_label.configure(wraplength=max(200, event.width)))
             subtitle_label.pack(anchor="w", fill="x", pady=(4, 0))
         return frame, 1
 
     def _build(self):
-        self.root.grid_columnconfigure(0, weight=1)
-        self.root.grid_rowconfigure(2, weight=1)
+        self.root.columnconfigure(0, weight=1)
+        self.root.rowconfigure(1, weight=1)
+        header = tk.Frame(self.root, bg=COLORS["background"])
+        header.grid(row=0, column=0, sticky="ew", padx=22, pady=(16, 12))
+        header.columnconfigure(0, weight=1)
+        brand = tk.Frame(header, bg=COLORS["background"])
+        brand.grid(row=0, column=0, sticky="w")
+        self._label(brand, "CAVLAB", size=21, bold=True).pack(anchor="w")
+        self._label(brand, "CAN security research  /  Experiment workspace", COLORS["muted"], 9).pack(anchor="w")
+        link = tk.Frame(header, bg=COLORS["background"])
+        link.grid(row=0, column=1, sticky="e")
+        self.connection_led = self._label(link, "●", COLORS["muted"], 12)
+        self.connection_led.pack(side="left", padx=(0, 6))
+        self.connection_label = self._label(link, "CARLA · not connected", COLORS["muted"], 9)
+        self.connection_label.pack(side="left", padx=(0, 12))
+        self._button(link, "Connect CARLA", self.connect, compact=True).pack(side="left")
 
-        header = tk.Frame(self.root, bg=COLORS["surface"], height=76)
-        header.grid(row=0, column=0, sticky="ew")
-        header.grid_propagate(False)
-        header.grid_columnconfigure(0, weight=1)
-        title_area = tk.Frame(header, bg=COLORS["surface"])
-        title_area.grid(row=0, column=0, sticky="w", padx=22, pady=13)
-        self._label(title_area, "CAVLAB  //  SIM CONTROL", COLORS["text"], 17, True, "Consolas").pack(anchor="w")
-        self._label(title_area, "REMOTE GUIDANCE LAB  ·  LOCAL SIMULATION", COLORS["muted"], 8, True, "Consolas").pack(anchor="w", pady=(3, 0))
-        right = tk.Frame(header, bg=COLORS["surface"])
-        right.grid(row=0, column=1, sticky="e", padx=20)
-        self.connection_led = tk.Label(right, text="●", bg=COLORS["surface"], fg=COLORS["amber"], font=("Segoe UI", 13))
-        self.connection_led.pack(side="left", padx=(0, 7))
-        self._label(right, "SIM LINK", COLORS["muted"], 8, True, "Consolas").pack(side="left")
-        self.connection_label = self._label(right, self.connection_var.get(), COLORS["amber"], 9, True, "Consolas")
-        self.connection_label.pack(side="left", padx=(10, 0))
-        self._button(right, "RETRY LINK", self.connect, compact=True).pack(side="left", padx=(14, 0))
+        self.notebook = ttk.Notebook(self.root, style="Cav.TNotebook")
+        self.notebook.grid(row=1, column=0, sticky="nsew", padx=16)
+        self.can_page = ScrollPage(self.notebook, COLORS)
+        self.sim_page = tk.Frame(self.notebook, bg=COLORS["background"])
+        self.evidence_page = ScrollPage(self.notebook, COLORS)
+        self.notebook.add(self.can_page, text="01  CAN experiments")
+        self.notebook.add(self.sim_page, text="02  Simulation")
+        self.notebook.add(self.evidence_page, text="03  Evidence")
+        self.sim_page.columnconfigure(0, weight=1)
+        self.sim_page.rowconfigure(1, weight=1)
+        self.research = ResearchWorkspace(self, COLORS)
+        self.research.build_can(self.can_page.body)
+        self.research.build_evidence(self.evidence_page.body)
 
-        status_strip = tk.Frame(self.root, bg=COLORS["raised"])
-        status_strip.grid(row=1, column=0, sticky="ew", padx=16, pady=(8, 0))
-        status_strip.columnconfigure(1, weight=1)
-        self.owner_label = self._label(status_strip, self.owner_var, COLORS["amber"], 11, True, "Consolas")
-        self.owner_label.grid(row=0, column=0, sticky="w", padx=12, pady=8)
-        self._label(status_strip, "CONTROL OWNER", COLORS["muted"], 8, True, "Consolas").grid(row=0, column=1, sticky="e", padx=12)
-        self.impact_banner = self._label(status_strip, self.impact_var, COLORS["red"], 10, True)
-        self.impact_banner.configure(wraplength=820, justify="left")
-        self.impact_banner.grid(row=1, column=0, columnspan=2, sticky="ew", padx=12, pady=(0, 9))
+        status = tk.Frame(self.sim_page, bg=COLORS["surface"])
+        status.grid(row=0, column=0, sticky="ew", pady=(10, 8))
+        status.columnconfigure(0, weight=1)
+        self.owner_label = self._label(status, self.owner_var, COLORS["muted"], 10, True)
+        self.owner_label.grid(row=0, column=0, sticky="w", padx=14, pady=(9, 2))
+        self._label(status, "Physical sandbox · direct controls assume actuator takeover", COLORS["muted"], 9).grid(
+            row=1, column=0, sticky="w", padx=14, pady=(0, 10))
+        self._button(status, "Brake & hold", self.brake_direct, primary=True, compact=True).grid(
+            row=0, column=1, rowspan=2, padx=12)
+        self.impact_banner = self._label(status, self.impact_var, COLORS["red"], 10, True)
+        self.impact_banner.configure(wraplength=700, justify="left")
+        self.impact_banner.grid(row=2, column=0, columnspan=2, sticky="ew", padx=14, pady=(0, 10))
         self.impact_banner.grid_remove()
-        status_strip.bind("<Configure>", lambda event: self.impact_banner.configure(wraplength=max(300, event.width - 24)))
+        status.bind("<Configure>", lambda event: self.impact_banner.configure(wraplength=max(300, event.width - 28)))
 
-        scroll_host = tk.Frame(self.root, bg=COLORS["background"])
-        scroll_host.grid(row=2, column=0, sticky="nsew", padx=16, pady=(10, 12))
-        self.main_scroll_host = scroll_host
-        scroll_host.grid_rowconfigure(0, weight=1)
-        scroll_host.grid_columnconfigure(0, weight=1)
-        self.main_canvas = tk.Canvas(
-            scroll_host, bg=COLORS["background"], highlightthickness=0, bd=0
-        )
-        self.main_canvas.grid(row=0, column=0, sticky="nsew")
-        self.main_scrollbar = ttk.Scrollbar(
-            scroll_host, orient="vertical", command=self.main_canvas.yview
-        )
-        self.main_scrollbar.grid(row=0, column=1, sticky="ns", padx=(5, 0))
-        self.main_canvas.configure(yscrollcommand=self.main_scrollbar.set)
-        main = tk.Frame(self.main_canvas, bg=COLORS["background"])
-        self.main_canvas_window = self.main_canvas.create_window(
-            (0, 0), window=main, anchor="nw"
-        )
-        main.bind(
-            "<Configure>",
-            lambda _event: self.main_canvas.configure(
-                scrollregion=self.main_canvas.bbox("all")
-            ),
-        )
-        self.main_canvas.bind(
-            "<Configure>",
-            lambda event: self.main_canvas.itemconfigure(
-                self.main_canvas_window, width=event.width
-            ),
-        )
-        self.root.bind_all("<MouseWheel>", self._scroll_main, add="+")
-        self.root.bind_all("<Button-4>", self._scroll_main, add="+")
-        self.root.bind_all("<Button-5>", self._scroll_main, add="+")
-        main.grid_columnconfigure(0, minsize=390, weight=4)
-        main.grid_columnconfigure(1, minsize=430, weight=6)
-        main.grid_rowconfigure(0, weight=1)
+        sim_scroll = ScrollPage(self.sim_page, COLORS)
+        sim_scroll.grid(row=1, column=0, sticky="nsew")
+        main = sim_scroll.body
+        main.columnconfigure(0, weight=1)
         left = tk.Frame(main, bg=COLORS["background"])
-        left.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
-        left.grid_columnconfigure(0, weight=1)
         right_col = tk.Frame(main, bg=COLORS["background"])
-        right_col.grid(row=0, column=1, sticky="nsew", padx=(8, 0))
-        right_col.grid_columnconfigure(0, weight=1)
-        right_col.grid_rowconfigure(1, weight=1)
+        left.columnconfigure(0, weight=1)
+        right_col.columnconfigure(0, weight=1)
+        self.research.build_sim_recipe(left)
+        layout = {"wide": None}
+        def arrange(event):
+            wide = event.width >= 1040
+            if layout["wide"] == wide:
+                return
+            layout["wide"] = wide
+            left.grid(row=0, column=0, sticky="new", padx=(0, 7) if wide else 0)
+            right_col.grid(row=0 if wide else 1, column=1 if wide else 0,
+                           sticky="new", padx=(7, 0) if wide else 0)
+            main.columnconfigure(1, weight=1 if wide else 0, minsize=0, uniform="simulation" if wide else "")
+            main.columnconfigure(0, weight=1, uniform="simulation" if wide else "")
+        main.bind("<Configure>", arrange, add="+")
+        left.grid(row=0, column=0, sticky="new")
+        right_col.grid(row=1, column=0, sticky="new")
 
         target, row = self._card(left, "Vehicle target", "Pick an actor ID, then watch the camera lock onto it.")
-        target.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        target.grid(row=1, column=0, sticky="ew", pady=(0, 10))
         target_body = tk.Frame(target, bg=COLORS["surface"])
         target_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
         target_body.grid_columnconfigure(0, weight=1)
@@ -284,12 +291,12 @@ class CarlaPanel:
         ).grid(row=2, column=0, columnspan=2, sticky="w", pady=(9, 0))
 
         direct, row = self._card(
-            left, "Direct control", "Drive through traffic with physical collisions. "
+            left, "Direct control", "Control throttle, braking and steering without obstacle avoidance. "
             "Your target stays active until you change it, release control, or the selected impact response takes effect.",
             subtitle_wrap=340,
         )
-        direct.configure(highlightbackground=COLORS["red"], highlightthickness=2)
-        direct.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        direct.configure(highlightbackground=COLORS["border"])
+        direct.grid(row=2, column=0, sticky="ew", pady=(0, 10))
         direct_body = tk.Frame(direct, bg=COLORS["surface"])
         direct_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
         direct_body.columnconfigure(0, weight=1)
@@ -345,13 +352,13 @@ class CarlaPanel:
         policy, row = self._card(
             left,
             "Guidance policy · autopilot only",
-            "Applies to guidance tests below. Direct control is independent. "
+            "Rule-based guidance checks; this is not the CAN detector. "
             "Observe sends with alerts. Enforce blocks speeds outside 0–45 km/h, "
             "offsets beyond ±0.7 m, brake time outside 0–5 s (zero is blocked), "
             "lane changes pending review, and routes over 20 points or >2 m from mapped lanes.",
             subtitle_wrap=340,
         )
-        policy.grid(row=2, column=0, sticky="ew", pady=(0, 10))
+        policy.grid(row=3, column=0, sticky="ew", pady=(0, 10))
         policy_body = tk.Frame(policy, bg=COLORS["surface"])
         policy_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(5, 14))
         policy_body.grid_columnconfigure((0, 1), weight=1)
@@ -364,7 +371,7 @@ class CarlaPanel:
         self._paint_mode("observe")
 
         actions, row = self._card(left, "Autopilot guidance tests", "Return to autopilot before sending these timed requests.", subtitle_wrap=340)
-        actions.grid(row=3, column=0, sticky="ew", pady=(0, 10))
+        actions.grid(row=4, column=0, sticky="ew", pady=(0, 10))
         action_body = tk.Frame(actions, bg=COLORS["surface"])
         action_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
         action_body.grid_columnconfigure(0, weight=1)
@@ -429,9 +436,9 @@ class CarlaPanel:
         self._label(telemetry_body, self.active_var, COLORS["amber"], 9, True, "Consolas").grid(row=2, column=1, sticky="w", pady=(12, 0))
 
         reports, row = self._card(
-            right_col, "Collision reports", "Select an impact to inspect measurements or export JSON, CSV and HTML.",
+            self.research.collision_host, "Collision reports", "Select an impact to inspect measurements or export JSON, CSV and HTML.",
             subtitle_wrap=370)
-        reports.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        reports.grid(row=0, column=0, sticky="ew", pady=(0, 10))
         reports_body = tk.Frame(reports, bg=COLORS["surface"])
         reports_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
         reports_body.columnconfigure(0, weight=1)
@@ -460,7 +467,7 @@ class CarlaPanel:
         report_hint.grid(row=2, column=0, sticky="ew", pady=(6, 0))
         reports_body.bind("<Configure>", lambda event: report_hint.configure(wraplength=max(280, event.width)))
 
-        events, row = self._card(right_col, "Run feed", "Alerts and collision events from this CARLA session.")
+        events, row = self._card(right_col, "Run feed", "Control requests, policy decisions and physical events. CAN IDS is not connected.")
         events.grid(row=2, column=0, sticky="nsew", pady=(0, 10))
         right_col.grid_rowconfigure(1, weight=0)
         right_col.grid_rowconfigure(2, weight=1)
@@ -473,7 +480,7 @@ class CarlaPanel:
         self.feed = tk.Text(
             feed_wrap,
             height=12,
-            bg="#190b0f",
+            bg=COLORS["background"],
             fg=COLORS["text"],
             insertbackground=COLORS["red"],
             selectbackground=COLORS["red_dark"],
@@ -497,27 +504,38 @@ class CarlaPanel:
         self.feed.bind("<Button-5>", self._scroll_feed, add="+")
         self._feed_line("Panel ready. Connect to CARLA, scan traffic, then select a target.", "good")
 
-        footer = tk.Frame(self.root, bg=COLORS["surface"], highlightthickness=1, highlightbackground=COLORS["border"])
-        footer.grid(row=3, column=0, sticky="ew", padx=16, pady=(0, 14))
-        footer.grid_columnconfigure(0, weight=1)
-        command_head = tk.Frame(footer, bg=COLORS["surface"])
-        command_head.grid(row=0, column=0, sticky="ew", padx=14, pady=(10, 3))
-        self._label(command_head, "OPERATOR COMMAND", COLORS["red"], 8, True, "Consolas").pack(side="left")
-        self._label(command_head, "Allowed: vehicles · select · follow · mode · attack · clear · status · help", COLORS["muted"], 8, False, "Consolas").pack(side="right")
+        footer = tk.Frame(self.sim_page, bg=COLORS["surface"])
+        footer.grid(row=2, column=0, sticky="ew", pady=(6, 0))
+        footer.columnconfigure(0, weight=1)
+        command_toggle = tk.BooleanVar(value=False)
         command_row = tk.Frame(footer, bg=COLORS["surface"])
-        command_row.grid(row=1, column=0, sticky="ew", padx=14, pady=(2, 8))
-        command_row.grid_columnconfigure(1, weight=1)
-        self._label(command_row, "CAVLAB >", COLORS["red"], 10, True, "Consolas").grid(row=0, column=0, padx=(0, 9))
+        self._check(footer, "Advanced CARLA commands", command_toggle,
+                    lambda: command_row.grid() if command_toggle.get() else command_row.grid_remove()).grid(
+                        row=0, column=0, sticky="w", padx=12, pady=5)
+        self._button(footer, "Collision reports →", self.research.show_collisions, compact=True).grid(
+            row=0, column=1, padx=8)
+        command_row.grid(row=1, column=0, columnspan=2, sticky="ew", padx=12, pady=(0, 10))
+        command_row.columnconfigure(0, weight=1)
         self.command_entry = self._entry(command_row, tk.StringVar(), width=1)
-        self.command_entry.grid(row=0, column=1, sticky="ew", ipady=7)
+        self.command_entry.grid(row=0, column=0, sticky="ew", ipady=7)
         self.command_entry.bind("<Return>", self.execute_command)
-        self._button(command_row, "EXECUTE", self.execute_command, primary=True, compact=True).grid(row=0, column=2, padx=(8, 0))
+        self._button(command_row, "Execute", self.execute_command, compact=True).grid(row=0, column=1, padx=(8, 0))
+        self._label(command_row, "vehicles · select · follow · mode · attack · clear · status · help", COLORS["muted"], 9).grid(
+            row=1, column=0, columnspan=2, sticky="w", pady=(4, 0))
+        command_row.grid_remove()
 
-        run_row = tk.Frame(footer, bg=COLORS["surface"])
-        run_row.grid(row=2, column=0, sticky="ew", padx=14, pady=(0, 10))
-        run_row.grid_columnconfigure(0, weight=1)
-        self._label(run_row, self.run_var, COLORS["muted"], 8, False, "Consolas").grid(row=0, column=0, sticky="w")
-        self._button(run_row, "CLOSE SESSION", self.close, compact=True).grid(row=0, column=1, sticky="e")
+        app_footer = tk.Frame(self.root, bg=COLORS["background"])
+        app_footer.grid(row=2, column=0, sticky="ew", padx=20, pady=10)
+        app_footer.columnconfigure(0, weight=1)
+        global_owner = self._label(app_footer, self.owner_var, COLORS["amber"], 9, True)
+        global_owner.grid(row=0, column=0, sticky="ew")
+        global_owner.bind("<Configure>", lambda event: global_owner.configure(wraplength=max(250, event.width)))
+        self._label(app_footer, "CAN evaluation is offline · Vehicle-to-CAN adapter not implemented", COLORS["muted"], 8).grid(
+            row=1, column=0, sticky="w", pady=(3, 0))
+        self.global_brake = self._button(app_footer, "Brake & hold", self.brake_direct, primary=True, compact=True)
+        self.global_brake.grid(row=0, column=1, rowspan=2, padx=(12, 8))
+        self.global_brake.configure(state="disabled")
+        self._button(app_footer, "Close session", self.close, compact=True).grid(row=0, column=2, rowspan=2, sticky="e")
 
     def _entry(self, parent, variable, width=10):
         return tk.Entry(
@@ -552,36 +570,6 @@ class CarlaPanel:
     def _collision_response_changed(self, _event=None):
         response = COLLISION_RESPONSES[self.collision_response_var.get()]
         self.collision_description_var.set(COLLISION_DESCRIPTIONS[response])
-
-    def _scroll_main(self, event):
-        widget = self.root.winfo_containing(event.x_root, event.y_root)
-        current = widget
-        in_main = False
-        while current is not None:
-            if current is self.feed or current is self.feed_wrap:
-                return None
-            if current is self.main_scroll_host:
-                in_main = True
-                break
-            if current.winfo_class() in {
-                "Button", "TButton", "Entry", "TEntry", "TCombobox",
-                "Text", "Listbox", "TScrollbar", "Scrollbar", "Spinbox", "TSpinbox", "Scale", "TScale",
-            }:
-                return None
-            current = getattr(current, "master", None)
-        if not in_main:
-            return None
-        if getattr(event, "num", None) == 4:
-            amount = -1
-        elif getattr(event, "num", None) == 5:
-            amount = 1
-        else:
-            amount = -int(event.delta / 120) if event.delta else 0
-            if amount == 0 and event.delta:
-                amount = -1 if event.delta > 0 else 1
-        if amount:
-            self.main_canvas.yview_scroll(amount, "units")
-        return "break"
 
     def _scroll_feed(self, event):
         if getattr(event, "num", None) == 4:
@@ -620,7 +608,7 @@ class CarlaPanel:
 
     def _set_connection(self, text, connected=False, failed=False):
         self.connection_var.set(text)
-        self.connection_label.configure(text=text, fg=COLORS["green"] if connected else COLORS["red"] if failed else COLORS["amber"])
+        self.connection_label.configure(text="CARLA · " + text.lower(), fg=COLORS["green"] if connected else COLORS["red"] if failed else COLORS["amber"])
         self.connection_led.configure(fg=COLORS["green"] if connected else COLORS["red"] if failed else COLORS["amber"])
 
     def _async(self, work, done=None, busy_text="Working..."):
@@ -724,6 +712,7 @@ class CarlaPanel:
     def _update_direct_status(self):
         session = self.session
         actor = getattr(session, "actor", None)
+        self.global_brake.configure(state="normal" if actor is not None else "disabled")
         direct = getattr(session, "direct", None)
         crashed = bool(getattr(session, "direct_crashed", False))
         if actor is None:
@@ -774,7 +763,7 @@ class CarlaPanel:
         response = getattr(self.session, "collision_response", "freeze")
         heading = (("COASTING AFTER IMPACT" if response == "coast" else "FROZEN AFTER IMPACT")
                    if response_active else "LAST IMPACT")
-        suffix = "Measurements and response details are available in Collision reports."
+        suffix = "Measurements and response details are in Evidence → Collision reports."
         self.impact_var.set("{}  ·  Actor {} contacted {}. {}".format(heading, actor_id, other, suffix))
 
     def _show_impact(self, event):
@@ -1318,6 +1307,7 @@ class CarlaPanel:
 
 
 def main():
+    set_app_identity()
     root = tk.Tk()
     CarlaPanel(root)
     root.mainloop()

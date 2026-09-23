@@ -121,13 +121,21 @@ def iter_frames(spec, path):
             for line, row in enumerate(reader, 2):
                 try:
                     dlc = int(row["dlc"])
-                    data = _payload([row.get("data{}".format(i), "00") for i in range(8)], dlc)
+                    if not 0 <= dlc <= 8:
+                        raise ValueError("DLC must be between 0 and 8")
+                    payload = [row.get("data{}".format(i)) for i in range(dlc)]
+                    if any(value is None or not value.strip() for value in payload):
+                        raise ValueError("canonical CSV requires every payload byte within DLC")
+                    data = _payload(payload, dlc)
+                    label = row["label"]
+                    if label is None or not label.strip():
+                        raise ValueError("canonical CSV requires an explicit label on every row")
                     can_id = _can_id(row["can_id"])
                     stamp = _finite_number(row["timestamp"], "timestamp")
                     if end_time is not None and stamp > end_time:
                         break
-                    yield stamp, can_id, dlc, data, _flag(row["label"])
-                except (ValueError, KeyError) as exc:
+                    yield stamp, can_id, dlc, data, _flag(label)
+                except (ValueError, KeyError, TypeError) as exc:
                     raise ValueError("{}:{}: {}".format(path, line, exc)) from exc
     elif fmt == "candump":
         with path.open(encoding="utf-8", errors="replace") as handle:

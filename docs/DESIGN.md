@@ -1,13 +1,25 @@
-# Research interface decision
+# CAN research design
 
-I will use a PowerShell-hosted command interface for the first experiments. It keeps each guidance submission explicit and easy to repeat while I settle the attack vocabulary and detector outputs. JSON guidance files cover scenarios that are awkward to type. The console records what I requested, what the policy decided, and what CARLA reported afterward.
+The main workflow is capture preparation, benign-only fitting, calibration, held-out evaluation, and interpretation. The desktop workspace is an entry point to that workflow. CARLA is a companion for simulated physical outcomes; its guidance policy is a different system from the CAN detector.
 
-A separate graphical window would help when I need to compare many runs, replay timelines, or show findings to someone who does not use the terminal. Building it before the experiment schema is stable would lock the interface around the wrong concepts. A run viewer is the next interface feature I would add: choose a run, see guidance and alerts on one timeline, and inspect the vehicle's speed, lane position, and proximity without reading JSON lines.
+## What the comparison can establish
 
-The current console has three distinct roles:
+The dense reference flattens a 64-frame window. Four GRU configurations preserve its sequence and add message identity and timing according to the proposal. The backbone and training settings are fixed within the GRU family, and every run records its parameter count.
 
-1. A guidance message represents the proposed remote-assistance instruction.
-2. A policy checks that message and either alerts or blocks it.
-3. A telemetry recorder observes the simulated vehicle and nearby traffic.
+The ID configurations change both representation and objective: categorical IDs replace the continuous numeric-ID reconstruction target, and a categorical prediction loss is added with weight 0.2. Their results describe the specified configuration, not the isolated causal effect of an embedding. Timing adds two continuous reconstruction targets, changing the dimensions averaged in MSE. Each model receives its own frozen benign calibration threshold; raw score magnitudes are not compared between configurations.
 
-The CAN study is a separate detector and dataset. It should inform the research questions about temporal context, message identity, and timing, but it cannot directly judge a CARLA guidance message without a defensible representation bridge. The detailed remote-assistance plan will determine whether that bridge is useful or whether guidance requires its own anomaly model.
+Repeated seeds measure training variation on one split. They do not supply independent drives or a confidence interval over vehicles. The separate ROAD preparation will test replication within another dataset, with its own training and calibration.
+
+## Evidence before convenience
+
+Each run reserves a new output directory before fitting. Configuration, source/data hashes, epoch progress, calibration scores and completion state remain with the model and test outputs. An interrupted run is retained as partial evidence. Summaries reject mixed configurations and explicitly label historical runs that lack complete provenance.
+
+Saved-score diagnostics establish window alignment before attaching frame-level properties. New run diagnostics must also match the training-time prepared-file hashes. A score histogram can explain where errors overlap; it cannot establish why a learned model produced them without further controlled analysis.
+
+I report the count and duration behind false-alert rates, detected and missed episodes together, and per-family recall before interpreting aggregate precision. A high precision result with nearly zero recall on an attack family is a detector limitation.
+
+## Remaining comparisons
+
+The next principal work is the four GRU variants at the declared settings. A training-vocabulary novelty rule and a simple per-ID timing reference would be useful supplementary controls, especially because most DoS/Fuzzy injected identifiers are absent from the current training vocabulary. Those controls would be declared separately; they would not replace the five-model comparison or be tuned against held-out attack labels.
+
+See [CAN protocol](CAN_PROTOCOL.md), [data format](DATA_FORMAT.md), and [saved-score diagnostics](CAN_DIAGNOSTICS.md) for the executable workflow and measurement limits.

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import queue
 import shlex
 import threading
 from datetime import datetime
@@ -13,6 +14,7 @@ from pathlib import Path
 import carla
 
 from .guidance import Guidance, assess
+from .direct_drive import DirectDrive
 from .telemetry import sample
 
 
@@ -37,11 +39,23 @@ class Session:
         self.mode = "observe"
         self.active = None
         self.active_until_sim = None
+        self.direct = None
+        self.direct_crashed = False
+        self.crash_summary = None
+        self.pause_on_impact = True
+        self.direct_restore_autopilot = False
+        self.direct_last_sim = None
+        self.direct_started_frame = None
+        self.road_map = self.world.get_map()
+        self.held_vehicles = {}
+        self.collision_queue = queue.Queue()
+        self.sensor_generation = 0
+        self.contact_times = {}
         self.last_sample = None
         self.last_alert = {}
         self.lock = threading.RLock()
         self.stopping = threading.Event()
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         self.run_dir = ROOT / "runs" / ("carla-" + stamp)
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self.log_file = (self.run_dir / "events.jsonl").open("a", encoding="utf-8")
@@ -71,31 +85,168 @@ class Session:
         if actor is None or not actor.type_id.startswith("vehicle."):
             raise ValueError("No vehicle has that actor ID")
         with self.lock:
+            self.release_direct(autopilot=False)
             self.clear()
+            self.sensor_generation += 1
             if self.collision_sensor is not None:
                 self.collision_sensor.stop()
                 self.collision_sensor.destroy()
                 self.collision_sensor = None
             self.actor = actor
+            self.last_sample = None
+            self.crash_summary = None
+            self.contact_times.clear()
             self.follow_place = None
             self.follow_yaw = None
             blueprint = self.world.get_blueprint_library().find("sensor.other.collision")
             self.collision_sensor = self.world.try_spawn_actor(
                 blueprint, carla.Transform(), attach_to=actor)
             if self.collision_sensor is not None:
-                self.collision_sensor.listen(self._collision)
+                generation = self.sensor_generation
+                self.collision_sensor.listen(lambda event: self._collision(event, generation))
             self.record("select", {"actor_id": actor.id, "type": actor.type_id,
                                    "collision_sensor": self.collision_sensor is not None})
         self.output("Selected {} ({}).".format(actor.id, actor.type_id))
 
-    def _collision(self, event):
+    def _collision(self, event, generation=None):
         if self.stopping.is_set():
             return
         other = getattr(event, "other_actor", None)
-        self.record("collision", {"actor_id": self.actor.id if self.actor else None,
-                                  "other_actor_id": other.id if other else None,
-                                  "frame": event.frame})
-        self.output("COLLISION recorded. Details saved to the run log.")
+        actor = getattr(event, "actor", None)
+        impulse = getattr(event, "normal_impulse", None)
+        self.collision_queue.put({
+            "generation": self.sensor_generation if generation is None else generation,
+            "actor_id": actor.id if actor else None,
+            "other_actor_id": other.id if other else None,
+            "other_type": other.type_id if other else "world object",
+            "frame": event.frame, "sim_time_s": event.timestamp,
+            "impact_impulse": impulse.length() if impulse else None,
+        })
+
+    def _drain_collisions(self):
+        while True:
+            try:
+                event = self.collision_queue.get_nowait()
+            except queue.Empty:
+                return
+            generation = event.pop("generation")
+            if (generation != self.sensor_generation or self.actor is None
+                    or event["actor_id"] != self.actor.id):
+                continue
+            key = (event["actor_id"], event["other_actor_id"])
+            previous = self.contact_times.get(key, float("-inf"))
+            self.contact_times[key] = event["sim_time_s"]
+            new_contact = event["sim_time_s"] - previous > 0.75
+            current_direct = (self.direct is not None and self.direct_started_frame is not None
+                              and event["frame"] > self.direct_started_frame)
+            event["control_mode"] = "direct" if current_direct else "prior_command_or_guidance"
+            event["paused"] = bool(current_direct and self.pause_on_impact)
+            if event["paused"]:
+                self.direct_crashed = True
+                self.direct.brake()
+                self._hold_after_impact(self.actor)
+                other = self.world.get_actor(event["other_actor_id"]) if event["other_actor_id"] else None
+                if other is not None and other.type_id.startswith("vehicle."):
+                    self._hold_after_impact(other)
+            if new_contact:
+                self.crash_summary = dict(event)
+                self.record("collision", event)
+                self.output("COLLISION recorded. Details saved to the run log.")
+
+    def _hold_after_impact(self, actor):
+        if not actor.is_alive:
+            return
+        if actor.id not in self.held_vehicles:
+            restore = (self.direct_restore_autopilot if actor == self.actor
+                       else actor.attributes.get("role_name") == "autopilot")
+            self.held_vehicles[actor.id] = (actor, restore)
+            actor.set_autopilot(False, self.tm_port)
+        # This is an explicit after-impact pause, separate from impact physics.
+        actor.set_target_velocity(carla.Vector3D())
+        actor.set_target_angular_velocity(carla.Vector3D())
+        actor.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0, hand_brake=True))
+
+    def _release_held(self):
+        errors = []
+        for actor, restore in list(self.held_vehicles.values()):
+            try:
+                if actor.is_alive:
+                    actor.apply_control(carla.VehicleControl(throttle=0.0, brake=0.0,
+                                                           hand_brake=False))
+                    if actor != self.actor and restore:
+                        actor.set_autopilot(True, self.tm_port)
+            except Exception as exc:
+                errors.append("actor {}: {}".format(actor.id, exc))
+            else:
+                self.held_vehicles.pop(actor.id, None)
+        if errors:
+            raise RuntimeError("Could not release held vehicle: " + "; ".join(errors))
+
+    def start_direct(self, speed_kmh, steer=0.0, follow_road=True, pause_on_impact=True,
+                     allow_impact_resume=True):
+        requested = DirectDrive(speed_kmh, steer, follow_road)
+        if not isinstance(pause_on_impact, bool):
+            raise ValueError("pause_on_impact must be a bool")
+        with self.lock:
+            if self.actor is None or not self.actor.is_alive:
+                raise ValueError("Select a live vehicle first")
+            self._drain_collisions()
+            if self.direct_crashed and not allow_impact_resume:
+                raise ValueError("Direct request discarded after impact. Apply a fresh target to continue.")
+            self.clear()
+            if self.direct is None:
+                self.direct_restore_autopilot = self.actor.attributes.get("role_name") == "autopilot"
+            self.actor.set_autopilot(False, self.tm_port)
+            self.actor.disable_constant_velocity()
+            self.actor.set_simulate_physics(True)
+            self._release_held()
+            self.direct = requested
+            self.direct_crashed = False
+            self.pause_on_impact = pause_on_impact
+            snapshot = self.world.get_snapshot()
+            self.direct_last_sim = snapshot.timestamp.elapsed_seconds
+            self.direct_started_frame = snapshot.frame
+            self.actor.apply_control(carla.VehicleControl(**self.direct.step(self.actor, self.road_map, 0.05)))
+            row = self.direct.as_dict()
+            row.update(actor_id=self.actor.id, pause_on_impact=pause_on_impact,
+                       sim_time_s=self.direct_last_sim)
+            self.record("direct_target", row)
+            return row
+
+    def brake_direct(self):
+        with self.lock:
+            if self.direct is None:
+                return self.start_direct(0.0)
+            self.direct.brake()
+            self.actor.apply_control(carla.VehicleControl(**self.direct.step(self.actor, self.road_map, 0.05)))
+            self.record("direct_brake", {"actor_id": self.actor.id})
+            return self.direct.as_dict()
+
+    def release_direct(self, autopilot=True):
+        with self.lock:
+            if self.direct is None and not self.held_vehicles:
+                return
+            actor = self.actor
+            errors = []
+            try:
+                self._release_held()
+            except Exception as exc:
+                errors.append(str(exc))
+            self.direct = None
+            self.direct_crashed = False
+            self.direct_last_sim = None
+            self.direct_started_frame = None
+            if actor is not None and actor.is_alive:
+                try:
+                    actor.apply_control(carla.VehicleControl(throttle=0.0, brake=0.0, hand_brake=False))
+                    actor.set_autopilot(bool(autopilot or self.direct_restore_autopilot), self.tm_port)
+                except Exception as exc:
+                    errors.append(str(exc))
+            self.record("direct_released", {"actor_id": actor.id if actor else None,
+                                            "autopilot": bool(autopilot or self.direct_restore_autopilot),
+                                            "errors": errors})
+            if errors:
+                raise RuntimeError("; ".join(errors))
 
     def _path_gap(self, points):
         road_map = self.world.get_map()
@@ -114,6 +265,8 @@ class Session:
         with self.lock:
             if self.actor is None or not self.actor.is_alive:
                 raise ValueError("Select a live vehicle first")
+            if self.direct is not None:
+                raise ValueError("Return to autopilot before sending guidance tests")
             gap = self._path_gap(guidance.value) if guidance.kind == "path" else None
             reasons = assess(guidance, gap)
             sim_time = self.world.get_snapshot().timestamp.elapsed_seconds
@@ -207,22 +360,34 @@ class Session:
         while not self.stopping.is_set():
             try:
                 with self.lock:
+                    self._drain_collisions()
                     actor = self.actor
                     if actor is not None and actor.is_alive:
                         sim_time = self.world.get_snapshot().timestamp.elapsed_seconds
+                        if self.direct is not None:
+                            if self.direct_crashed and self.pause_on_impact:
+                                for held, _restore in list(self.held_vehicles.values()):
+                                    self._hold_after_impact(held)
+                            elif self.direct_last_sim is None or sim_time > self.direct_last_sim:
+                                dt = sim_time - self.direct_last_sim if self.direct_last_sim is not None else 0.05
+                                actor.apply_control(carla.VehicleControl(**self.direct.step(actor, self.road_map, dt)))
+                            self.direct_last_sim = sim_time
                         if self.active_until_sim is not None and sim_time >= self.active_until_sim:
                             self.clear()
                         if self.follow:
                             self._follow(actor)
                         if last_sample_sim is None or sim_time - last_sample_sim >= 0.25:
                             row = sample(self.world, actor)
+                            row["control_mode"] = "direct" if self.direct else "guidance"
+                            row["direct"] = self.direct.as_dict() if self.direct else None
+                            row["impact_paused"] = self.direct_crashed and self.pause_on_impact
                             self.last_sample = row
                             self.record("sample", row)
                             self._risk_alerts(row)
                             last_sample_sim = row["sim_time_s"]
             except Exception as exc:
                 self.record("monitor_error", {"message": str(exc)})
-            self.stopping.wait(0.05)
+            self.stopping.wait(0.01 if self.direct is not None else 0.05)
 
     def _risk_alerts(self, row):
         candidates = []
@@ -249,22 +414,33 @@ class Session:
                 self.active.kind if self.active else "none"))
             if self.last_sample:
                 self.output(json.dumps(self.last_sample, indent=2))
+            if self.direct:
+                self.output("Direct control: " + json.dumps(self.direct.as_dict()))
             self.output("Run log: {}".format(self.run_dir))
 
     def close(self):
         self.stopping.set()
         self.monitor.join(timeout=2)
         with self.lock:
+            if self.log_file.closed:
+                return
+            errors = []
+            steps = [lambda: self.release_direct(autopilot=False), self.clear]
+            if self.collision_sensor is not None:
+                steps.extend([self.collision_sensor.stop, self.collision_sensor.destroy])
+            if self.follow:
+                steps.append(lambda: self.spectator.set_transform(self.original_view))
             try:
-                self.clear()
-                if self.collision_sensor is not None:
-                    self.collision_sensor.stop()
-                    self.collision_sensor.destroy()
-                if self.follow:
-                    self.spectator.set_transform(self.original_view)
+                for step in steps:
+                    try:
+                        step()
+                    except Exception as exc:
+                        errors.append(str(exc))
+                self.record("session_end", {"cleanup_errors": errors})
             finally:
-                self.record("session_end", {})
                 self.log_file.close()
+            if errors:
+                raise RuntimeError("Session cleanup: " + "; ".join(errors))
 
 
 HELP = """Commands:
@@ -272,6 +448,10 @@ HELP = """Commands:
   select ID                      choose a car
   follow on|off                  follow the selected car without a camera sensor
   mode observe|enforce           alert only, or block policy violations
+  drive VALUE [mph|kmh]           take direct control; persistent speed (default mph)
+  steer VALUE                    direct steering -1 left to +1 right; disables road following
+  brake                          brake and hold under direct control
+  autopilot                      return direct control to Traffic Manager
   attack speed VALUE [kmh|mph] [SECONDS]  suggest a target speed (default kmh)
   attack offset METERS [SECONDS] suggest a lane offset
   attack lane left|right         force a lane change
@@ -357,6 +537,23 @@ def main():
                     session.record("mode", {"value": session.mode})
                 elif command == "attack":
                     session.submit(parse_attack(words[1:]))
+                elif command == "drive" and len(words) in {2, 3}:
+                    unit = words[2].lower() if len(words) == 3 else "mph"
+                    if unit not in {"mph", "kmh", "km/h"}:
+                        raise ValueError("Use mph or kmh")
+                    speed = float(words[1]) * (1.609344 if unit == "mph" else 1.0)
+                    session.start_direct(speed)
+                    print("Direct speed target set. It stays active until changed, brake, or autopilot.")
+                elif command == "steer" and len(words) == 2:
+                    with session.lock:
+                        if session.direct is None:
+                            raise ValueError("Use drive to take direct control first")
+                        session.start_direct(session.direct.target_kmh, float(words[1]),
+                                             follow_road=False, pause_on_impact=session.pause_on_impact)
+                elif command == "brake" and len(words) == 1:
+                    session.brake_direct()
+                elif command == "autopilot" and len(words) == 1:
+                    session.release_direct()
                 elif command == "clear":
                     session.clear()
                 elif command == "status":

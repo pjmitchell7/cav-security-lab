@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from tkinter import ttk
 
 from .carla_console import ROOT, Session, parse_attack
+from .direct_drive import DirectDrive
 from .guidance import Guidance
 
 
@@ -50,6 +51,12 @@ class CarlaPanel:
         self.executor = ThreadPoolExecutor(max_workers=1)
         self.session = None
         self.busy = False
+        self.pending_direct = None
+        self.pending_direct_after_impact = False
+        self.closing = False
+        self.impact_window = None
+        self.seen_impacts = set()
+        self.last_impact_event = None
         self.log_offset = 0
         self.collision_count = 0
         self.last_risk_shown = {}
@@ -60,10 +67,19 @@ class CarlaPanel:
         self.vehicle_var = tk.StringVar()
         self.speed_var = tk.StringVar(value="20")
         self.speed_unit_var = tk.StringVar(value="mph")
+        self.direct_speed_var = tk.StringVar(value="100")
+        self.direct_unit_var = tk.StringVar(value="mph")
+        self.direct_steer_var = tk.DoubleVar(value=0.0)
+        self.road_follow_var = tk.BooleanVar(value=True)
+        self.pause_impact_var = tk.BooleanVar(value=True)
+        self.owner_var = tk.StringVar(value="NO TARGET")
+        self.direct_status_var = tk.StringVar(value="Select a vehicle to take direct control.")
+        self.impact_var = tk.StringVar(value="")
+        self.impact_detail_var = tk.StringVar(value="")
         self.offset_var = tk.StringVar(value="0.5")
         self.duration_var = tk.StringVar(value="8")
         self.brake_var = tk.StringVar(value="2")
-        self.metric_speed = tk.StringVar(value="--.- km/h")
+        self.metric_speed = tk.StringVar(value="--.- mph\n--.- km/h")
         self.metric_nearest = tk.StringVar(value="No vehicle selected")
         self.metric_lane = tk.StringVar(value="Awaiting telemetry")
         self.metric_position = tk.StringVar(value="X --   Y --")
@@ -155,7 +171,7 @@ class CarlaPanel:
 
     def _build(self):
         self.root.grid_columnconfigure(0, weight=1)
-        self.root.grid_rowconfigure(1, weight=1)
+        self.root.grid_rowconfigure(2, weight=1)
 
         header = tk.Frame(self.root, bg=COLORS["surface"], height=76)
         header.grid(row=0, column=0, sticky="ew")
@@ -174,8 +190,20 @@ class CarlaPanel:
         self.connection_label.pack(side="left", padx=(10, 0))
         self._button(right, "RETRY LINK", self.connect, compact=True).pack(side="left", padx=(14, 0))
 
+        status_strip = tk.Frame(self.root, bg=COLORS["raised"])
+        status_strip.grid(row=1, column=0, sticky="ew", padx=16, pady=(8, 0))
+        status_strip.columnconfigure(1, weight=1)
+        self.owner_label = self._label(status_strip, self.owner_var, COLORS["amber"], 11, True, "Consolas")
+        self.owner_label.grid(row=0, column=0, sticky="w", padx=12, pady=8)
+        self._label(status_strip, "CONTROL OWNER", COLORS["muted"], 8, True, "Consolas").grid(row=0, column=1, sticky="e", padx=12)
+        self.impact_banner = self._label(status_strip, self.impact_var, COLORS["red"], 10, True)
+        self.impact_banner.configure(wraplength=820, justify="left")
+        self.impact_banner.grid(row=1, column=0, columnspan=2, sticky="ew", padx=12, pady=(0, 9))
+        self.impact_banner.grid_remove()
+        status_strip.bind("<Configure>", lambda event: self.impact_banner.configure(wraplength=max(300, event.width - 24)))
+
         scroll_host = tk.Frame(self.root, bg=COLORS["background"])
-        scroll_host.grid(row=1, column=0, sticky="nsew", padx=16, pady=(10, 12))
+        scroll_host.grid(row=2, column=0, sticky="nsew", padx=16, pady=(10, 12))
         self.main_scroll_host = scroll_host
         scroll_host.grid_rowconfigure(0, weight=1)
         scroll_host.grid_columnconfigure(0, weight=1)
@@ -233,15 +261,61 @@ class CarlaPanel:
             target_body, self.selected_var, COLORS["muted"], 9, False, "Consolas"
         ).grid(row=2, column=0, columnspan=2, sticky="w", pady=(9, 0))
 
+        direct, row = self._card(
+            left, "Direct control", "Drive through traffic with physical collisions. "
+            "Your latest target stays active until you change it or release control.",
+            subtitle_wrap=340,
+        )
+        direct.configure(highlightbackground=COLORS["red"], highlightthickness=2)
+        direct.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        direct_body = tk.Frame(direct, bg=COLORS["surface"])
+        direct_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
+        direct_body.columnconfigure(0, weight=1)
+        speed_line = tk.Frame(direct_body, bg=COLORS["surface"])
+        speed_line.grid(row=0, column=0, sticky="ew", pady=(0, 8))
+        self._label(speed_line, "TARGET", COLORS["muted"], 9, True).pack(side="left", padx=(0, 8))
+        self._entry(speed_line, self.direct_speed_var, width=7).pack(side="left")
+        self.direct_unit_combo = ttk.Combobox(speed_line, textvariable=self.direct_unit_var,
+            values=("mph", "km/h"), state="readonly", width=6, style="Cav.TCombobox")
+        self.direct_unit_combo.pack(side="left", padx=6)
+        self._button(speed_line, "APPLY TARGET", self.apply_direct, primary=True, compact=True).pack(side="right")
+        self._check(direct_body, "Follow road · ignore traffic and lights", self.road_follow_var,
+                    self._steering_mode).grid(row=1, column=0, sticky="w")
+        steering_line = tk.Frame(direct_body, bg=COLORS["surface"])
+        steering_line.grid(row=2, column=0, sticky="ew", pady=(3, 3))
+        steering_line.columnconfigure(1, weight=1)
+        self._label(steering_line, "LEFT", COLORS["muted"], 8).grid(row=0, column=0)
+        self.steer_scale = tk.Scale(steering_line, from_=-1.0, to=1.0, resolution=0.05,
+            orient="horizontal", variable=self.direct_steer_var, bg=COLORS["surface"],
+            fg=COLORS["text"], troughcolor=COLORS["raised"], highlightthickness=0,
+            activebackground=COLORS["red"], relief="flat", length=190, width=12,
+            font=("Consolas", 9))
+        self.steer_scale.grid(row=0, column=1, sticky="ew", padx=8)
+        self._label(steering_line, "RIGHT", COLORS["muted"], 8).grid(row=0, column=2)
+        self.steering_hint = self._label(direct_body, "Road steering active. Uncheck follow road for manual steering.", COLORS["muted"], 9)
+        self.steering_hint.configure(wraplength=340, justify="left")
+        self.steering_hint.grid(row=3, column=0, sticky="ew", pady=(0, 7))
+        self._check(direct_body, "Pause both vehicles after impact", self.pause_impact_var).grid(row=4, column=0, sticky="w")
+        direct_buttons = tk.Frame(direct_body, bg=COLORS["surface"])
+        direct_buttons.grid(row=5, column=0, sticky="ew", pady=(10, 7))
+        direct_buttons.columnconfigure((0, 1), weight=1)
+        self._button(direct_buttons, "BRAKE & HOLD", self.brake_direct, primary=True, compact=True).grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        self._button(direct_buttons, "RETURN TO AUTOPILOT", self.release_direct, compact=True).grid(row=0, column=1, sticky="ew", padx=(4, 0))
+        direct_status = self._label(direct_body, self.direct_status_var, COLORS["amber"], 9, False, "Consolas")
+        direct_status.configure(wraplength=340, justify="left")
+        direct_status.grid(row=6, column=0, sticky="ew")
+        self._steering_mode()
+
         policy, row = self._card(
             left,
-            "Policy gate",
+            "Guidance policy · autopilot only",
+            "Applies to guidance tests below. Direct control is independent. "
             "Observe sends with alerts. Enforce blocks speeds outside 0–45 km/h, "
             "offsets beyond ±0.7 m, brake time outside 0–5 s (zero is blocked), "
             "lane changes pending review, and routes over 20 points or >2 m from mapped lanes.",
             subtitle_wrap=340,
         )
-        policy.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        policy.grid(row=2, column=0, sticky="ew", pady=(0, 10))
         policy_body = tk.Frame(policy, bg=COLORS["surface"])
         policy_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(5, 14))
         policy_body.grid_columnconfigure((0, 1), weight=1)
@@ -253,8 +327,8 @@ class CarlaPanel:
         self.policy_hint.grid(row=1, column=0, columnspan=2, sticky="w", pady=(10, 0))
         self._paint_mode("observe")
 
-        actions, row = self._card(left, "Guidance tests", "Requests are sent to the selected CARLA traffic actor.")
-        actions.grid(row=2, column=0, sticky="ew", pady=(0, 10))
+        actions, row = self._card(left, "Autopilot guidance tests", "Return to autopilot before sending these timed requests.", subtitle_wrap=340)
+        actions.grid(row=3, column=0, sticky="ew", pady=(0, 10))
         action_body = tk.Frame(actions, bg=COLORS["surface"])
         action_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
         action_body.grid_columnconfigure(0, weight=1)
@@ -354,7 +428,7 @@ class CarlaPanel:
         self._feed_line("Panel ready. Connect to CARLA, scan traffic, then select a target.", "good")
 
         footer = tk.Frame(self.root, bg=COLORS["surface"], highlightthickness=1, highlightbackground=COLORS["border"])
-        footer.grid(row=2, column=0, sticky="ew", padx=16, pady=(0, 14))
+        footer.grid(row=3, column=0, sticky="ew", padx=16, pady=(0, 14))
         footer.grid_columnconfigure(0, weight=1)
         command_head = tk.Frame(footer, bg=COLORS["surface"])
         command_head.grid(row=0, column=0, sticky="ew", padx=14, pady=(10, 3))
@@ -391,6 +465,20 @@ class CarlaPanel:
             font=("Consolas", 10),
         )
 
+    def _check(self, parent, text, variable, command=None):
+        return tk.Checkbutton(parent, text=text, variable=variable, command=command,
+            bg=parent.cget("bg"), fg=COLORS["text"], selectcolor=COLORS["raised"],
+            activebackground=COLORS["surface"], activeforeground=COLORS["text"],
+            font=("Segoe UI", 9), highlightthickness=0, anchor="w")
+
+    def _steering_mode(self):
+        following = self.road_follow_var.get()
+        self.steer_scale.configure(state="disabled" if following else "normal")
+        self.steering_hint.configure(text=(
+            "Road steering active. Uncheck follow road for manual steering."
+            if following else "Manual steering: adjust left/right, then Apply Target."
+        ))
+
     def _scroll_main(self, event):
         widget = self.root.winfo_containing(event.x_root, event.y_root)
         current = widget
@@ -403,7 +491,7 @@ class CarlaPanel:
                 break
             if current.winfo_class() in {
                 "Button", "TButton", "Entry", "TEntry", "TCombobox",
-                "Text", "TScrollbar", "Scrollbar", "Spinbox", "TSpinbox",
+                "Text", "TScrollbar", "Scrollbar", "Spinbox", "TSpinbox", "Scale", "TScale",
             }:
                 return None
             current = getattr(current, "master", None)
@@ -473,15 +561,196 @@ class CarlaPanel:
             self.busy = False
             try:
                 value = result.result()
+                if done:
+                    done(value)
             except Exception as exc:
                 self._set_connection("COMMAND ERROR", failed=True)
                 self._feed_line(str(exc), "alert")
-                return
-            if done:
-                done(value)
-            self._set_connection("CONNECTED", connected=True)
+            else:
+                self._set_connection("CONNECTED", connected=True)
+            finally:
+                if not self.closing:
+                    self.root.after(0, self._drain_direct)
 
         future.add_done_callback(lambda result: self.root.after(0, complete, result))
+
+    def apply_direct(self):
+        try:
+            speed = float(self.direct_speed_var.get())
+            speed_kmh = speed * 1.609344 if self.direct_unit_var.get() == "mph" else speed
+            steer = self.direct_steer_var.get()
+            following = bool(self.road_follow_var.get())
+            DirectDrive(speed_kmh, steer, following)
+        except (ValueError, TypeError, tk.TclError) as exc:
+            self._feed_line(str(exc), "alert")
+            return
+        self._queue_direct("start", {
+            "speed_kmh": speed_kmh, "steer": steer, "follow_road": following,
+            "pause_on_impact": bool(self.pause_impact_var.get()),
+        })
+
+    def brake_direct(self):
+        self._queue_direct("brake", {})
+
+    def release_direct(self):
+        self._queue_direct("release", {})
+
+    def _queue_direct(self, action, values):
+        session = self.session
+        actor = getattr(session, "actor", None)
+        if actor is None:
+            self._feed_line("Connect and select a vehicle before using direct control.", "alert")
+            return
+        # One pending action replaces any previous one; requests never accumulate.
+        self.pending_direct = (action, dict(values), actor.id, session)
+        self.pending_direct_after_impact = bool(getattr(session, "direct_crashed", False))
+        if self.busy:
+            self.direct_status_var.set("Latest {} request pending for actor {}.".format(action, actor.id))
+            return
+        self._drain_direct()
+
+    def _drain_direct(self):
+        if self.busy or self.pending_direct is None or self.closing:
+            return
+        action, values, expected_actor, expected_session = self.pending_direct
+        queued_after_impact = self.pending_direct_after_impact
+        self.pending_direct = None
+
+        def apply():
+            session = self.session
+            if session is not expected_session:
+                raise ValueError("Direct request discarded: the session changed.")
+            with session.lock:
+                if getattr(session.actor, "id", None) != expected_actor:
+                    raise ValueError("Direct request discarded: the selected actor changed.")
+                session._drain_collisions()
+                if getattr(session, "direct_crashed", False) and not queued_after_impact:
+                    raise ValueError("Direct request discarded after impact. Apply a fresh target or return to autopilot to continue.")
+                if action == "start":
+                    session.start_direct(allow_impact_resume=queued_after_impact, **values)
+                elif action == "brake":
+                    session.brake_direct()
+                else:
+                    session.release_direct()
+
+        def applied(_):
+            if action == "start":
+                speed = values["speed_kmh"]
+                self._feed_line("DIRECT CONTROL  ·  actor {}  ·  {:.1f} mph ({:.1f} km/h)  ·  {}".format(
+                    expected_actor, speed / 1.609344, speed,
+                    "following road" if values["follow_road"] else "manual steering {:+.2f}".format(values["steer"])), "good")
+            elif action == "brake":
+                self._feed_line("BRAKE & HOLD  ·  actor {}. Apply a target to drive again.".format(expected_actor), "good")
+            else:
+                self._feed_line("AUTOPILOT  ·  actor {} returned to Traffic Manager.".format(expected_actor), "good")
+            self._update_direct_status()
+
+        self._async(apply, applied, "UPDATING DIRECT CONTROL")
+
+    def _update_direct_status(self):
+        session = self.session
+        actor = getattr(session, "actor", None)
+        direct = getattr(session, "direct", None)
+        crashed = bool(getattr(session, "direct_crashed", False))
+        if actor is None:
+            self.owner_var.set("NO TARGET")
+            self.owner_label.configure(fg=COLORS["muted"])
+            self.direct_status_var.set("Select a vehicle to take direct control.")
+        elif crashed:
+            self.owner_var.set("IMPACT PAUSED  ·  ACTOR {}".format(actor.id))
+            self.owner_label.configure(fg=COLORS["red"])
+            self.direct_status_var.set("Impact paused. Apply Target to drive again, or Return to Autopilot.")
+        elif direct is not None:
+            state = direct.as_dict()
+            self.owner_var.set("DIRECT CONTROL  ·  ACTOR {}".format(actor.id))
+            self.owner_label.configure(fg=COLORS["amber"])
+            target = state["target_kmh"]
+            detail = "BRAKE & HOLD" if state["holding_brake"] else "Target {:.1f} mph ({:.1f} km/h)".format(target / 1.609344, target)
+            if state["follow_road"]:
+                if state["road_available"] is False:
+                    detail += "\nROAD UNAVAILABLE · straight steering. " + str(state.get("road_error") or "")
+                else:
+                    detail += "\nFollowing road · traffic and lights ignored."
+            else:
+                detail += "\nManual steering {:+.2f}".format(state["steer"])
+            self.direct_status_var.set(detail)
+        else:
+            self.owner_var.set("AUTOPILOT  ·  ACTOR {}".format(actor.id))
+            self.owner_label.configure(fg=COLORS["green"])
+            self.direct_status_var.set("Autopilot controls speed and steering. Apply Target to take over.")
+        if self.pending_direct is not None:
+            action, _values, actor_id, _session = self.pending_direct
+            self.direct_status_var.set("Latest {} request pending for actor {}.".format(action, actor_id))
+        if self.last_impact_event is not None:
+            self._update_impact_banner()
+            self._update_impact_detail()
+
+    def _update_impact_banner(self):
+        event = self.last_impact_event
+        actor_id = event.get("actor_id", "?")
+        other_id = event.get("other_actor_id")
+        other = str(other_id) if other_id is not None else "world object"
+        paused_now = (bool(getattr(self.session, "direct_crashed", False))
+                      and getattr(getattr(self.session, "actor", None), "id", None) == actor_id
+                      and event.get("frame", -1) > (getattr(self.session, "direct_started_frame", None) or -1))
+        heading = "IMPACT PAUSED" if paused_now else "LAST IMPACT"
+        suffix = ("Apply a target or return to autopilot to continue."
+                  if paused_now else "Collision details are saved in the run log.")
+        self.impact_var.set("{}  ·  Actor {} contacted {}. {}".format(heading, actor_id, other, suffix))
+
+    def _show_impact(self, event):
+        identity = (event.get("actor_id"), event.get("other_actor_id"), event.get("frame"))
+        if identity in self.seen_impacts:
+            return
+        self.seen_impacts.add(identity)
+        self.last_impact_event = dict(event)
+        started_frame = getattr(self.session, "direct_started_frame", None)
+        if (event.get("paused") and getattr(self.session, "direct_crashed", False)
+                and event.get("actor_id") == getattr(getattr(self.session, "actor", None), "id", None)
+                and started_frame is not None and event.get("frame", -1) > started_frame
+                and not self.pending_direct_after_impact):
+            self.pending_direct = None
+        self._update_impact_banner()
+        self.impact_banner.grid()
+        self._update_impact_detail()
+        if self.impact_window is None or not self.impact_window.winfo_exists():
+            self.impact_window = tk.Toplevel(self.root)
+            self.impact_window.title("CAVLAB  /  COLLISION")
+            self.impact_window.configure(bg=COLORS["surface"])
+            self.impact_window.geometry("490x300")
+            self.impact_window.minsize(450, 260)
+            self.impact_window.transient(self.root)
+            self.impact_window.protocol("WM_DELETE_WINDOW", self.impact_window.withdraw)
+            self._label(self.impact_window, "COLLISION DETAILS", COLORS["red"], 12, True, "Consolas").pack(anchor="w", padx=20, pady=(18, 12))
+            label = self._label(self.impact_window, self.impact_detail_var, COLORS["text"], 10)
+            label.configure(wraplength=440, justify="left")
+            label.pack(fill="both", expand=True, padx=20)
+            self._button(self.impact_window, "DISMISS NOTICE", self.impact_window.withdraw, compact=True).pack(anchor="e", padx=20, pady=14)
+        self.impact_window.deiconify()
+        self.impact_window.lift()
+
+    def _update_impact_detail(self):
+        event = self.last_impact_event
+        if not event:
+            return
+        actor_id = event.get("actor_id", "?")
+        other_id = event.get("other_actor_id")
+        other = str(other_id) if other_id is not None else "world object"
+        started_frame = getattr(self.session, "direct_started_frame", None)
+        paused = (bool(event.get("paused")) and bool(getattr(self.session, "direct_crashed", False))
+                  and getattr(getattr(self.session, "actor", None), "id", None) == actor_id
+                  and (started_frame is None or event.get("frame", -1) > started_frame))
+        detail = "Actor {} contacted {} ({})\nFrame {} · simulation time {} s\nImpact impulse: {}".format(
+            actor_id, other, event.get("other_type", "object"), event.get("frame", "?"),
+            event.get("sim_time_s", "?"), event.get("impact_impulse", "?"))
+        if paused:
+            detail += "\n\nThe impact is held for inspection. Use Apply Target or Return to Autopilot to continue."
+        elif event.get("paused"):
+            detail += "\n\nThe vehicles were paused at this impact. That impact hold is no longer active."
+        else:
+            detail += "\n\nContact recorded; no impact hold was applied."
+        detail += "\n\nDismiss closes this notice only. It does not change vehicle control."
+        self.impact_detail_var.set(detail)
 
     def connect(self):
         if self.session is not None or self.busy:
@@ -521,7 +790,7 @@ class CarlaPanel:
             values = []
             for actor_id, type_id, speed in actors:
                 model = type_id.replace("vehicle.", "")
-                label = "{}  ·  {}  ·  {:.1f} km/h".format(actor_id, model, speed)
+                label = "{}  ·  {}  ·  {:.1f} mph".format(actor_id, model, speed / 1.609344)
                 self.vehicle_ids[label] = actor_id
                 values.append(label)
             self.vehicle_combo["values"] = values
@@ -549,12 +818,17 @@ class CarlaPanel:
                 self.session.follow = bool(self.follow_var.get())
                 self.session.follow_place = None
                 self.session.follow_yaw = None
-            return actor_id
+            return actor_id, self.session.collision_sensor is not None
 
         def selected(value):
+            actor_id, sensor_attached = value
             actor = self.session.actor
-            self.selected_var.set("SELECTED  ·  {}  |  {}".format(value, actor.type_id if actor else "vehicle"))
-            self._feed_line("Selected actor {} and attached the collision sensor.".format(value), "good")
+            self.selected_var.set("SELECTED  ·  {}  |  {}".format(actor_id, actor.type_id if actor else "vehicle"))
+            if sensor_attached:
+                self._feed_line("Selected actor {}. Collision sensor attached.".format(actor_id), "good")
+            else:
+                self._feed_line("Selected actor {}. Collision sensor unavailable; impacts cannot be recorded or paused automatically.".format(actor_id), "alert")
+            self._update_direct_status()
 
         self._async(select, selected, "SELECTING TARGET")
 
@@ -601,9 +875,15 @@ class CarlaPanel:
     def _send(self, guidance, label, display_value=None):
         if not self._require_session():
             return
+        if getattr(self.session, "direct", None) is not None:
+            self._feed_line("Direct control is active. Return to autopilot before sending guidance tests.", "alert")
+            return
 
         def submit():
-            return self.session.submit(guidance)
+            with self.session.lock:
+                if getattr(self.session, "direct", None) is not None:
+                    raise ValueError("Return to autopilot before sending guidance tests.")
+                return self.session.submit(guidance)
 
         def sent(result):
             requested = display_value or str(guidance.value)
@@ -674,6 +954,9 @@ class CarlaPanel:
     def clear_guidance(self):
         if not self._require_session():
             return
+        if getattr(self.session, "direct", None) is not None:
+            self._feed_line("Direct control is active. Use Brake & Hold or Return to Autopilot.", "alert")
+            return
 
         def clear():
             self.session.clear()
@@ -736,7 +1019,8 @@ class CarlaPanel:
         if actor is None:
             self._feed_line("Connected; no vehicle selected.")
             return
-        self._feed_line("Actor {} · follow {} · mode {} · active {}".format(actor.id, "on" if self.session.follow else "off", self.session.mode, self.session.active.kind if self.session.active else "none"), "good")
+        self._update_direct_status()
+        self._feed_line("{} · camera follow {} · guidance policy {} · guidance {}".format(self.owner_var.get(), "on" if self.session.follow else "off", self.session.mode, self.session.active.kind if self.session.active else "none"), "good")
 
     def _require_session(self):
         if self.session is not None and not self.busy:
@@ -765,6 +1049,7 @@ class CarlaPanel:
                 self.collision_var.set(str(self.collision_count))
                 other = event.get("other_actor_id")
                 self._feed_line("COLLISION  ·  actor {} contacted {}  ·  total {}".format(event.get("actor_id"), other if other is not None else "object", self.collision_count), "collision")
+                self._show_impact(event)
             elif kind == "risk_alert":
                 reason = event.get("reason", "proximity alert")
                 now = time.monotonic()
@@ -805,10 +1090,13 @@ class CarlaPanel:
                     self._feed_line("GUIDANCE APPLIED  ·  {} {}".format(guidance.get("kind", ""), guidance.get("value", "")), "good")
 
     def _poll(self):
+        if self.closing:
+            return
         if self.session:
+            self._update_direct_status()
             sample = self.session.last_sample
             if sample:
-                self.metric_speed.set("{:.1f} km/h".format(sample["speed_kmh"]))
+                self.metric_speed.set("{:.1f} mph\n{:.1f} km/h".format(sample["speed_kmh"] / 1.609344, sample["speed_kmh"]))
                 nearest = sample.get("nearest_vehicle")
                 if nearest:
                     self.metric_nearest.set("ID {}  ·  {:.1f} m".format(nearest["actor_id"], nearest["distance_m"]))
@@ -819,7 +1107,13 @@ class CarlaPanel:
                 actor = self.session.actor
                 self.selected_var.set("SELECTED  ·  {}  |  {}".format(sample["actor_id"], actor.type_id if actor else "vehicle"))
                 active = self.session.active
-                if active and active.kind == "speed":
+                direct = getattr(self.session, "direct", None)
+                if getattr(self.session, "direct_crashed", False):
+                    self.active_var.set("IMPACT PAUSED")
+                elif direct is not None:
+                    state = direct.as_dict()
+                    self.active_var.set("BRAKE & HOLD" if state["holding_brake"] else "DIRECT TARGET\n{:.1f} mph ({:.1f} km/h)".format(state["target_kmh"] / 1.609344, state["target_kmh"]))
+                elif active and active.kind == "speed":
                     if active.name.endswith("_mph"):
                         display_speed = "{:.1f} mph ({:.1f} km/h)".format(active.value / 1.609344, active.value)
                     else:
@@ -828,12 +1122,17 @@ class CarlaPanel:
                 else:
                     self.active_var.set("ACTIVE REQUEST  ·  {} {}".format(active.kind.upper(), active.value) if active else "No guidance active")
             self._poll_events()
+            impact = getattr(self.session, "crash_summary", None)
+            if impact:
+                self._show_impact(impact)
         self.root.after(350, self._poll)
 
     def close(self):
         if self.busy:
             self._feed_line("Wait for the current command to finish before closing.", "alert")
             return
+        self.closing = True
+        self.pending_direct = None
         if self.session:
             try:
                 self.session.close()

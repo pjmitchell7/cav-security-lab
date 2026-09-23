@@ -13,9 +13,21 @@ cd C:\Users\mitch\Documents\cav-security-lab
 & C:\carla\venv37\Scripts\pythonw.exe -m cavlab.carla_gui
 ```
 
-The panel scans vehicle IDs, selects a target, and follows it with CARLA's spectator camera. The center area scrolls independently from the header and command bar, so the guidance controls remain reachable in a half-screen window; the run feed has its own scroll bar. Speed requests default to mph and can be switched to km/h; mph is converted to km/h before it is sent to CARLA. Traffic, braking, turns, and other Traffic Manager decisions can keep actual speed below the request.
+The panel scans vehicle IDs, selects a target, and follows it with CARLA's spectator camera. The center area scrolls independently from the header and command bar, so the controls remain reachable in a half-screen window; the run feed has its own scroll bar. There are two control paths: direct vehicle control for collision experiments, and timed guidance sent through Traffic Manager.
 
-The policy buttons are different: Observe records a violation and still sends the guidance, while Enforce blocks requests outside the study rules. The current speed rule allows up to 45 km/h (about 28 mph); entering 100 mph in Enforce will therefore be blocked. The panel also controls lane offset, lane changes, and temporary braking, and shows live telemetry plus policy and collision events. Repeated risk warnings are grouped in the feed; every event remains in the JSONL run log. I close the command-line console with `quit` before opening the panel so only one session moves the spectator or controls the selected car.
+### Direct control and collisions
+
+After selecting a vehicle, I use **DIRECT CONTROL** to enter a target in mph and take over the car. This removes the selected vehicle from Traffic Manager and drives its throttle, brakes, and steering through CARLA's vehicle physics. It ignores traffic lights, speed limits, and cars ahead. The target persists until I replace it, brake, return to autopilot, change the selected vehicle, or close the session. A request for 1 mph replaces a request for 100 mph immediately; the vehicle still needs braking distance to reach the new speed. The panel keeps only the latest pending direct action while a command finishes.
+
+**Follow road** steers toward road waypoints without obstacle avoidance. Turning that option off lets me set steering from -1 (left) through 0 (straight) to +1 (right), then apply it with the speed target. **Brake & hold** stays engaged until I apply another target or return to autopilot. Direct targets accept 0–400 km/h (about 0–249 mph); engine power, grip, turns, and available distance determine the actual speed. The road follower is a simple controller with nominal vehicle geometry, so high-speed cornering can leave the road. A missing waypoint is shown as a road-follow error and steering becomes straight.
+
+**Pause after impact** is enabled by default. A real collision sensor event triggers a persistent crash banner and a dismissible notification. The selected car and any vehicle it hits have their motion stopped and brakes held after contact. That deliberate pause changes the post-impact motion; I turn it off to observe CARLA's continued physical response. The popup itself does not pause or resume the simulation. Returning to autopilot releases the selected car and any paused traffic vehicles. Other paused vehicles resume autopilot only when their `role_name` was `autopilot`; that attribute is the restoration hint because CARLA has no public autopilot-state getter.
+
+Collision events record the actual sensor actor, other object, frame, simulation time, impulse magnitude, and control mode. Repeated frames of contact with the same object are grouped into one contact episode until there is a gap over 0.75 simulation seconds. A new impact with a different object is counted separately. CARLA handles the impact physics; the panel does not add fire, deformable body damage, or a damage-severity model. A direct-control collision demonstrates the consequence of an assumed actuator takeover. It does not by itself demonstrate a network exploit or a detector failure.
+
+The direct controls run independently of the guidance policy. I return to autopilot before submitting a guidance experiment. A collision sensor attachment failure is reported in the panel; without that sensor, crash notifications and automatic impact pausing are unavailable.
+
+For guidance tests, Observe records a violation and still sends the guidance, while Enforce blocks requests outside the study rules. The current guidance speed rule allows up to 45 km/h (about 28 mph); entering 100 mph in the guidance card in Enforce will therefore be blocked. Speed guidance defaults to mph and can be switched to km/h. Traffic, braking, turns, and other Traffic Manager decisions can keep actual speed below that request. The panel also controls lane offset, lane changes, and temporary braking, and shows live telemetry plus policy and collision events. Repeated risk warnings are grouped in the feed; risk events remain in the JSONL run log. I close the command-line console with `quit` before opening the panel so only one session moves the spectator or controls the selected car.
 
 The command field accepts the console's supported commands, such as `attack speed 40 kmh 8`, `attack speed 20 mph 8`, `attack lane left`, `vehicles`, and `status`. For older commands, a speed with no unit is still read as km/h, so `attack speed 40 8` remains valid. It is a CARLA command field, not a general PowerShell or Python terminal.
 
@@ -59,6 +71,27 @@ Replace `123` with an actor ID from `vehicles`. `observe` records an alert and s
 Each session writes `runs/carla-*/events.jsonl`, including requests, policy decisions, sampled movement, and collision events when the collision sensor attaches successfully. The spectator follow view does not create a camera sensor. The proximity and radial closing-time readings are simple indicators, not proof of a crash or a complete safety evaluation.
 
 Guidance durations and telemetry sampling use CARLA simulation time. Wall-clock time can differ substantially when the simulator runs faster or slower than real time.
+
+Direct-control commands in the PowerShell console:
+
+```text
+drive 100 mph
+drive 1 mph
+steer -0.25
+brake
+autopilot
+```
+
+`drive` follows the road and pauses after a collision by default; `steer` switches to manual steering. Direct commands have no duration or queue of timed speed requests. The desktop panel exposes the road-follow and impact-pause options directly.
+
+A separate live collision check uses two disposable cars on an empty straight lane:
+
+```powershell
+& C:\carla\venv37\Scripts\python.exe -m unittest discover -s tests
+& C:\carla\venv37\Scripts\python.exe -m scripts.direct_collision_smoke --run
+```
+
+Without `--run`, the smoke script only inspects a candidate lane. The live trial checks acceleration above 45 km/h, a real rear-end collision sensor event, and sustained braking after impact. It cleans up its own actors and leaves world settings unchanged. It aborts if other traffic approaches the trial corridor. The results are setup checks rather than research measurements.
 
 With traffic already running, a short policy pilot is available:
 

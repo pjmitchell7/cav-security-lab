@@ -116,4 +116,3 @@ With traffic already running, a short policy pilot is available:
 It sends normal speed guidance, blocks a 75 km/h request, then applies that request in alert-only mode. It saves both `events.jsonl` and `pilot_summary.json` in the session folder. This sequence demonstrates the interface; changing traffic and signal conditions mean the phases are not matched causal trials.
 
 The current policy flags a speed over 45 km/h, a lane offset over 0.7 m, a forced lane change, a braking interval over 5 seconds, or a path that strays more than 2 m from a mapped driving lane. These are experiment settings in `cavlab/guidance.py`, not universal vehicle safety limits. The current console modifies CARLA Traffic Manager behavior; it does not emulate an authenticated teleoperation service or a network compromise.
-

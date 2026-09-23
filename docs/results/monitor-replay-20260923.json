@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "kind": "passive_recorded_frame_inference",
+  "created_at": "2026-09-23T04:01:05.540526+00:00",
+  "variant": "dense",
+  "threshold": 0.9944676160812378,
+  "decision": "score > threshold",
+  "bundle_manifest_sha256": "06dd644ea4c6aacc3817928060b8b80042f678861ad7379c7c644a2d13ff72d9",
+  "monitor_config": {
+    "max_gap_s": 1.0,
+    "stale_after_s": 0.25,
+    "max_score_latency_s": 0.05,
+    "max_id_history": 4096
+  },
+  "max_frames_per_capture": 200000,
+  "cpu_threads": 2,
+  "wall_elapsed_s": 79.28732239996316,
+  "observer_clock": {
+    "name": "perf_counter",
+    "implementation": "QueryPerformanceCounter()",
+    "resolution_s": 1e-07,
+    "monotonic": true
+  },
+  "prepared_inputs_verified_against_training": true,
+  "prepared_files_sha256": {
+    "dos.test.npy": "6768e558709dd6a0cda597c313e67e4507b31ceececafe6077eec7e8528ff359",
+    "fuzzy.test.npy": "6848d086763f67bc107e2609bea05808b243a81f915317a310f6014a46fd6058",
+    "gear.test.npy": "088a19b58e96503b79f8a71a79cd26dfd00810fd7d6a925097ec85d34192675c",
+    "metadata.json": "55b29eebc0d4dc844438b5f9051e4ab2b2ca54290063b5f96213614b114be258",
+    "normal.cal.npy": "a3b8ae4325c66d327a9a0075ef435fca045bc0e009d8bddeed077e07e9de7f00",
+    "normal.test.npy": "1d279fb5b652636da77736f42e8047362b9db4e82d4423ce7b60a39bdc062b2c",
+    "normal.train.npy": "6a47a7453a66656997a24cb27219cd1543d91b63b4674f4612b68df66150d0e3",
+    "rpm.test.npy": "daee07dd31d514b658d606cb1a1b0b9b8f4ae48e6d2bab1c00ca27734599b009",
+    "scaler.npz": "0cbdc3d76924343eecd9647fb2b6a93c6d3bfb06c94e97837e4e8ec0a69c074f",
+    "vocabulary.npy": "a4366ca876134747374ced98748276adc37adef8b2359b4266b0c81a270a6313"
+  },
+  "captures": [
+    {
+      "capture": "normal",
+      "family": "normal",
+      "role": "benign",
+      "available_frames": 197775,
+      "replayed_frames": 197775,
+      "selection": "first frames of the test segment; no label-based selection",
+      "source_span_s": 101.28965497016907,
+      "prefix_is_full_segment": true,
+      "model_only_confusion": {
+        "tp": 0,
+        "fp": 27,
+        "tn": 6152,
+        "fn": 0
+      },
+      "status_events": {
+        "warmup": 191596,
+        "no_alert": 6152,
+        "alert": 27
+      },
+      "counters": {
+        "ingress": 197775,
+        "accepted": 197775,
+        "invalid": 0,
+        "scored": 6179,
+        "scoring_errors": 0,
+        "deadline_misses": 0,
+        "resets": 0,
+        "gaps": 0,
+        "history_exhaustions": 0,
+        "stale_episodes": 0
+      },
+      "scored_windows_with_unknown_ids": 0,
+      "distinct_frames_in_finite_scored_windows": 197760,
+      "frames_without_a_finite_window_score": 15,
+      "processing_latency": {
+        "n": 197775,
+        "median_ms": 0.009500014130026102,
+        "p95_ms": 0.027399975806474686,
+        "p99_ms": 0.8184000034816563,
+        "max_ms": 2.0939999958500266
+      },
+      "scorer_callback_latency": {
+        "n": 6179,
+        "median_ms": 0.7426999509334564,
+        "p95_ms": 1.284830004442483,
+        "p99_ms": 1.5691839705687023,
+        "max_ms": 2.019000006839633
+      },
+      "latency_note": "synchronous observer call; excludes acquisition, row conversion, event serialization and transport"
+    },
+    {
+      "capture": "dos",
+      "family": "DoS",
+      "role": "attack",
+      "available_frames": 2774703,
+      "replayed_frames": 200000,
+      "selection": "first frames of the test segment; no label-based selection",
+      "source_span_s": 152.478374004364,
+      "prefix_is_full_segment": false,
+      "model_only_confusion": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3399,
+        "fn": 2850
+      },
+      "status_events": {
+        "warmup": 193751,
+        "no_alert": 3399,
+        "degraded": 2850
+      },
+      "counters": {
+        "ingress": 200000,
+        "accepted": 200000,
+        "invalid": 0,
+        "scored": 6249,
+        "scoring_errors": 0,
+        "deadline_misses": 0,
+        "resets": 0,
+        "gaps": 0,
+        "history_exhaustions": 0,
+        "stale_episodes": 0
+      },
+      "scored_windows_with_unknown_ids": 2850,
+      "distinct_frames_in_finite_scored_windows": 200000,
+      "frames_without_a_finite_window_score": 0,
+      "processing_latency": {
+        "n": 200000,
+        "median_ms": 0.009500014130026102,
+        "p95_ms": 0.027200032491236925,
+        "p99_ms": 0.8182020019739885,
+        "max_ms": 2.283999987412244
+      },
+      "scorer_callback_latency": {
+        "n": 6249,
+        "median_ms": 0.7445999654009938,
+        "p95_ms": 1.284139999188482,
+        "p99_ms": 1.5386040159501135,
+        "max_ms": 2.229000034276396
+      },
+      "latency_note": "synchronous observer call; excludes acquisition, row conversion, event serialization and transport"
+    },
+    {
+      "capture": "fuzzy",
+      "family": "Fuzzy",
+      "role": "attack",
+      "available_frames": 2947792,
+      "replayed_frames": 200000,
+      "selection": "first frames of the test segment; no label-based selection",
+      "source_span_s": 180.09143805503845,
+      "prefix_is_full_segment": false,
+      "model_only_confusion": {
+        "tp": 2465,
+        "fp": 17,
+        "tn": 3740,
+        "fn": 27
+      },
+      "status_events": {
+        "warmup": 193751,
+        "no_alert": 3740,
+        "degraded": 27,
+        "alert": 2482
+      },
+      "counters": {
+        "ingress": 200000,
+        "accepted": 200000,
+        "invalid": 0,
+        "scored": 6249,
+        "scoring_errors": 0,
+        "deadline_misses": 0,
+        "resets": 0,
+        "gaps": 0,
+        "history_exhaustions": 0,
+        "stale_episodes": 0
+      },
+      "scored_windows_with_unknown_ids": 2492,
+      "distinct_frames_in_finite_scored_windows": 200000,
+      "frames_without_a_finite_window_score": 0,
+      "processing_latency": {
+        "n": 200000,
+        "median_ms": 0.009700015652924776,
+        "p95_ms": 0.028499984182417393,
+        "p99_ms": 0.844403968658302,
+        "max_ms": 2.2170000011101365
+      },
+      "scorer_callback_latency": {
+        "n": 6249,
+        "median_ms": 0.7563999970443547,
+        "p95_ms": 1.4024400035850701,
+        "p99_ms": 1.6246319725178175,
+        "max_ms": 2.1640000049956143
+      },
+      "latency_note": "synchronous observer call; excludes acquisition, row conversion, event serialization and transport"
+    },
+    {
+      "capture": "gear",
+      "family": "Gear",
+      "role": "attack",
+      "available_frames": 3552074,
+      "replayed_frames": 200000,
+      "selection": "first frames of the test segment; no label-based selection",
+      "source_span_s": 96.93551898002625,
+      "prefix_is_full_segment": false,
+      "model_only_confusion": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2608,
+        "fn": 3638
+      },
+      "status_events": {
+        "warmup": 193751,
+        "no_alert": 6246,
+        "alert": 3
+      },
+      "counters": {
+        "ingress": 200000,
+        "accepted": 200000,
+        "invalid": 0,
+        "scored": 6249,
+        "scoring_errors": 0,
+        "deadline_misses": 0,
+        "resets": 0,
+        "gaps": 0,
+        "history_exhaustions": 0,
+        "stale_episodes": 0
+      },
+      "scored_windows_with_unknown_ids": 0,
+      "distinct_frames_in_finite_scored_windows": 200000,
+      "frames_without_a_finite_window_score": 0,
+      "processing_latency": {
+        "n": 200000,
+        "median_ms": 0.009600014891475439,
+        "p95_ms": 0.027499976567924023,
+        "p99_ms": 0.8134010236244658,
+        "max_ms": 2.3120000259950757
+      },
+      "scorer_callback_latency": {
+        "n": 6249,
+        "median_ms": 0.7234999793581665,
+        "p95_ms": 1.3404799858108158,
+        "p99_ms": 1.5683680097572466,
+        "max_ms": 2.244699979200959
+      },
+      "latency_note": "synchronous observer call; excludes acquisition, row conversion, event serialization and transport"
+    },
+    {
+      "capture": "rpm",
+      "family": "RPM",
+      "role": "attack",
+      "available_frames": 3730634,
+      "replayed_frames": 200000,
+      "selection": "first frames of the test segment; no label-based selection",
+      "source_span_s": 97.28948307037354,
+      "prefix_is_full_segment": false,
+      "model_only_confusion": {
+        "tp": 1887,
+        "fp": 0,
+        "tn": 2594,
+        "fn": 1768
+      },
+      "status_events": {
+        "warmup": 193751,
+        "no_alert": 4362,
+        "alert": 1887
+      },
+      "counters": {
+        "ingress": 200000,
+        "accepted": 200000,
+        "invalid": 0,
+        "scored": 6249,
+        "scoring_errors": 0,
+        "deadline_misses": 0,
+        "resets": 0,
+        "gaps": 0,
+        "history_exhaustions": 0,
+        "stale_episodes": 0
+      },
+      "scored_windows_with_unknown_ids": 0,
+      "distinct_frames_in_finite_scored_windows": 200000,
+      "frames_without_a_finite_window_score": 0,
+      "processing_latency": {
+        "n": 200000,
+        "median_ms": 0.009600014891475439,
+        "p95_ms": 0.02719997428357601,
+        "p99_ms": 0.8100999984890223,
+        "max_ms": 2.5438999873586
+      },
+      "scorer_callback_latency": {
+        "n": 6249,
+        "median_ms": 0.7193000055849552,
+        "p95_ms": 1.2748999870382245,
+        "p99_ms": 1.511267982423304,
+        "max_ms": 2.4965000338852406
+      },
+      "latency_note": "synchronous observer call; excludes acquisition, row conversion, event serialization and transport"
+    }
+  ],
+  "limitations": [
+    "Recorded prefixes, not full held-out metrics or live bus performance.",
+    "Labels attached after scoring; they never enter the scorer or monitor.",
+    "No real-time pacing, acquisition queue or frame-loss measurement.",
+    "Deadline misses are observed after a callback returns; a stalled scorer cannot be preempted.",
+    "Live fault handling and regression behavior have not been test-verified."
+  ],
+  "runtime_source_sha256": {
+    "can_models.py": "1beae601f365ad83226f46e89746d3ddbf8eff77af90559ce15c03fdde97d548",
+    "can_data.py": "2e40e5286b7286638eef0f57890128d8dcfa17cc810c6248f95769c088efd4d9",
+    "can_diagnostics.py": "9d1f59bc679c0026e67908ce38038973d24a66d9888aaa1d707d2b127801c7a4",
+    "can_bundle.py": "ebac226b1fca3caf77a9249c15b81b5b4b17455ee5571d2dab89b63ea5083657",
+    "can_monitor.py": "85442d5aa0ed68ee19a015a97c83e2ec3cfff0d3ae7a6ed869fbca7a42fe7260",
+    "can_replay.py": "70b39363c26d3ca32e263b7a3183c3b514568d0f75525c6049ed1b9a65042d71"
+  },
+  "model_artifact_sha256": "7f4ca1e998b59c1b6a362b1afef782ec0fb28d8c2b6eaf220c26b1da4a57b16e"
+}

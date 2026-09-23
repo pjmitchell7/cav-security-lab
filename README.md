@@ -10,9 +10,22 @@ The project follows **Evaluating the Effects of Message Identity, Timing, and Te
 - The dense model and four GRU configurations are implemented. A completed run is an experiment, not evidence that the detector is useful.
 - [Saved-score analysis](docs/CAN_DIAGNOSTICS.md) explains the ten-epoch development baseline's near-zero DoS/Gear recall without retuning on test labels.
 - The runner preserves configuration and source/data hashes, freezes calibration before test evaluation, records execution state, and exports per-family evidence.
-- The [30-epoch dense baseline](docs/BASELINE_30_EPOCH.md) is complete for seeds 42, 43, and 44. Mean window recall is 99.06% for Fuzzy and 59.10% for RPM, but only 0.03% for DoS and 0.06% for Gear. The four GRU comparisons and independent ROAD preparation remain outstanding.
+- The [30-epoch dense baseline](docs/BASELINE_30_EPOCH.md) is complete for seeds 42, 43, and 44. Mean window recall is 99.06% for Fuzzy and 59.10% for RPM, but only 0.03% for DoS and 0.06% for Gear.
+- The [first 30-epoch sequence run](docs/SEQUENCE_FIRST_RUN.md) is complete for seed 42 and still misses all DoS windows and almost all Gear windows. Eleven of the fifteen principal fits and independent ROAD preparation remain outstanding.
 
 The current system evaluates CAN captures offline. No production vehicle deployment or live detector-to-CARLA connection is implemented.
+
+## Security engineering track
+
+Alongside the fixed model comparison, I am building a passive recorded-frame monitor with separate model decisions, training-vocabulary coverage, and processing health. A malformed frame, incomplete window, unfamiliar ID, or unavailable scorer must remain visible in the evidence. Alerts do not issue vehicle commands.
+
+- [Security engineering plan](docs/SECURITY_ENGINEERING.md): scope, threat assumptions, separate error and timing requirements, and evidence still needed.
+- [Passive replay](docs/CAN_REPLAY.md): package a completed model and replay recorded prefixes through the monitoring boundary.
+- [Recorded replay results](docs/MONITOR_REPLAY_RESULTS.md): 997,775 frames processed with distinct model decisions, coverage warnings and monitor state.
+- [Monitor contract](docs/CAN_MONITOR.md): bounded state, health events, and integration limits.
+- [Research claims](docs/RESEARCH_CLAIMS.md): what current results support and what remains unproven.
+
+The replay is a research tool. Live-bus integration, fault-path verification, independent capture evaluation, and a vehicle-specific response policy remain separate milestones.
 
 ## Research comparison
 
@@ -52,10 +65,10 @@ Prepare a dataset once, into a new directory:
 Preview the full 15-run plan without starting training:
 
 ```powershell
-& .\.venv\Scripts\python.exe -m scripts.run_can_study --data data/processed/car_hacking --out runs/can/comparison-01
+& .\.venv\Scripts\python.exe -B -m scripts.run_frozen_can_study --data data/processed/car_hacking --out runs/can/comparison-01
 ```
 
-Add `--run` to execute it. Use `--variants sequence id timing combined` to run only the four GRU variants. A new study directory is required; existing evidence is never overwritten. Each child run saves its exact settings and status. The study stops on failure and preserves partial results.
+Add `--run` to execute it. Use `--variants sequence id timing combined` to run only the four GRU variants. The [source-snapshot launcher](docs/CAN_FROZEN_STUDY.md) copies the implementation before loading it and writes the child study beneath `results/`. A new study directory is required; existing evidence is never overwritten. Each child run saves its exact settings and status. The study stops on failure and preserves partial results. This new launcher has been source-reviewed; execution verification remains outstanding.
 
 A single configuration can also run directly:
 

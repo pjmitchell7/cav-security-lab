@@ -1,0 +1,1149 @@
+{
+  "variant": "sequence",
+  "seed_count": 1,
+  "seeds": [
+    42
+  ],
+  "comparison_config": {
+    "variant": "sequence",
+    "epochs": 30,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "parameters": 137802,
+    "data_manifest_sha256": "cf80472fbd19c86c1c21dca16ba787d55b606e50568f74df49c738f36956bb80",
+    "torch_version": "2.14.0+cpu",
+    "numpy_version": "2.5.3",
+    "schema_version": 2,
+    "dataset_metadata_sha256": "55b29eebc0d4dc844438b5f9051e4ab2b2ca54290063b5f96213614b114be258",
+    "dataset_artifacts_sha256": {
+      "dos.test.npy": "6768e558709dd6a0cda597c313e67e4507b31ceececafe6077eec7e8528ff359",
+      "fuzzy.test.npy": "6848d086763f67bc107e2609bea05808b243a81f915317a310f6014a46fd6058",
+      "gear.test.npy": "088a19b58e96503b79f8a71a79cd26dfd00810fd7d6a925097ec85d34192675c",
+      "metadata.json": "55b29eebc0d4dc844438b5f9051e4ab2b2ca54290063b5f96213614b114be258",
+      "normal.cal.npy": "a3b8ae4325c66d327a9a0075ef435fca045bc0e009d8bddeed077e07e9de7f00",
+      "normal.test.npy": "1d279fb5b652636da77736f42e8047362b9db4e82d4423ce7b60a39bdc062b2c",
+      "normal.train.npy": "6a47a7453a66656997a24cb27219cd1543d91b63b4674f4612b68df66150d0e3",
+      "rpm.test.npy": "daee07dd31d514b658d606cb1a1b0b9b8f4ae48e6d2bab1c00ca27734599b009",
+      "scaler.npz": "0cbdc3d76924343eecd9647fb2b6a93c6d3bfb06c94e97837e4e8ec0a69c074f",
+      "vocabulary.npy": "a4366ca876134747374ced98748276adc37adef8b2359b4266b0c81a270a6313"
+    },
+    "protocol_sha256": "24b05a7b2f7108630e3212534d81dcb0d0cd5d945ee24081b01b0aeb83f312de",
+    "source_sha256": "ea9757e524e81316313a130a8164aab8a2eb10370da4e8c3cb57d612c9af9480",
+    "protocol": {
+      "version": 2,
+      "window_frames": 64,
+      "hop_frames": 32,
+      "splits": "benign chronological 60/20/20 before windowing; attacks test only",
+      "preprocessing": "training-only vocabulary and population z-score; log1p timing in seconds",
+      "positive_window": "at least one labeled injected frame",
+      "calibration": {
+        "population": "benign calibration windows",
+        "quantile": 0.99,
+        "method": "higher",
+        "decision": "score > threshold"
+      },
+      "optimizer": {
+        "name": "Adam",
+        "weight_decay": 1e-05
+      },
+      "loss": "mean continuous reconstruction MSE; embedding variants add 0.2 mean categorical ID cross-entropy",
+      "attack_episode_gap_s": 1.0,
+      "episode_hit": "flagged window contains an injected frame from that episode; score available at window end",
+      "false_alert_episode": "merge overlapping flagged windows in benign-role test captures",
+      "latency": "batch-one forward pass, 10 warmup and 100 measured repetitions; excludes parsing/windowing",
+      "selection": "fixed final epoch; no selection or threshold tuning on test attacks"
+    },
+    "num_threads": 2,
+    "split_windows": {
+      "train": 18540,
+      "cal": 6179,
+      "test": 412586
+    },
+    "deterministic": true
+  },
+  "metric_definitions": {
+    "episodes": {
+      "attack_gap_s": 1.0,
+      "hit_requires_injected_frame_in_flagged_window": true,
+      "delay_population": "detected episodes only; undetected episodes excluded",
+      "false_alert_exposure": "elapsed duration of benign-role test captures, including internal gaps"
+    },
+    "metric_populations": {
+      "fpr": "all nonattack-labeled test windows, including normal windows in attack captures",
+      "normal_holdout": "test windows from benign-role captures only",
+      "calibration_fpr": "benign calibration windows used to set the frozen threshold",
+      "recall": "test windows with at least one injected frame"
+    },
+    "latency_note": "model forward pass only"
+  },
+  "evaluation_populations": {
+    "aggregate": {
+      "positive_windows": 199398,
+      "negative_windows": 213188
+    },
+    "family/DoS": {
+      "positive_windows": 34264,
+      "negative_windows": 52444
+    },
+    "family/Fuzzy": {
+      "positive_windows": 40641,
+      "negative_windows": 51476
+    },
+    "family/Gear": {
+      "positive_windows": 59496,
+      "negative_windows": 51505
+    },
+    "family/RPM": {
+      "positive_windows": 64997,
+      "negative_windows": 51584
+    },
+    "family/normal": {
+      "positive_windows": 0,
+      "negative_windows": 6179
+    },
+    "normal_holdout": {
+      "positive_windows": 0,
+      "negative_windows": 6179
+    },
+    "episodes": {
+      "attack_episodes": 1200,
+      "benign_test_hours": 0.02813601526949141
+    }
+  },
+  "metrics": {
+    "aggregate/average_precision": {
+      "mean": 0.8261432532292265,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "All evaluated test windows; ranking metric independent of the frozen threshold",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.8261432532292265
+        }
+      ]
+    },
+    "aggregate/f1": {
+      "mean": 0.4806408950640743,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "All evaluated test windows, including attack captures and normal holdout",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.4806408950640743
+        }
+      ]
+    },
+    "aggregate/fn": {
+      "mean": 136162.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "All evaluated test windows, including attack captures and normal holdout",
+      "values": [
+        {
+          "seed": 42,
+          "value": 136162.0
+        }
+      ]
+    },
+    "aggregate/fp": {
+      "mean": 498.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "All evaluated test windows, including attack captures and normal holdout",
+      "values": [
+        {
+          "seed": 42,
+          "value": 498.0
+        }
+      ]
+    },
+    "aggregate/fpr": {
+      "mean": 0.0023359663770943957,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "All evaluated test windows, including attack captures and normal holdout; negative-labeled windows only",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0023359663770943957
+        }
+      ]
+    },
+    "aggregate/precision": {
+      "mean": 0.9921862742021527,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "All evaluated test windows, including attack captures and normal holdout",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.9921862742021527
+        }
+      ]
+    },
+    "aggregate/recall": {
+      "mean": 0.3171345750709636,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "All evaluated test windows, including attack captures and normal holdout",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.3171345750709636
+        }
+      ]
+    },
+    "aggregate/tn": {
+      "mean": 212690.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "All evaluated test windows, including attack captures and normal holdout",
+      "values": [
+        {
+          "seed": 42,
+          "value": 212690.0
+        }
+      ]
+    },
+    "aggregate/tp": {
+      "mean": 63236.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "All evaluated test windows, including attack captures and normal holdout",
+      "values": [
+        {
+          "seed": 42,
+          "value": 63236.0
+        }
+      ]
+    },
+    "calibration/fpr": {
+      "mean": 0.009872147596698496,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Benign calibration windows used to set the threshold; not a holdout estimate",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.009872147596698496
+        }
+      ]
+    },
+    "calibration/threshold": {
+      "mean": 1.0515953302383423,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "reconstruction score",
+      "population": "Threshold frozen from each seed's benign calibration scores",
+      "values": [
+        {
+          "seed": 42,
+          "value": 1.0515953302383423
+        }
+      ]
+    },
+    "episodes/attack_episode_detection_rate": {
+      "mean": 0.5408333333333334,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Detected / all labeled attack episodes",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.5408333333333334
+        }
+      ]
+    },
+    "episodes/attack_episodes": {
+      "mean": 1200.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "episodes",
+      "population": "Labeled attack episodes under the recorded episode protocol",
+      "values": [
+        {
+          "seed": 42,
+          "value": 1200.0
+        }
+      ]
+    },
+    "episodes/benign_test_hours": {
+      "mean": 0.02813601526949141,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "hours",
+      "population": "Benign-only test capture exposure used for the false-alert rate",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.02813601526949141
+        }
+      ]
+    },
+    "episodes/detected_attack_episodes": {
+      "mean": 649.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "episodes",
+      "population": "Attack episodes with a qualifying alert",
+      "values": [
+        {
+          "seed": 42,
+          "value": 649.0
+        }
+      ]
+    },
+    "episodes/detection_delay_s_median": {
+      "mean": 0.020617008209228516,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "seconds",
+      "population": "Within-seed median over detected episodes only; misses excluded",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.020617008209228516
+        }
+      ]
+    },
+    "episodes/detection_delay_s_p95": {
+      "mean": 0.6162261486053491,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "seconds",
+      "population": "Within-seed 95th percentile over detected episodes only; misses excluded",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.6162261486053491
+        }
+      ]
+    },
+    "episodes/false_alert_episodes": {
+      "mean": 31.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "episodes",
+      "population": "Merged false alerts in benign-only test captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": 31.0
+        }
+      ]
+    },
+    "episodes/false_alert_episodes_per_hour": {
+      "mean": 1101.790701457789,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "episodes/hour",
+      "population": "Benign-only test capture exposure",
+      "values": [
+        {
+          "seed": 42,
+          "value": 1101.790701457789
+        }
+      ]
+    },
+    "family/DoS/f1": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "family/DoS/fn": {
+      "mean": 34264.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 34264.0
+        }
+      ]
+    },
+    "family/DoS/fp": {
+      "mean": 78.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 78.0
+        }
+      ]
+    },
+    "family/DoS/fpr": {
+      "mean": 0.0014873007398367782,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows; negative-labeled windows only",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0014873007398367782
+        }
+      ]
+    },
+    "family/DoS/precision": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "family/DoS/recall": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "family/DoS/tn": {
+      "mean": 52366.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 52366.0
+        }
+      ]
+    },
+    "family/DoS/tp": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'DoS'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "family/Fuzzy/f1": {
+      "mean": 0.9927048675292668,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.9927048675292668
+        }
+      ]
+    },
+    "family/Fuzzy/fn": {
+      "mean": 362.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 362.0
+        }
+      ]
+    },
+    "family/Fuzzy/fp": {
+      "mean": 230.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 230.0
+        }
+      ]
+    },
+    "family/Fuzzy/fpr": {
+      "mean": 0.004468101639599036,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows; negative-labeled windows only",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.004468101639599036
+        }
+      ]
+    },
+    "family/Fuzzy/precision": {
+      "mean": 0.9943222493766817,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.9943222493766817
+        }
+      ]
+    },
+    "family/Fuzzy/recall": {
+      "mean": 0.9910927388597721,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.9910927388597721
+        }
+      ]
+    },
+    "family/Fuzzy/tn": {
+      "mean": 51246.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 51246.0
+        }
+      ]
+    },
+    "family/Fuzzy/tp": {
+      "mean": 40279.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Fuzzy'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 40279.0
+        }
+      ]
+    },
+    "family/Gear/f1": {
+      "mean": 0.0021124989521334563,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0021124989521334563
+        }
+      ]
+    },
+    "family/Gear/fn": {
+      "mean": 59433.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 59433.0
+        }
+      ]
+    },
+    "family/Gear/fp": {
+      "mean": 86.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 86.0
+        }
+      ]
+    },
+    "family/Gear/fpr": {
+      "mean": 0.0016697408018638967,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows; negative-labeled windows only",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0016697408018638967
+        }
+      ]
+    },
+    "family/Gear/precision": {
+      "mean": 0.4228187919463087,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.4228187919463087
+        }
+      ]
+    },
+    "family/Gear/recall": {
+      "mean": 0.0010588947156111336,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0010588947156111336
+        }
+      ]
+    },
+    "family/Gear/tn": {
+      "mean": 51419.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 51419.0
+        }
+      ]
+    },
+    "family/Gear/tp": {
+      "mean": 63.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'Gear'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 63.0
+        }
+      ]
+    },
+    "family/RPM/f1": {
+      "mean": 0.5205370439844025,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.5205370439844025
+        }
+      ]
+    },
+    "family/RPM/fn": {
+      "mean": 42103.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 42103.0
+        }
+      ]
+    },
+    "family/RPM/fp": {
+      "mean": 72.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 72.0
+        }
+      ]
+    },
+    "family/RPM/fpr": {
+      "mean": 0.0013957816377171215,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows; negative-labeled windows only",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0013957816377171215
+        }
+      ]
+    },
+    "family/RPM/precision": {
+      "mean": 0.9968649307672212,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.9968649307672212
+        }
+      ]
+    },
+    "family/RPM/recall": {
+      "mean": 0.3522316414603751,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.3522316414603751
+        }
+      ]
+    },
+    "family/RPM/tn": {
+      "mean": 51512.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 51512.0
+        }
+      ]
+    },
+    "family/RPM/tp": {
+      "mean": 22894.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'RPM'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 22894.0
+        }
+      ]
+    },
+    "family/normal/f1": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "family/normal/fn": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "family/normal/fp": {
+      "mean": 32.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 32.0
+        }
+      ]
+    },
+    "family/normal/fpr": {
+      "mean": 0.005178831526136915,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows; negative-labeled windows only",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.005178831526136915
+        }
+      ]
+    },
+    "family/normal/precision": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "family/normal/recall": {
+      "mean": null,
+      "sample_sd": null,
+      "n": 0,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": null
+        }
+      ]
+    },
+    "family/normal/tn": {
+      "mean": 6147.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 6147.0
+        }
+      ]
+    },
+    "family/normal/tp": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from captures labeled family 'normal'; includes any benign windows",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "latency/forward_median_ms": {
+      "mean": 8.798499999102205,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "milliseconds",
+      "population": "Batch-one model forward pass only; excludes parsing, feature preparation, and alert delivery",
+      "values": [
+        {
+          "seed": 42,
+          "value": 8.798499999102205
+        }
+      ]
+    },
+    "latency/forward_p95_ms": {
+      "mean": 11.300379969179627,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "milliseconds",
+      "population": "Batch-one model forward pass only; excludes parsing, feature preparation, and alert delivery",
+      "values": [
+        {
+          "seed": 42,
+          "value": 11.300379969179627
+        }
+      ]
+    },
+    "normal_holdout/f1": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from benign-only holdout captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "normal_holdout/fn": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from benign-only holdout captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "normal_holdout/fp": {
+      "mean": 32.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from benign-only holdout captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": 32.0
+        }
+      ]
+    },
+    "normal_holdout/fpr": {
+      "mean": 0.005178831526136915,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from benign-only holdout captures; negative-labeled windows only",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.005178831526136915
+        }
+      ]
+    },
+    "normal_holdout/precision": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from benign-only holdout captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "normal_holdout/recall": {
+      "mean": null,
+      "sample_sd": null,
+      "n": 0,
+      "total_seeds": 1,
+      "unit": "fraction",
+      "population": "Test windows from benign-only holdout captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": null
+        }
+      ]
+    },
+    "normal_holdout/tn": {
+      "mean": 6147.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from benign-only holdout captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": 6147.0
+        }
+      ]
+    },
+    "normal_holdout/tp": {
+      "mean": 0.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Test windows from benign-only holdout captures",
+      "values": [
+        {
+          "seed": 42,
+          "value": 0.0
+        }
+      ]
+    },
+    "population/cal_windows": {
+      "mean": 6179.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Evaluated dataset split",
+      "values": [
+        {
+          "seed": 42,
+          "value": 6179.0
+        }
+      ]
+    },
+    "population/test_windows": {
+      "mean": 412586.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Evaluated dataset split",
+      "values": [
+        {
+          "seed": 42,
+          "value": 412586.0
+        }
+      ]
+    },
+    "population/train_windows": {
+      "mean": 18540.0,
+      "sample_sd": null,
+      "n": 1,
+      "total_seeds": 1,
+      "unit": "windows",
+      "population": "Evaluated dataset split",
+      "values": [
+        {
+          "seed": 42,
+          "value": 18540.0
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Means and sample standard deviations describe variation across seeds on the same split, not independent datasets.",
+    "n counts seeds with a defined metric. Undefined metrics remain null; one seed has no sample standard deviation.",
+    "Counts and exposure are reported per seed. Reusing a dataset across seeds does not increase independent capture exposure.",
+    "Delay summaries include detected episodes only; interpret them with detection rate and missed-episode counts.",
+    "Latency measures only a batch-one model forward pass, not end-to-end detector latency.",
+    "Artifact presence and recorded configuration identities were checked; checkpoint predictions and raw-data provenance were not recomputed.",
+    "Fewer than three seeds are available. Treat this as a development summary, not the planned repeated-seed comparison."
+  ],
+  "evidence_schema_version": 1,
+  "status": {
+    "schema_version": 2,
+    "state": "completed",
+    "phase": "completed",
+    "started_at": "2026-09-23T03:46:23.261542+00:00",
+    "updated_at": "2026-09-23T04:04:23.066024+00:00",
+    "elapsed_s": 1079.8040033000289
+  },
+  "source_files_sha256": {
+    "can_data.py": "2e40e5286b7286638eef0f57890128d8dcfa17cc810c6248f95769c088efd4d9",
+    "can_models.py": "1beae601f365ad83226f46e89746d3ddbf8eff77af90559ce15c03fdde97d548",
+    "can_experiment.py": "91e10b4818aa78a69d5d76880893dec3fbaa5467a2f47dc250924e98c0753dff",
+    "can_reporting.py": "afbfe74437b6ee7a19ded338857b5a5185728cd7d85b931f73c5fa28df61eecf"
+  },
+  "recorded_git_revision": "4a4fa3435a9ba20414ad1d8d423e41f44229c652"
+}

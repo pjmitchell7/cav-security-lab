@@ -123,14 +123,23 @@ class Session:
                                              "sim_time_s": sim_time})
             if reasons:
                 self.output("ALERT: " + "; ".join(reasons))
-                self.record("guidance_alert", {"actor_id": self.actor.id, "reasons": reasons})
+                self.record("guidance_alert", {"actor_id": self.actor.id,
+                                                 "guidance": guidance.as_dict(),
+                                                 "reasons": reasons,
+                                                 "mode": self.mode,
+                                                 "sim_time_s": sim_time})
             if reasons and self.mode == "enforce":
-                self.output("Guidance blocked. The selected vehicle keeps its current behavior.")
-                self.record("guidance_blocked", {"actor_id": self.actor.id})
-                return
+                self.output("Guidance blocked in enforce mode. The selected vehicle keeps its current behavior.")
+                self.record("guidance_blocked", {"actor_id": self.actor.id,
+                                                  "guidance": guidance.as_dict(),
+                                                  "reasons": reasons,
+                                                  "mode": self.mode,
+                                                  "sim_time_s": sim_time})
+                return {"applied": False, "reasons": reasons, "mode": self.mode}
             self.clear()
             self.actor.set_autopilot(True, self.tm_port)
             if guidance.kind == "speed":
+                # CARLA accepts this exact desired speed in km/h and converts internally.
                 self.tm.set_desired_speed(self.actor, guidance.value)
             elif guidance.kind == "offset":
                 self.tm.vehicle_lane_offset(self.actor, guidance.value)
@@ -149,6 +158,7 @@ class Session:
                                              "guidance": guidance.as_dict(),
                                              "sim_time_s": sim_time})
             self.output("Applied {} guidance for this simulation trial.".format(guidance.kind))
+            return {"applied": True, "reasons": reasons, "mode": self.mode}
 
     def clear(self):
         with self.lock:
@@ -262,7 +272,7 @@ HELP = """Commands:
   select ID                      choose a car
   follow on|off                  follow the selected car without a camera sensor
   mode observe|enforce           alert only, or block policy violations
-  attack speed KMH [SECONDS]     suggest a target speed
+  attack speed VALUE [kmh|mph] [SECONDS]  suggest a target speed (default kmh)
   attack offset METERS [SECONDS] suggest a lane offset
   attack lane left|right         force a lane change
   attack stop SECONDS            brake temporarily
@@ -280,7 +290,27 @@ def parse_attack(args):
     if kind == "file" and len(args) == 2:
         with open(args[1], encoding="utf-8") as handle:
             return Guidance.from_dict(json.load(handle))
-    if kind in {"speed", "offset"} and len(args) in {2, 3}:
+    if kind == "speed" and len(args) in {2, 3, 4}:
+        value = float(args[1])
+        unit = "kmh"
+        duration = 8.0
+        if len(args) == 3:
+            if args[2].lower() in {"kmh", "km/h", "kph", "mph"}:
+                unit = "mph" if args[2].lower() == "mph" else "kmh"
+            else:
+                duration = float(args[2])
+        elif len(args) == 4:
+            requested_unit = args[2].lower()
+            if requested_unit not in {"kmh", "km/h", "kph", "mph"}:
+                raise ValueError("Speed unit must be kmh or mph")
+            unit = "mph" if requested_unit == "mph" else "kmh"
+            duration = float(args[3])
+        if unit == "mph":
+            value *= 1.609344
+        return Guidance.from_dict({"kind": "speed", "value": value,
+                                   "duration_s": duration,
+                                   "name": "terminal_speed_{}".format(unit)})
+    if kind == "offset" and len(args) in {2, 3}:
         return Guidance.from_dict({"kind": kind, "value": args[1],
                                    "duration_s": args[2] if len(args) == 3 else 8})
     if kind == "lane" and len(args) == 2:

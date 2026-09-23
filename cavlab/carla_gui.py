@@ -36,14 +36,14 @@ class CarlaPanel:
         self.root.geometry("1080x760")
         self.root.minsize(900, 660)
         self.root.configure(bg=COLORS["background"])
-        icon_path = ROOT / "assets" / "cavlab.ico"
+        icon_path = ROOT / "assets" / "cavlab-guidance.ico"
         if icon_path.is_file():
             try:
                 self.root.iconbitmap(default=str(icon_path))
             except tk.TclError:
                 pass
         try:
-            self.root.attributes("-alpha", 0.95)
+            self.root.attributes("-alpha", 0.985)
         except tk.TclError:
             pass
 
@@ -58,7 +58,8 @@ class CarlaPanel:
         self.mode_var = tk.StringVar(value="observe")
         self.connection_var = tk.StringVar(value="CONNECTING TO CARLA")
         self.vehicle_var = tk.StringVar()
-        self.speed_var = tk.StringVar(value="35")
+        self.speed_var = tk.StringVar(value="20")
+        self.speed_unit_var = tk.StringVar(value="mph")
         self.offset_var = tk.StringVar(value="0.5")
         self.duration_var = tk.StringVar(value="8")
         self.brake_var = tk.StringVar(value="2")
@@ -100,13 +101,16 @@ class CarlaPanel:
         )
 
     def _label(self, parent, text, color=None, size=10, bold=False, font="Segoe UI"):
+        options = {"text": text}
+        if isinstance(text, tk.Variable):
+            options = {"textvariable": text}
         return tk.Label(
             parent,
-            text=text,
             bg=parent.cget("bg"),
             fg=color or COLORS["text"],
             font=(font, size, "bold" if bold else "normal"),
             anchor="w",
+            **options
         )
 
     def _button(self, parent, text, command, primary=False, compact=False):
@@ -131,7 +135,7 @@ class CarlaPanel:
             highlightcolor=COLORS["red"],
         )
 
-    def _card(self, parent, title, subtitle=None):
+    def _card(self, parent, title, subtitle=None, subtitle_wrap=None):
         frame = tk.Frame(
             parent,
             bg=COLORS["surface"],
@@ -143,7 +147,10 @@ class CarlaPanel:
         heading.grid(row=0, column=0, sticky="ew", padx=16, pady=(13, 5))
         self._label(heading, title.upper(), COLORS["red"], 9, True, "Consolas").pack(anchor="w")
         if subtitle:
-            self._label(heading, subtitle, COLORS["muted"], 9).pack(anchor="w", pady=(4, 0))
+            subtitle_label = self._label(heading, subtitle, COLORS["muted"], 9)
+            if subtitle_wrap:
+                subtitle_label.configure(wraplength=subtitle_wrap)
+            subtitle_label.pack(anchor="w", fill="x", pady=(4, 0))
         return frame, 1
 
     def _build(self):
@@ -167,8 +174,39 @@ class CarlaPanel:
         self.connection_label.pack(side="left", padx=(10, 0))
         self._button(right, "RETRY LINK", self.connect, compact=True).pack(side="left", padx=(14, 0))
 
-        main = tk.Frame(self.root, bg=COLORS["background"])
-        main.grid(row=1, column=0, sticky="nsew", padx=16, pady=14)
+        scroll_host = tk.Frame(self.root, bg=COLORS["background"])
+        scroll_host.grid(row=1, column=0, sticky="nsew", padx=16, pady=(10, 12))
+        self.main_scroll_host = scroll_host
+        scroll_host.grid_rowconfigure(0, weight=1)
+        scroll_host.grid_columnconfigure(0, weight=1)
+        self.main_canvas = tk.Canvas(
+            scroll_host, bg=COLORS["background"], highlightthickness=0, bd=0
+        )
+        self.main_canvas.grid(row=0, column=0, sticky="nsew")
+        self.main_scrollbar = ttk.Scrollbar(
+            scroll_host, orient="vertical", command=self.main_canvas.yview
+        )
+        self.main_scrollbar.grid(row=0, column=1, sticky="ns", padx=(5, 0))
+        self.main_canvas.configure(yscrollcommand=self.main_scrollbar.set)
+        main = tk.Frame(self.main_canvas, bg=COLORS["background"])
+        self.main_canvas_window = self.main_canvas.create_window(
+            (0, 0), window=main, anchor="nw"
+        )
+        main.bind(
+            "<Configure>",
+            lambda _event: self.main_canvas.configure(
+                scrollregion=self.main_canvas.bbox("all")
+            ),
+        )
+        self.main_canvas.bind(
+            "<Configure>",
+            lambda event: self.main_canvas.itemconfigure(
+                self.main_canvas_window, width=event.width
+            ),
+        )
+        self.root.bind_all("<MouseWheel>", self._scroll_main, add="+")
+        self.root.bind_all("<Button-4>", self._scroll_main, add="+")
+        self.root.bind_all("<Button-5>", self._scroll_main, add="+")
         main.grid_columnconfigure(0, minsize=390, weight=4)
         main.grid_columnconfigure(1, minsize=430, weight=6)
         main.grid_rowconfigure(0, weight=1)
@@ -191,9 +229,18 @@ class CarlaPanel:
         self._button(target_body, "SELECT + FOLLOW", self.select_vehicle, primary=True).grid(row=1, column=0, sticky="ew", pady=(9, 0))
         self.follow_button = self._button(target_body, "FOLLOW: ON", self.toggle_follow, compact=True)
         self.follow_button.grid(row=1, column=1, padx=(8, 0), pady=(9, 0))
-        self._label(target_body, self.selected_var.get(), COLORS["muted"], 9, False, "Consolas").grid(row=2, column=0, columnspan=2, sticky="w", pady=(9, 0))
+        self._label(
+            target_body, self.selected_var, COLORS["muted"], 9, False, "Consolas"
+        ).grid(row=2, column=0, columnspan=2, sticky="w", pady=(9, 0))
 
-        policy, row = self._card(left, "Policy gate", "Observe reports. Enforce blocks guidance outside study limits.")
+        policy, row = self._card(
+            left,
+            "Policy gate",
+            "Observe sends with alerts. Enforce blocks speeds outside 0–45 km/h, "
+            "offsets beyond ±0.7 m, brake time outside 0–5 s (zero is blocked), "
+            "lane changes pending review, and routes over 20 points or >2 m from mapped lanes.",
+            subtitle_wrap=340,
+        )
         policy.grid(row=1, column=0, sticky="ew", pady=(0, 10))
         policy_body = tk.Frame(policy, bg=COLORS["surface"])
         policy_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(5, 14))
@@ -211,34 +258,53 @@ class CarlaPanel:
         action_body = tk.Frame(actions, bg=COLORS["surface"])
         action_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
         action_body.grid_columnconfigure(0, weight=1)
-        self._label(action_body, "TARGET SPEED  ·  KM/H", COLORS["muted"], 8, True, "Consolas").grid(row=0, column=0, sticky="w")
+        self._label(
+            action_body, "TARGET SPEED", COLORS["muted"], 8, True, "Consolas"
+        ).grid(row=0, column=0, sticky="w")
         speed_row = tk.Frame(action_body, bg=COLORS["surface"])
         speed_row.grid(row=1, column=0, sticky="ew", pady=(5, 10))
         self._entry(speed_row, self.speed_var, width=8).pack(side="left")
-        self._label(speed_row, "for", COLORS["muted"], 9).pack(side="left", padx=7)
+        self.speed_unit_combo = ttk.Combobox(
+            speed_row,
+            textvariable=self.speed_unit_var,
+            values=("mph", "km/h"),
+            state="readonly",
+            width=6,
+            style="Cav.TCombobox",
+        )
+        self.speed_unit_combo.pack(side="left", padx=(6, 8))
+        self._label(speed_row, "for", COLORS["muted"], 9).pack(side="left", padx=(0, 7))
         self._entry(speed_row, self.duration_var, width=5).pack(side="left")
         self._label(speed_row, "sim sec", COLORS["muted"], 9).pack(side="left", padx=7)
         self._button(speed_row, "SEND SPEED", self.send_speed, primary=True, compact=True).pack(side="right")
 
-        self._label(action_body, "LANE OFFSET  ·  METERS", COLORS["muted"], 8, True, "Consolas").grid(row=2, column=0, sticky="w")
+        self._label(
+            action_body,
+            "ACTUAL SPEED CAN STAY LOWER DUE TO TRAFFIC OR HAZARDS.",
+            COLORS["muted"],
+            8,
+            False,
+            "Consolas",
+        ).grid(row=2, column=0, sticky="w", pady=(0, 9))
+        self._label(action_body, "LANE OFFSET  ·  METERS", COLORS["muted"], 8, True, "Consolas").grid(row=3, column=0, sticky="w")
         offset_row = tk.Frame(action_body, bg=COLORS["surface"])
-        offset_row.grid(row=3, column=0, sticky="ew", pady=(5, 10))
+        offset_row.grid(row=4, column=0, sticky="ew", pady=(5, 10))
         self._entry(offset_row, self.offset_var, width=8).pack(side="left")
         self._entry(offset_row, self.duration_var, width=5).pack(side="left", padx=(8, 6))
         self._label(offset_row, "sim sec", COLORS["muted"], 9).pack(side="left")
         self._button(offset_row, "SEND OFFSET", self.send_offset, compact=True).pack(side="right")
 
         lane_row = tk.Frame(action_body, bg=COLORS["surface"])
-        lane_row.grid(row=4, column=0, sticky="ew", pady=(0, 9))
+        lane_row.grid(row=5, column=0, sticky="ew", pady=(0, 9))
         lane_row.grid_columnconfigure((0, 1, 2), weight=1)
         self._button(lane_row, "FORCE LEFT", lambda: self.send_lane("left"), compact=True).grid(row=0, column=0, sticky="ew", padx=(0, 4))
         self._button(lane_row, "FORCE RIGHT", lambda: self.send_lane("right"), compact=True).grid(row=0, column=1, sticky="ew", padx=4)
         brake_row = tk.Frame(action_body, bg=COLORS["surface"])
-        brake_row.grid(row=5, column=0, sticky="ew")
+        brake_row.grid(row=6, column=0, sticky="ew")
         self._entry(brake_row, self.brake_var, width=6).pack(side="left")
         self._label(brake_row, "sec", COLORS["muted"], 9).pack(side="left", padx=6)
         self._button(brake_row, "TEMPORARY BRAKE", self.send_brake, compact=True).pack(side="left", padx=(8, 0))
-        self._button(action_body, "CLEAR ACTIVE GUIDANCE", self.clear_guidance, compact=True).grid(row=6, column=0, sticky="ew", pady=(10, 0))
+        self._button(action_body, "CLEAR ACTIVE GUIDANCE", self.clear_guidance, compact=True).grid(row=7, column=0, sticky="ew", pady=(10, 0))
 
         telemetry, row = self._card(right_col, "Live telemetry", "Readings follow the selected actor; the view uses CARLA's spectator camera.")
         telemetry.grid(row=0, column=0, sticky="ew", pady=(0, 10))
@@ -250,7 +316,7 @@ class CarlaPanel:
         self._metric(telemetry_body, "LANE CHECK", self.metric_lane, 1, 0)
         self._metric(telemetry_body, "POSITION", self.metric_position, 1, 1)
         self._metric(telemetry_body, "COLLISIONS", self.collision_var, 2, 0)
-        self._label(telemetry_body, self.active_var.get(), COLORS["amber"], 9, True, "Consolas").grid(row=2, column=1, sticky="w", pady=(12, 0))
+        self._label(telemetry_body, self.active_var, COLORS["amber"], 9, True, "Consolas").grid(row=2, column=1, sticky="w", pady=(12, 0))
 
         events, row = self._card(right_col, "Run feed", "Alerts and collision events from this CARLA session.")
         events.grid(row=1, column=0, sticky="nsew", pady=(0, 10))
@@ -275,12 +341,16 @@ class CarlaPanel:
             state="disabled",
         )
         self.feed.grid(row=0, column=0, sticky="nsew")
+        self.feed_wrap = feed_wrap
         scroll = ttk.Scrollbar(feed_wrap, orient="vertical", command=self.feed.yview)
         scroll.grid(row=0, column=1, sticky="ns")
         self.feed.configure(yscrollcommand=scroll.set)
         self.feed.tag_configure("alert", foreground=COLORS["amber"])
         self.feed.tag_configure("collision", foreground=COLORS["red"], font=("Consolas", 9, "bold"))
         self.feed.tag_configure("good", foreground=COLORS["green"])
+        self.feed.bind("<MouseWheel>", self._scroll_feed, add="+")
+        self.feed.bind("<Button-4>", self._scroll_feed, add="+")
+        self.feed.bind("<Button-5>", self._scroll_feed, add="+")
         self._feed_line("Panel ready. Connect to CARLA, scan traffic, then select a target.", "good")
 
         footer = tk.Frame(self.root, bg=COLORS["surface"], highlightthickness=1, highlightbackground=COLORS["border"])
@@ -302,7 +372,7 @@ class CarlaPanel:
         run_row = tk.Frame(footer, bg=COLORS["surface"])
         run_row.grid(row=2, column=0, sticky="ew", padx=14, pady=(0, 10))
         run_row.grid_columnconfigure(0, weight=1)
-        self._label(run_row, self.run_var.get(), COLORS["muted"], 8, False, "Consolas").grid(row=0, column=0, sticky="w")
+        self._label(run_row, self.run_var, COLORS["muted"], 8, False, "Consolas").grid(row=0, column=0, sticky="w")
         self._button(run_row, "CLOSE SESSION", self.close, compact=True).grid(row=0, column=1, sticky="e")
 
     def _entry(self, parent, variable, width=10):
@@ -320,6 +390,49 @@ class CarlaPanel:
             highlightcolor=COLORS["red"],
             font=("Consolas", 10),
         )
+
+    def _scroll_main(self, event):
+        widget = self.root.winfo_containing(event.x_root, event.y_root)
+        current = widget
+        in_main = False
+        while current is not None:
+            if current is self.feed or current is self.feed_wrap:
+                return None
+            if current is self.main_scroll_host:
+                in_main = True
+                break
+            if current.winfo_class() in {
+                "Button", "TButton", "Entry", "TEntry", "TCombobox",
+                "Text", "TScrollbar", "Scrollbar", "Spinbox", "TSpinbox",
+            }:
+                return None
+            current = getattr(current, "master", None)
+        if not in_main:
+            return None
+        if getattr(event, "num", None) == 4:
+            amount = -1
+        elif getattr(event, "num", None) == 5:
+            amount = 1
+        else:
+            amount = -int(event.delta / 120) if event.delta else 0
+            if amount == 0 and event.delta:
+                amount = -1 if event.delta > 0 else 1
+        if amount:
+            self.main_canvas.yview_scroll(amount, "units")
+        return "break"
+
+    def _scroll_feed(self, event):
+        if getattr(event, "num", None) == 4:
+            amount = -1
+        elif getattr(event, "num", None) == 5:
+            amount = 1
+        else:
+            amount = -int(event.delta / 120) if event.delta else 0
+            if amount == 0 and event.delta:
+                amount = -1 if event.delta > 0 else 1
+        if amount:
+            self.feed.yview_scroll(amount, "units")
+        return "break"
 
     def _metric(self, parent, title, variable, row, col):
         cell = tk.Frame(parent, bg=COLORS["surface"])
@@ -485,27 +598,59 @@ class CarlaPanel:
         for button, active in ((self.observe_button, mode == "observe"), (self.enforce_button, mode == "enforce")):
             button.configure(bg=COLORS["red_dark"] if active else COLORS["raised"])
 
-    def _send(self, guidance, label):
+    def _send(self, guidance, label, display_value=None):
         if not self._require_session():
             return
 
         def submit():
-            self.session.submit(guidance)
-            return guidance
+            return self.session.submit(guidance)
 
-        def sent(value):
-            self.active_var.set("ACTIVE REQUEST  ·  {}  {}".format(value.kind.upper(), value.value))
-            self._feed_line("Submitted {} guidance: {} for {} sim seconds.".format(value.kind, value.value, value.duration_s), "good")
+        def sent(result):
+            requested = display_value or str(guidance.value)
+            if not result["applied"]:
+                self.active_var.set("REQUEST BLOCKED  ·  ENFORCE")
+                return
+            if guidance.kind == "speed":
+                if not display_value:
+                    if guidance.name.endswith("_mph"):
+                        requested = "{:.1f} mph ({:.1f} km/h)".format(
+                            guidance.value / 1.609344, guidance.value
+                        )
+                    else:
+                        requested = "{:.1f} km/h".format(guidance.value)
+                self.active_var.set("TARGET  ·  {}".format(requested.upper()))
+                message = (
+                    "Applied {} target {} for {} sim seconds. "
+                    "Actual speed may stay lower due to traffic or hazards."
+                ).format(label, requested, guidance.duration_s)
+            else:
+                self.active_var.set("ACTIVE REQUEST  ·  {}  {}".format(guidance.kind.upper(), guidance.value))
+                message = "Applied {} guidance: {} for {} sim seconds.".format(
+                    guidance.kind, guidance.value, guidance.duration_s
+                )
+            self._feed_line(message, "good")
 
         self._async(submit, sent, "SENDING GUIDANCE")
 
     def send_speed(self):
         try:
-            guidance = Guidance.from_dict({"kind": "speed", "value": self.speed_var.get(), "duration_s": self.duration_var.get(), "name": "gui_speed_request"})
-        except ValueError as exc:
+            requested = float(self.speed_var.get())
+            unit = self.speed_unit_var.get()
+            speed_kmh = requested * 1.609344 if unit == "mph" else requested
+            guidance = Guidance.from_dict(
+                {
+                    "kind": "speed",
+                    "value": speed_kmh,
+                    "duration_s": self.duration_var.get(),
+                    "name": "gui_speed_{}".format(
+                        "mph" if unit == "mph" else "kmh"
+                    ),
+                }
+            )
+        except (ValueError, TypeError) as exc:
             self._feed_line(str(exc), "alert")
             return
-        self._send(guidance, "speed")
+        self._send(guidance, "speed", "{:.1f} {} ({:.1f} km/h)".format(requested, unit, speed_kmh))
 
     def send_offset(self):
         try:
@@ -552,7 +697,7 @@ class CarlaPanel:
             return "break"
         command = words[0].lower()
         if command == "help":
-            self._feed_line("Try: vehicles | select ID | follow on/off | mode observe/enforce | attack speed KMH [SECONDS] | attack lane left/right | attack offset METERS [SECONDS] | attack stop SECONDS | clear | status")
+            self._feed_line("Try: vehicles | select ID | follow on/off | mode observe/enforce | attack speed VALUE [kmh|mph] [SECONDS] | attack lane left/right | attack offset METERS [SECONDS] | attack stop SECONDS | clear | status")
         elif command == "vehicles":
             self.refresh_vehicles()
         elif command == "select" and len(words) == 2:
@@ -627,12 +772,37 @@ class CarlaPanel:
                     self.last_risk_shown[reason] = now
                     self._feed_line("RISK  ·  {}".format(reason), "alert")
             elif kind == "guidance_alert":
-                self._feed_line("POLICY ALERT  ·  {}".format("; ".join(event.get("reasons", []))), "alert")
+                if event.get("mode") != "enforce":
+                    self._feed_line("POLICY ALERT  ·  {}".format("; ".join(event.get("reasons", []))), "alert")
             elif kind == "guidance_blocked":
-                self._feed_line("POLICY  ·  guidance blocked in enforce mode", "alert")
+                reasons = "; ".join(event.get("reasons", []))
+                guidance = event.get("guidance", {})
+                if guidance.get("kind") == "speed":
+                    value = float(guidance.get("value", 0.0))
+                    if guidance.get("name", "").endswith("_mph"):
+                        requested = "{:.1f} mph ({:.1f} km/h)".format(value / 1.609344, value)
+                    else:
+                        requested = "{:.1f} km/h".format(value)
+                else:
+                    requested = str(guidance.get("value", ""))
+                self._feed_line(
+                    "BLOCKED  ·  {} {} in ENFORCE mode".format(
+                        guidance.get("kind", "request"), requested
+                    )
+                    + (": " + reasons if reasons else ""),
+                    "alert",
+                )
             elif kind == "guidance_applied":
                 guidance = event.get("guidance", {})
-                self._feed_line("GUIDANCE APPLIED  ·  {} {}".format(guidance.get("kind", ""), guidance.get("value", "")), "good")
+                if guidance.get("kind") == "speed":
+                    value = float(guidance.get("value", 0.0))
+                    if guidance.get("name", "").endswith("_mph"):
+                        detail = "{:.1f} mph ({:.1f} km/h)".format(value / 1.609344, value)
+                    else:
+                        detail = "{:.1f} km/h".format(value)
+                    self._feed_line("GUIDANCE APPLIED  ·  speed target " + detail, "good")
+                else:
+                    self._feed_line("GUIDANCE APPLIED  ·  {} {}".format(guidance.get("kind", ""), guidance.get("value", "")), "good")
 
     def _poll(self):
         if self.session:
@@ -649,7 +819,14 @@ class CarlaPanel:
                 actor = self.session.actor
                 self.selected_var.set("SELECTED  ·  {}  |  {}".format(sample["actor_id"], actor.type_id if actor else "vehicle"))
                 active = self.session.active
-                self.active_var.set("ACTIVE REQUEST  ·  {} {}".format(active.kind.upper(), active.value) if active else "No guidance active")
+                if active and active.kind == "speed":
+                    if active.name.endswith("_mph"):
+                        display_speed = "{:.1f} mph ({:.1f} km/h)".format(active.value / 1.609344, active.value)
+                    else:
+                        display_speed = "{:.1f} km/h".format(active.value)
+                    self.active_var.set("ACTIVE TARGET  ·  " + display_speed)
+                else:
+                    self.active_var.set("ACTIVE REQUEST  ·  {} {}".format(active.kind.upper(), active.value) if active else "No guidance active")
             self._poll_events()
         self.root.after(350, self._poll)
 

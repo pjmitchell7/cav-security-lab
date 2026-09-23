@@ -13,9 +13,11 @@ cd C:\Users\mitch\Documents\cav-security-lab
 & C:\carla\venv37\Scripts\pythonw.exe -m cavlab.carla_gui
 ```
 
-The panel scans vehicle IDs, selects a target, and follows it with CARLA's spectator camera. It has Observe and Enforce policy buttons, controls for speed, lane offset, lane changes, and temporary braking, a live telemetry view, and a run feed for policy and collision events. Repeated risk warnings are grouped in the feed; every event remains in the JSONL run log. I close the command-line console with `quit` before opening the panel so only one session moves the spectator or controls the selected car.
+The panel scans vehicle IDs, selects a target, and follows it with CARLA's spectator camera. The center area scrolls independently from the header and command bar, so the guidance controls remain reachable in a half-screen window; the run feed has its own scroll bar. Speed requests default to mph and can be switched to km/h; mph is converted to km/h before it is sent to CARLA. Traffic, braking, turns, and other Traffic Manager decisions can keep actual speed below the request.
 
-The command field accepts the console's supported commands, such as `attack speed 40 8`, `attack lane left`, `vehicles`, and `status`. It is a CARLA command field, not a general PowerShell or Python terminal.
+The policy buttons are different: Observe records a violation and still sends the guidance, while Enforce blocks requests outside the study rules. The current speed rule allows up to 45 km/h (about 28 mph); entering 100 mph in Enforce will therefore be blocked. The panel also controls lane offset, lane changes, and temporary braking, and shows live telemetry plus policy and collision events. Repeated risk warnings are grouped in the feed; every event remains in the JSONL run log. I close the command-line console with `quit` before opening the panel so only one session moves the spectator or controls the selected car.
+
+The command field accepts the console's supported commands, such as `attack speed 40 kmh 8`, `attack speed 20 mph 8`, `attack lane left`, `vehicles`, and `status`. For older commands, a speed with no unit is still read as km/h, so `attack speed 40 8` remains valid. It is a CARLA command field, not a general PowerShell or Python terminal.
 
 ## CARLA guidance console
 
@@ -43,7 +45,8 @@ vehicles
 select 123
 follow on
 mode observe
-attack speed 75 8
+attack speed 75 kmh 8
+attack speed 20 mph 8
 status
 clear
 mode enforce
@@ -51,7 +54,7 @@ attack file examples/guidance_lane_offset.json
 quit
 ```
 
-Replace `123` with an actor ID from `vehicles`. `observe` records an alert and sends the guidance. `enforce` records an alert and blocks guidance that violates the study policy. The available changes are target speed, lane offset, forced lane change, temporary braking, and a route from a JSON file. `help` lists the commands. I can edit or add JSON guidance files without changing the console.
+Replace `123` with an actor ID from `vehicles`. `observe` records an alert and sends the guidance. `enforce` records the reason and blocks guidance that violates the study policy. Speed values in the console can use `kmh`, `km/h`, or `mph`; values without a unit keep the original km/h behavior. The available changes are target speed, lane offset, forced lane change, temporary braking, and a route from a JSON file. `help` lists the commands. I can edit or add JSON guidance files without changing the console.
 
 Each session writes `runs/carla-*/events.jsonl`, including requests, policy decisions, sampled movement, and collision events when the collision sensor attaches successfully. The spectator follow view does not create a camera sensor. The proximity and radial closing-time readings are simple indicators, not proof of a crash or a complete safety evaluation.
 

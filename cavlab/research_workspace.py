@@ -279,7 +279,7 @@ def list_run_summaries(root=ROOT, limit=40):
                 else:
                     row[name] = {key: values.get(key) for key in
                                  ("tp", "fp", "tn", "fn", "precision", "recall", "f1", "fpr",
-                                  "average_precision", "threshold", "calibration_fpr", "per_family", "latency")}
+                                  "average_precision", "threshold", "calibration_fpr", "per_family", "normal_holdout", "latency")}
                     row[name]["episodes"] = {key: value for key, value in values.get("episodes", {}).items()
                                              if key != "detection_delay_s_all"}
             except (OSError, ValueError, UnicodeError, TypeError, AttributeError) as error:
@@ -295,6 +295,16 @@ def list_run_summaries(root=ROOT, limit=40):
         row["model_path"] = str(directory / "model.pt")
         row["status"] = "artifacts_present" if all(row["artifacts"][name]["present"] for name in
                                                    ("config.json", "metrics.json", "model.pt")) and not row["errors"] else "incomplete"
+        row["execution_state"] = "legacy / unrecorded"
+        if (directory / "status.json").is_file():
+            try:
+                state, _digest = _read_json(directory / "status.json")
+                row["execution_state"] = str(state.get("state", "unknown"))
+                row["phase"] = state.get("phase")
+                row["epoch"] = state.get("epoch")
+            except (OSError, ValueError, TypeError) as error:
+                row["errors"].append(str(error))
+                row["execution_state"] = "unreadable state"
         output.append(row)
     return output
 
@@ -430,6 +440,7 @@ def _can_settings(action, settings, root, check_outputs=False, check_resources=T
                       epochs=_integer(settings.get("epochs", 30), "Epochs", 1),
                       batch_size=_integer(settings.get("batch_size", 256), "Batch size", 1),
                       learning_rate=_number(settings.get("learning_rate", 0.001), "Learning rate", positive=True),
+                      threads=_integer(settings.get("threads", 2), "CPU threads", 1),
                       device=device, out=str(output))
     else:
         runs = _path(settings.get("runs"), root, "Variant run directory")
@@ -438,6 +449,7 @@ def _can_settings(action, settings, root, check_outputs=False, check_resources=T
         if check_resources and not any(path.is_file() for path in runs.glob("seed-*/metrics.json")):
             raise ValueError("Summarize needs a directory containing seed-*/metrics.json files")
         result["runs"] = str(runs)
+        result["allow_legacy"] = _boolean(settings.get("allow_legacy", False), "allow_legacy")
     return result
 
 
@@ -454,12 +466,14 @@ def build_can_command(action, settings, root=ROOT):
         raise ValueError("The CAN command requires the repository .venv with Python 3.12; current metadata version: {}".format(runtime["version"] or "unavailable"))
     parts = ["&", _ps_quote(runtime["executable"]), "-m", "cavlab.can_experiment", values["action"]]
     fields = {"prepare": ("manifest", "out"),
-              "run": ("data", "variant", "seeds", "epochs", "batch_size", "learning_rate", "device", "out"),
+              "run": ("data", "variant", "seeds", "epochs", "batch_size", "learning_rate", "device", "threads", "out"),
               "summarize": ("runs",)}[values["action"]]
     for field in fields:
         parts.append("--" + field.replace("_", "-"))
         entries = values[field] if field == "seeds" else [values[field]]
         parts.extend(_ps_quote(value) for value in entries)
+    if values["action"] == "summarize" and values["allow_legacy"]:
+        parts.append("--allow-legacy")
     return "Set-Location -LiteralPath {}\n{}".format(_ps_quote(repository), " ".join(parts))
 
 

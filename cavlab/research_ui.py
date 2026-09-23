@@ -74,11 +74,12 @@ class ResearchWorkspace:
             "manifest": str(self.repo / "examples/car_hacking_manifest.json"),
             "prepare_out": str(self.repo / "data/processed/new_capture"),
             "variant": "combined", "seeds": "42 43 44", "epochs": "30", "batch_size": "256",
-            "learning_rate": "0.001", "device": "auto",
+            "learning_rate": "0.001", "device": "auto", "threads": "2",
             "out": str(self.repo / "runs/can" / stamp),
             "runs": str(self.repo / "runs/can/car_hacking/combined"),
         }
         self.form = {name: tk.StringVar(value=value) for name, value in defaults.items()}
+        self.form["allow_legacy"] = tk.BooleanVar(value=False)
         self.command = ""
         self.evidence_rows = {}
         self.loaded_recipes = {}
@@ -188,6 +189,9 @@ class ResearchWorkspace:
         self.entry(prep, "New prepared dataset folder", self.form["prepare_out"], 1, lambda: self._pick(self.form["prepare_out"]))
         self.entry(self.action_frames["summarize"], "Variant folder containing seed-* runs", self.form["runs"], 0,
                    lambda: self._pick(self.form["runs"]))
+        self.panel._check(self.action_frames["summarize"], "Include older runs with incomplete provenance",
+                          self.form["allow_legacy"]).grid(row=1, column=0, sticky="w", pady=(0, 6))
+        self.entry(run, "CPU compute threads", self.form["threads"], 5)
         self.dataset_label = self.label(body, self.dataset_info, muted=True, size=9)
         self.dataset_label.grid(row=2, column=0, sticky="ew", pady=(3, 8))
         self.label(body, "Evaluation: threshold from benign calibration; compare per-family recall, false alerts and detection delay.", muted=True, size=9).grid(
@@ -472,7 +476,7 @@ class ResearchWorkspace:
                 self.run_tree.insert("", "end", iid=key, values=(
                     "Development" if row.get("development") else "Study",
                     "{} · {} epochs".format(row.get("variant", "—"), row.get("epochs", "—")), row.get("seed", config.get("seed", "—")),
-                    "Core files present" if row.get("status") == "artifacts_present" else "Incomplete files"))
+                    row.get("execution_state", "unrecorded")))
             self.evidence_status.set("{} local CAN run(s). Refresh after a training process finishes.".format(len(rows)))
             sessions = workspace.list_carla_sessions(root=self.repo, limit=40)
             self.carla_paths = [Path(row["path"]) for row in sessions]
@@ -502,6 +506,7 @@ class ResearchWorkspace:
         lines = ["DEVELOPMENT RUN · exploratory evidence" if row.get("development") else "SAVED CAN EXPERIMENT",
                  "{} · seed {} · {} epochs · {}".format(row.get("variant", "—"), row.get("seed", "—"),
                                                         row.get("epochs", "—"), config.get("device", "—")),
+                 "State: {} · phase: {}".format(row.get("execution_state", "unrecorded"), row.get("phase", "—")),
                  "Recorded: {}".format(row.get("run_time") or "unavailable"), "", "RECALL BY ATTACK FAMILY"]
         families = metrics.get("per_family") if isinstance(metrics.get("per_family"), dict) else {}
         for family, values in sorted(families.items()):
@@ -510,7 +515,8 @@ class ResearchWorkspace:
         if not families:
             lines.append("  No per-family metrics saved.")
         episodes = metrics.get("episodes") if isinstance(metrics.get("episodes"), dict) else {}
-        normal = families.get("normal") if isinstance(families.get("normal"), dict) else {}
+        normal = metrics.get("normal_holdout") if isinstance(metrics.get("normal_holdout"), dict) else (
+            families.get("normal") if isinstance(families.get("normal"), dict) else {})
         latency = metrics.get("latency") if isinstance(metrics.get("latency"), dict) else {}
         lines += ["", "FALSE ALERTS & DETECTION",
                   "  Calibration FPR: " + number(metrics.get("calibration_fpr"), percent=True),

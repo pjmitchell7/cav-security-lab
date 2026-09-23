@@ -186,3 +186,10 @@ class DirectDrive:
             "brake": self._control["brake"],
             "hand_brake": self._control["hand_brake"],
         }
+
+    def observe_applied(self, actor, control):
+        """Keep reported controls current when the session owns an impact response."""
+        velocity = actor.get_velocity()
+        self.actual_kmh = 3.6 * math.sqrt(velocity.x ** 2 + velocity.y ** 2 + velocity.z ** 2)
+        self._control = dict(control)
+        self.holding_brake = control.get("brake", 0.0) >= 0.99

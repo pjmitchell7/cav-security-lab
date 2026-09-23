@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+from copy import deepcopy
 import shlex
 import threading
 import time
@@ -11,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from tkinter import ttk
 
 from .carla_console import ROOT, Session, parse_attack
+from .collision_research import format_report
 from .direct_drive import DirectDrive
 from .guidance import Guidance
 
@@ -27,6 +30,18 @@ COLORS = {
     "red_dark": "#8d263d",
     "green": "#8ee0b4",
     "amber": "#f4c978",
+}
+
+COLLISION_RESPONSES = {
+    "Coast after impact": "coast",
+    "Freeze after impact": "freeze",
+    "Leave controls unchanged": "unchanged",
+}
+
+COLLISION_DESCRIPTIONS = {
+    "coast": "After contact, contacting vehicles coast with zero throttle and brake; momentum is preserved. Applies on the next Apply Target.",
+    "freeze": "After contact, contacting vehicles are held for inspection. This alters their motion and affects post-impact measurements. Applies on the next Apply Target.",
+    "unchanged": "After contact, controls continue as commanded. Propulsion, braking, or autopilot can affect post-impact measurements. Applies on the next Apply Target.",
 }
 
 
@@ -57,6 +72,12 @@ class CarlaPanel:
         self.impact_window = None
         self.seen_impacts = set()
         self.last_impact_event = None
+        self.report_cache = {}
+        self.report_sessions = {}
+        self.report_keys = []
+        self.active_report_key = None
+        self.report_text = None
+        self.report_rendered = None
         self.log_offset = 0
         self.collision_count = 0
         self.last_risk_shown = {}
@@ -71,11 +92,12 @@ class CarlaPanel:
         self.direct_unit_var = tk.StringVar(value="mph")
         self.direct_steer_var = tk.DoubleVar(value=0.0)
         self.road_follow_var = tk.BooleanVar(value=True)
-        self.pause_impact_var = tk.BooleanVar(value=True)
+        self.collision_response_var = tk.StringVar(value="Coast after impact")
+        self.collision_description_var = tk.StringVar(value=COLLISION_DESCRIPTIONS["coast"])
+        self.report_hint_var = tk.StringVar(value="No recorded collisions in this session.")
         self.owner_var = tk.StringVar(value="NO TARGET")
         self.direct_status_var = tk.StringVar(value="Select a vehicle to take direct control.")
         self.impact_var = tk.StringVar(value="")
-        self.impact_detail_var = tk.StringVar(value="")
         self.offset_var = tk.StringVar(value="0.5")
         self.duration_var = tk.StringVar(value="8")
         self.brake_var = tk.StringVar(value="2")
@@ -263,7 +285,7 @@ class CarlaPanel:
 
         direct, row = self._card(
             left, "Direct control", "Drive through traffic with physical collisions. "
-            "Your latest target stays active until you change it or release control.",
+            "Your target stays active until you change it, release control, or the selected impact response takes effect.",
             subtitle_wrap=340,
         )
         direct.configure(highlightbackground=COLORS["red"], highlightthickness=2)
@@ -295,7 +317,21 @@ class CarlaPanel:
         self.steering_hint = self._label(direct_body, "Road steering active. Uncheck follow road for manual steering.", COLORS["muted"], 9)
         self.steering_hint.configure(wraplength=340, justify="left")
         self.steering_hint.grid(row=3, column=0, sticky="ew", pady=(0, 7))
-        self._check(direct_body, "Pause both vehicles after impact", self.pause_impact_var).grid(row=4, column=0, sticky="w")
+        response_line = tk.Frame(direct_body, bg=COLORS["surface"])
+        response_line.grid(row=4, column=0, sticky="ew", pady=(5, 0))
+        response_line.columnconfigure(0, weight=1)
+        self._label(response_line, "AFTER IMPACT", COLORS["muted"], 8, True, "Consolas").grid(row=0, column=0, sticky="w")
+        self.collision_response_combo = ttk.Combobox(
+            response_line, textvariable=self.collision_response_var,
+            values=tuple(COLLISION_RESPONSES), state="readonly", style="Cav.TCombobox")
+        self.collision_response_combo.grid(row=1, column=0, sticky="ew", pady=(4, 0))
+        self.collision_response_combo.bind("<<ComboboxSelected>>", self._collision_response_changed)
+        self.collision_response_description = self._label(
+            response_line, self.collision_description_var, COLORS["muted"], 9)
+        self.collision_response_description.configure(wraplength=340, justify="left")
+        self.collision_response_description.grid(row=2, column=0, sticky="ew", pady=(5, 0))
+        response_line.bind("<Configure>", lambda event: self.collision_response_description.configure(
+            wraplength=max(240, event.width)))
         direct_buttons = tk.Frame(direct_body, bg=COLORS["surface"])
         direct_buttons.grid(row=5, column=0, sticky="ew", pady=(10, 7))
         direct_buttons.columnconfigure((0, 1), weight=1)
@@ -389,11 +425,45 @@ class CarlaPanel:
         self._metric(telemetry_body, "NEAREST VEHICLE", self.metric_nearest, 0, 1)
         self._metric(telemetry_body, "LANE CHECK", self.metric_lane, 1, 0)
         self._metric(telemetry_body, "POSITION", self.metric_position, 1, 1)
-        self._metric(telemetry_body, "COLLISIONS", self.collision_var, 2, 0)
+        self._metric(telemetry_body, "SENSOR CONTACTS", self.collision_var, 2, 0)
         self._label(telemetry_body, self.active_var, COLORS["amber"], 9, True, "Consolas").grid(row=2, column=1, sticky="w", pady=(12, 0))
 
+        reports, row = self._card(
+            right_col, "Collision reports", "Select an impact to inspect measurements or export JSON, CSV and HTML.",
+            subtitle_wrap=370)
+        reports.grid(row=1, column=0, sticky="ew", pady=(0, 10))
+        reports_body = tk.Frame(reports, bg=COLORS["surface"])
+        reports_body.grid(row=row, column=0, sticky="ew", padx=16, pady=(4, 14))
+        reports_body.columnconfigure(0, weight=1)
+        report_list_frame = tk.Frame(reports_body, bg=COLORS["surface"])
+        report_list_frame.grid(row=0, column=0, sticky="ew")
+        report_list_frame.columnconfigure(0, weight=1)
+        self.report_list = tk.Listbox(
+            report_list_frame, height=5, bg=COLORS["raised"], fg=COLORS["text"],
+            selectbackground=COLORS["red_dark"], selectforeground=COLORS["text"],
+            exportselection=False, relief="flat", highlightthickness=0,
+            font=("Consolas", 9), activestyle="none")
+        self.report_list.grid(row=0, column=0, sticky="ew")
+        report_scroll = ttk.Scrollbar(report_list_frame, orient="vertical", command=self.report_list.yview)
+        report_scroll.grid(row=0, column=1, sticky="ns")
+        self.report_list.configure(yscrollcommand=report_scroll.set)
+        self.report_list.bind("<<ListboxSelect>>", self._select_report)
+        self.report_list.bind("<Double-Button-1>", self.view_collision_report)
+        report_buttons = tk.Frame(reports_body, bg=COLORS["surface"])
+        report_buttons.grid(row=1, column=0, sticky="ew", pady=(8, 0))
+        report_buttons.columnconfigure((0, 1, 2), weight=1)
+        self._button(report_buttons, "VIEW", self.view_collision_report, compact=True).grid(row=0, column=0, sticky="ew", padx=(0, 4))
+        self._button(report_buttons, "OPEN HTML", lambda: self.export_collision_report(open_html=True), compact=True).grid(row=0, column=1, sticky="ew", padx=4)
+        self._button(report_buttons, "EXPORT", self.export_collision_report, compact=True).grid(row=0, column=2, sticky="ew", padx=(4, 0))
+        report_hint = self._label(reports_body, self.report_hint_var, COLORS["muted"], 9)
+        report_hint.configure(wraplength=370, justify="left")
+        report_hint.grid(row=2, column=0, sticky="ew", pady=(6, 0))
+        reports_body.bind("<Configure>", lambda event: report_hint.configure(wraplength=max(280, event.width)))
+
         events, row = self._card(right_col, "Run feed", "Alerts and collision events from this CARLA session.")
-        events.grid(row=1, column=0, sticky="nsew", pady=(0, 10))
+        events.grid(row=2, column=0, sticky="nsew", pady=(0, 10))
+        right_col.grid_rowconfigure(1, weight=0)
+        right_col.grid_rowconfigure(2, weight=1)
         events.grid_rowconfigure(row, weight=1)
         events.grid_columnconfigure(0, weight=1)
         feed_wrap = tk.Frame(events, bg=COLORS["surface"])
@@ -479,6 +549,10 @@ class CarlaPanel:
             if following else "Manual steering: adjust left/right, then Apply Target."
         ))
 
+    def _collision_response_changed(self, _event=None):
+        response = COLLISION_RESPONSES[self.collision_response_var.get()]
+        self.collision_description_var.set(COLLISION_DESCRIPTIONS[response])
+
     def _scroll_main(self, event):
         widget = self.root.winfo_containing(event.x_root, event.y_root)
         current = widget
@@ -491,7 +565,7 @@ class CarlaPanel:
                 break
             if current.winfo_class() in {
                 "Button", "TButton", "Entry", "TEntry", "TCombobox",
-                "Text", "TScrollbar", "Scrollbar", "Spinbox", "TSpinbox", "Scale", "TScale",
+                "Text", "Listbox", "TScrollbar", "Scrollbar", "Spinbox", "TSpinbox", "Scale", "TScale",
             }:
                 return None
             current = getattr(current, "master", None)
@@ -586,7 +660,7 @@ class CarlaPanel:
             return
         self._queue_direct("start", {
             "speed_kmh": speed_kmh, "steer": steer, "follow_road": following,
-            "pause_on_impact": bool(self.pause_impact_var.get()),
+            "collision_response": COLLISION_RESPONSES[self.collision_response_var.get()],
         })
 
     def brake_direct(self):
@@ -657,9 +731,14 @@ class CarlaPanel:
             self.owner_label.configure(fg=COLORS["muted"])
             self.direct_status_var.set("Select a vehicle to take direct control.")
         elif crashed:
-            self.owner_var.set("IMPACT PAUSED  ·  ACTOR {}".format(actor.id))
+            response = getattr(session, "collision_response", "freeze")
+            state_label = "COASTING AFTER IMPACT" if response == "coast" else "FROZEN AFTER IMPACT"
+            self.owner_var.set("{}  ·  ACTOR {}".format(state_label, actor.id))
             self.owner_label.configure(fg=COLORS["red"])
-            self.direct_status_var.set("Impact paused. Apply Target to drive again, or Return to Autopilot.")
+            self.direct_status_var.set(
+                ("Both vehicles are coasting with zero throttle and brake. " if response == "coast"
+                 else "Both vehicles are held for inspection. ")
+                + "Apply Target to drive again, or Return to Autopilot.")
         elif direct is not None:
             state = direct.as_dict()
             self.owner_var.set("DIRECT CONTROL  ·  ACTOR {}".format(actor.id))
@@ -683,19 +762,19 @@ class CarlaPanel:
             self.direct_status_var.set("Latest {} request pending for actor {}.".format(action, actor_id))
         if self.last_impact_event is not None:
             self._update_impact_banner()
-            self._update_impact_detail()
 
     def _update_impact_banner(self):
         event = self.last_impact_event
         actor_id = event.get("actor_id", "?")
         other_id = event.get("other_actor_id")
         other = str(other_id) if other_id is not None else "world object"
-        paused_now = (bool(getattr(self.session, "direct_crashed", False))
+        response_active = (bool(getattr(self.session, "direct_crashed", False))
                       and getattr(getattr(self.session, "actor", None), "id", None) == actor_id
                       and event.get("frame", -1) > (getattr(self.session, "direct_started_frame", None) or -1))
-        heading = "IMPACT PAUSED" if paused_now else "LAST IMPACT"
-        suffix = ("Apply a target or return to autopilot to continue."
-                  if paused_now else "Collision details are saved in the run log.")
+        response = getattr(self.session, "collision_response", "freeze")
+        heading = (("COASTING AFTER IMPACT" if response == "coast" else "FROZEN AFTER IMPACT")
+                   if response_active else "LAST IMPACT")
+        suffix = "Measurements and response details are available in Collision reports."
         self.impact_var.set("{}  ·  Actor {} contacted {}. {}".format(heading, actor_id, other, suffix))
 
     def _show_impact(self, event):
@@ -705,52 +784,143 @@ class CarlaPanel:
         self.seen_impacts.add(identity)
         self.last_impact_event = dict(event)
         started_frame = getattr(self.session, "direct_started_frame", None)
-        if (event.get("paused") and getattr(self.session, "direct_crashed", False)
+        if (getattr(self.session, "direct_crashed", False)
                 and event.get("actor_id") == getattr(getattr(self.session, "actor", None), "id", None)
                 and started_frame is not None and event.get("frame", -1) > started_frame
                 and not self.pending_direct_after_impact):
             self.pending_direct = None
         self._update_impact_banner()
         self.impact_banner.grid()
-        self._update_impact_detail()
+
+    def _sync_collision_reports(self):
+        session = self.session
+        if session is None or not session.lock.acquire(False):
+            return
+        try:
+            reports = deepcopy(getattr(session, "collision_reports", []))
+        finally:
+            session.lock.release()
+        changed = False
+        for report in reports:
+            collision_id = report.get("collision_id")
+            if collision_id is None:
+                continue
+            key = (str(session.run_dir), str(collision_id))
+            if self.report_cache.get(key) != report:
+                changed = True
+            self.report_cache[key] = report
+            self.report_sessions[key] = session
+            if key not in self.report_keys:
+                self.report_keys.append(key)
+                if self.active_report_key is None:
+                    self.active_report_key = key
+        if changed:
+            labels = []
+            for key in self.report_keys:
+                report = self.report_cache[key]
+                labels.append("{}  |  {}  |  {} contacts".format(
+                    report["collision_id"],
+                    str(report.get("status", "recording")).replace("_", " "),
+                    report.get("metrics", {}).get("unique_contact_count", "?")))
+            if tuple(labels) != self.report_list.get(0, "end"):
+                view = self.report_list.yview()
+                self.report_list.delete(0, "end")
+                for label in labels:
+                    self.report_list.insert("end", label)
+                if self.active_report_key in self.report_keys:
+                    index = self.report_keys.index(self.active_report_key)
+                    self.report_list.selection_set(index)
+                    self.report_list.activate(index)
+                self.report_list.yview_moveto(view[0] if view else 0.0)
+            self.report_hint_var.set("{} impact report{}. Select a row to inspect its measurements.".format(
+                len(self.report_keys), "" if len(self.report_keys) == 1 else "s"))
+            self._render_collision_report()
+
+    def _select_report(self, _event=None):
+        selection = self.report_list.curselection()
+        if selection:
+            self.active_report_key = self.report_keys[selection[0]]
+            self._render_collision_report()
+
+    def view_collision_report(self, _event=None):
+        self._select_report()
+        if self.active_report_key is None:
+            self.report_hint_var.set("A real collision sensor contact will create a report here.")
+            return
         if self.impact_window is None or not self.impact_window.winfo_exists():
             self.impact_window = tk.Toplevel(self.root)
-            self.impact_window.title("CAVLAB  /  COLLISION")
+            self.impact_window.title("CAVLAB  /  COLLISION RESEARCH REPORT")
             self.impact_window.configure(bg=COLORS["surface"])
-            self.impact_window.geometry("490x300")
-            self.impact_window.minsize(450, 260)
+            self.impact_window.geometry("820x650")
+            self.impact_window.minsize(620, 420)
             self.impact_window.transient(self.root)
             self.impact_window.protocol("WM_DELETE_WINDOW", self.impact_window.withdraw)
-            self._label(self.impact_window, "COLLISION DETAILS", COLORS["red"], 12, True, "Consolas").pack(anchor="w", padx=20, pady=(18, 12))
-            label = self._label(self.impact_window, self.impact_detail_var, COLORS["text"], 10)
-            label.configure(wraplength=440, justify="left")
-            label.pack(fill="both", expand=True, padx=20)
-            self._button(self.impact_window, "DISMISS NOTICE", self.impact_window.withdraw, compact=True).pack(anchor="e", padx=20, pady=14)
+            self.impact_window.columnconfigure(0, weight=1)
+            self.impact_window.rowconfigure(1, weight=1)
+            heading = tk.Frame(self.impact_window, bg=COLORS["surface"])
+            heading.grid(row=0, column=0, sticky="ew", padx=18, pady=(16, 10))
+            self._label(heading, "COLLISION RESEARCH REPORT", COLORS["red"], 12, True, "Consolas").pack(anchor="w")
+            self._label(heading, "Measurements update while the observation window is open.", COLORS["muted"], 9).pack(anchor="w", pady=(4, 0))
+            report_wrap = tk.Frame(self.impact_window, bg=COLORS["surface"])
+            report_wrap.grid(row=1, column=0, sticky="nsew", padx=18)
+            report_wrap.columnconfigure(0, weight=1)
+            report_wrap.rowconfigure(0, weight=1)
+            self.report_text = tk.Text(
+                report_wrap, wrap="word", bg=COLORS["background"], fg=COLORS["text"],
+                relief="flat", padx=14, pady=12, font=("Consolas", 10),
+                selectbackground=COLORS["red_dark"], state="disabled")
+            self.report_text.grid(row=0, column=0, sticky="nsew")
+            scrollbar = ttk.Scrollbar(report_wrap, orient="vertical", command=self.report_text.yview)
+            scrollbar.grid(row=0, column=1, sticky="ns")
+            self.report_text.configure(yscrollcommand=scrollbar.set)
+            buttons = tk.Frame(self.impact_window, bg=COLORS["surface"])
+            buttons.grid(row=2, column=0, sticky="ew", padx=18, pady=12)
+            self._button(buttons, "EXPORT JSON / CSV / HTML", self.export_collision_report, compact=True).pack(side="left")
+            self._button(buttons, "OPEN HTML", lambda: self.export_collision_report(open_html=True), compact=True).pack(side="left", padx=8)
+            self._button(buttons, "CLOSE REPORT", self.impact_window.withdraw, compact=True).pack(side="right")
+            self.report_rendered = None
+        self._render_collision_report()
         self.impact_window.deiconify()
         self.impact_window.lift()
 
-    def _update_impact_detail(self):
-        event = self.last_impact_event
-        if not event:
+    def _render_collision_report(self):
+        report = self.report_cache.get(self.active_report_key)
+        if report is None or self.report_text is None or not self.report_text.winfo_exists():
             return
-        actor_id = event.get("actor_id", "?")
-        other_id = event.get("other_actor_id")
-        other = str(other_id) if other_id is not None else "world object"
-        started_frame = getattr(self.session, "direct_started_frame", None)
-        paused = (bool(event.get("paused")) and bool(getattr(self.session, "direct_crashed", False))
-                  and getattr(getattr(self.session, "actor", None), "id", None) == actor_id
-                  and (started_frame is None or event.get("frame", -1) > started_frame))
-        detail = "Actor {} contacted {} ({})\nFrame {} · simulation time {} s\nImpact impulse: {}".format(
-            actor_id, other, event.get("other_type", "object"), event.get("frame", "?"),
-            event.get("sim_time_s", "?"), event.get("impact_impulse", "?"))
-        if paused:
-            detail += "\n\nThe impact is held for inspection. Use Apply Target or Return to Autopilot to continue."
-        elif event.get("paused"):
-            detail += "\n\nThe vehicles were paused at this impact. That impact hold is no longer active."
-        else:
-            detail += "\n\nContact recorded; no impact hold was applied."
-        detail += "\n\nDismiss closes this notice only. It does not change vehicle control."
-        self.impact_detail_var.set(detail)
+        text = format_report(report)
+        signature = (self.active_report_key, text)
+        if signature == self.report_rendered:
+            return
+        view = self.report_text.yview()
+        same_report = self.report_rendered is not None and self.report_rendered[0] == self.active_report_key
+        self.report_text.configure(state="normal")
+        self.report_text.delete("1.0", "end")
+        self.report_text.insert("1.0", text)
+        self.report_text.configure(state="disabled")
+        self.report_text.yview_moveto(view[0] if same_report and view else 0.0)
+        self.report_rendered = signature
+        self.impact_window.title("CAVLAB  /  COLLISION {}".format(report["collision_id"]))
+
+    def export_collision_report(self, open_html=False):
+        self._select_report()
+        key = self.active_report_key
+        report = self.report_cache.get(key)
+        if report is None:
+            self.report_hint_var.set("Select a recorded collision before exporting.")
+            return
+        session = self.report_sessions[key]
+        collision_id = report["collision_id"]
+
+        def exported(paths):
+            self.report_hint_var.set("Exported {}: JSON, CSV and HTML saved beside the run log.".format(collision_id))
+            self._feed_line("REPORT EXPORTED  ·  {}  ·  {}".format(collision_id, paths.get("html", paths)), "good")
+            if open_html:
+                path = paths.get("html")
+                if path is None:
+                    raise ValueError("Export did not return an HTML report path")
+                os.startfile(str(path))
+
+        self._async(lambda: session.export_collision(collision_id), exported, "EXPORTING COLLISION REPORT")
 
     def connect(self):
         if self.session is not None or self.busy:
@@ -827,7 +997,7 @@ class CarlaPanel:
             if sensor_attached:
                 self._feed_line("Selected actor {}. Collision sensor attached.".format(actor_id), "good")
             else:
-                self._feed_line("Selected actor {}. Collision sensor unavailable; impacts cannot be recorded or paused automatically.".format(actor_id), "alert")
+                self._feed_line("Selected actor {}. Collision sensor unavailable; impact reports and automatic impact responses are unavailable.".format(actor_id), "alert")
             self._update_direct_status()
 
         self._async(select, selected, "SELECTING TARGET")
@@ -859,6 +1029,7 @@ class CarlaPanel:
         def change():
             with self.session.lock:
                 self.session.mode = mode
+                self.session._remember_control()
                 self.session.record("mode", {"value": mode})
 
         def changed(_):
@@ -1044,11 +1215,12 @@ class CarlaPanel:
             except json.JSONDecodeError:
                 continue
             kind = event.get("event")
-            if kind == "collision":
+            if kind == "collision_contact":
                 self.collision_count += 1
                 self.collision_var.set(str(self.collision_count))
+            elif kind == "collision":
                 other = event.get("other_actor_id")
-                self._feed_line("COLLISION  ·  actor {} contacted {}  ·  total {}".format(event.get("actor_id"), other if other is not None else "object", self.collision_count), "collision")
+                self._feed_line("CONTACT  ·  actor {} contacted {}  ·  {}".format(event.get("actor_id"), other if other is not None else "object", event.get("collision_id", "recorded")), "collision")
                 self._show_impact(event)
             elif kind == "risk_alert":
                 reason = event.get("reason", "proximity alert")
@@ -1109,7 +1281,9 @@ class CarlaPanel:
                 active = self.session.active
                 direct = getattr(self.session, "direct", None)
                 if getattr(self.session, "direct_crashed", False):
-                    self.active_var.set("IMPACT PAUSED")
+                    self.active_var.set("COASTING AFTER IMPACT"
+                                        if getattr(self.session, "collision_response", "freeze") == "coast"
+                                        else "FROZEN AFTER IMPACT")
                 elif direct is not None:
                     state = direct.as_dict()
                     self.active_var.set("BRAKE & HOLD" if state["holding_brake"] else "DIRECT TARGET\n{:.1f} mph ({:.1f} km/h)".format(state["target_kmh"] / 1.609344, state["target_kmh"]))
@@ -1122,6 +1296,7 @@ class CarlaPanel:
                 else:
                     self.active_var.set("ACTIVE REQUEST  ·  {} {}".format(active.kind.upper(), active.value) if active else "No guidance active")
             self._poll_events()
+            self._sync_collision_reports()
             impact = getattr(self.session, "crash_summary", None)
             if impact:
                 self._show_impact(impact)

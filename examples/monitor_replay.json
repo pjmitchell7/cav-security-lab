@@ -1,0 +1,6 @@
+{
+  "max_gap_s": 1.0,
+  "stale_after_s": 0.25,
+  "max_score_latency_s": 0.05,
+  "max_id_history": 4096
+}

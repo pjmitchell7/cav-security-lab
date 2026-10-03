@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "dataset_id": null,
+    "source_url": null,
+    "source_revision": null,
+    "retrieved_at": null,
+    "use_terms": {
+      "summary": null,
+      "status": "unresolved",
+      "evidence_ids": []
+    }
+  },
+  "evidence": [],
+  "captures": [
+    {
+      "capture_id": "REPLACE_WITH_CAPTURE_ID",
+      "source_ref": null,
+      "sha256": null,
+      "acquisition_state": "not_acquired",
+      "capture_type": "unresolved",
+      "capture_type_evidence": {
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "partition": "unassigned",
+      "partition_reason": "Unassigned placeholder; no recording has been received or qualified.",
+      "evaluation_population": "unknown",
+      "vehicle": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "bus": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "session": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "acquisition_day": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "lineage": {
+        "group_id": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "parent_capture_ids": [],
+      "timestamp": {
+        "unit": null,
+        "origin": null,
+        "accuracy": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "labels": {
+        "semantics": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "anonymization": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "prior_exposure": {
+        "level": "unknown",
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "recording_context": {
+        "summary": null,
+        "logger": null,
+        "filters": null,
+        "dropped_frames": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "format_notes": {
+        "name": null,
+        "frame_type": null,
+        "can_id_radix": null,
+        "ordering_policy": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "matched_control_capture_ids": []
+    }
+  ]
+}

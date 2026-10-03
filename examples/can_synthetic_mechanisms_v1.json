@@ -1,0 +1,645 @@
+{
+  "schema_version": 1,
+  "study": "can-synthetic-mechanisms-v1",
+  "frozen_at_utc": "2026-09-30T23:10:01.774349+00:00",
+  "source_commit": "6431985eb43f03727ae0ca7bfe8df2c85b8c4693",
+  "scope": "bounded synthetic development on exposed recorded ROAD prefixes; no fresh validation",
+  "profile_key": "filler_excluded_float",
+  "threshold_condition": "filler_excluded_float",
+  "operating_point": "reuse frozen q99 higher-quantile window cutoff; no new q99.5 calibration",
+  "threshold": 0.9370691548971514,
+  "bus_threshold": 3193.5938893656107,
+  "window_size": 64,
+  "hop_size": 32,
+  "target_selection": {
+    "count": 2,
+    "minimum_median_s": 0.005,
+    "order": "descending benign-fit interval_count, ascending numeric ID",
+    "candidates": [
+      {
+        "target_id": 1760,
+        "median_interval_s": 0.010004997253417969,
+        "interval_count": 510151
+      },
+      {
+        "target_id": 14,
+        "median_interval_s": 0.010004997253417969,
+        "interval_count": 468686
+      },
+      {
+        "target_id": 852,
+        "median_interval_s": 0.010010004043579102,
+        "interval_count": 467503
+      },
+      {
+        "target_id": 1505,
+        "median_interval_s": 0.010004997253417969,
+        "interval_count": 467500
+      },
+      {
+        "target_id": 167,
+        "median_interval_s": 0.010009050369262695,
+        "interval_count": 467495
+      },
+      {
+        "target_id": 208,
+        "median_interval_s": 0.010001897811889648,
+        "interval_count": 459669
+      },
+      {
+        "target_id": 51,
+        "median_interval_s": 0.010001897811889648,
+        "interval_count": 459663
+      },
+      {
+        "target_id": 293,
+        "median_interval_s": 0.010008931159973145,
+        "interval_count": 447924
+      },
+      {
+        "target_id": 263,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 258085
+      },
+      {
+        "target_id": 403,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255078
+      },
+      {
+        "target_id": 526,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255078
+      },
+      {
+        "target_id": 870,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255075
+      },
+      {
+        "target_id": 1314,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255075
+      },
+      {
+        "target_id": 1076,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255074
+      },
+      {
+        "target_id": 1176,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255074
+      },
+      {
+        "target_id": 1408,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255074
+      },
+      {
+        "target_id": 560,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 255073
+      },
+      {
+        "target_id": 737,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 233751
+      },
+      {
+        "target_id": 354,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 233746
+      },
+      {
+        "target_id": 651,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 233740
+      },
+      {
+        "target_id": 339,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 229833
+      },
+      {
+        "target_id": 1634,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 229831
+      },
+      {
+        "target_id": 412,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 229826
+      },
+      {
+        "target_id": 628,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 229821
+      },
+      {
+        "target_id": 192,
+        "median_interval_s": 0.019999980926513672,
+        "interval_count": 229819
+      },
+      {
+        "target_id": 1694,
+        "median_interval_s": 0.019999027252197266,
+        "interval_count": 223961
+      },
+      {
+        "target_id": 961,
+        "median_interval_s": 0.02502000331878662,
+        "interval_count": 179179
+      },
+      {
+        "target_id": 661,
+        "median_interval_s": 0.029999971389770508,
+        "interval_count": 153217
+      },
+      {
+        "target_id": 186,
+        "median_interval_s": 0.039999961853027344,
+        "interval_count": 129037
+      },
+      {
+        "target_id": 813,
+        "median_interval_s": 0.049990177154541016,
+        "interval_count": 103231
+      },
+      {
+        "target_id": 1277,
+        "median_interval_s": 0.049996018409729004,
+        "interval_count": 93485
+      },
+      {
+        "target_id": 1399,
+        "median_interval_s": 0.04999804496765137,
+        "interval_count": 91920
+      },
+      {
+        "target_id": 692,
+        "median_interval_s": 0.09997701644897461,
+        "interval_count": 55051
+      },
+      {
+        "target_id": 519,
+        "median_interval_s": 0.09999394416809082,
+        "interval_count": 51711
+      },
+      {
+        "target_id": 1225,
+        "median_interval_s": 0.09999489784240723,
+        "interval_count": 51687
+      },
+      {
+        "target_id": 470,
+        "median_interval_s": 0.09999406337738037,
+        "interval_count": 51684
+      },
+      {
+        "target_id": 60,
+        "median_interval_s": 0.09999501705169678,
+        "interval_count": 51617
+      },
+      {
+        "target_id": 1413,
+        "median_interval_s": 0.09997892379760742,
+        "interval_count": 51241
+      },
+      {
+        "target_id": 1124,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 51011
+      },
+      {
+        "target_id": 1459,
+        "median_interval_s": 0.09997904300689697,
+        "interval_count": 50848
+      },
+      {
+        "target_id": 622,
+        "median_interval_s": 0.10010790824890137,
+        "interval_count": 50531
+      },
+      {
+        "target_id": 1644,
+        "median_interval_s": 0.09999501705169678,
+        "interval_count": 46926
+      },
+      {
+        "target_id": 837,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 46866
+      },
+      {
+        "target_id": 1072,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 46866
+      },
+      {
+        "target_id": 304,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 46865
+      },
+      {
+        "target_id": 738,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 46865
+      },
+      {
+        "target_id": 675,
+        "median_interval_s": 0.09999895095825195,
+        "interval_count": 46749
+      },
+      {
+        "target_id": 215,
+        "median_interval_s": 0.09999704360961914,
+        "interval_count": 46747
+      },
+      {
+        "target_id": 1788,
+        "median_interval_s": 0.09999692440032959,
+        "interval_count": 46747
+      },
+      {
+        "target_id": 569,
+        "median_interval_s": 0.09999704360961914,
+        "interval_count": 46746
+      },
+      {
+        "target_id": 61,
+        "median_interval_s": 0.09999692440032959,
+        "interval_count": 46742
+      },
+      {
+        "target_id": 458,
+        "median_interval_s": 0.09999692440032959,
+        "interval_count": 46739
+      },
+      {
+        "target_id": 1031,
+        "median_interval_s": 0.09999704360961914,
+        "interval_count": 46739
+      },
+      {
+        "target_id": 1175,
+        "median_interval_s": 0.09999895095825195,
+        "interval_count": 46737
+      },
+      {
+        "target_id": 722,
+        "median_interval_s": 0.09999704360961914,
+        "interval_count": 46734
+      },
+      {
+        "target_id": 1255,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 45962
+      },
+      {
+        "target_id": 1668,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 45962
+      },
+      {
+        "target_id": 727,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 45960
+      },
+      {
+        "target_id": 1590,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 45960
+      },
+      {
+        "target_id": 996,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 45954
+      },
+      {
+        "target_id": 1628,
+        "median_interval_s": 0.09999799728393555,
+        "interval_count": 45954
+      },
+      {
+        "target_id": 244,
+        "median_interval_s": 0.10004019737243652,
+        "interval_count": 44728
+      },
+      {
+        "target_id": 705,
+        "median_interval_s": 0.1050339937210083,
+        "interval_count": 42663
+      },
+      {
+        "target_id": 1372,
+        "median_interval_s": 0.14999699592590332,
+        "interval_count": 31163
+      },
+      {
+        "target_id": 1307,
+        "median_interval_s": 0.1999959945678711,
+        "interval_count": 25800
+      },
+      {
+        "target_id": 640,
+        "median_interval_s": 0.19999313354492188,
+        "interval_count": 22494
+      },
+      {
+        "target_id": 1227,
+        "median_interval_s": 0.19999396800994873,
+        "interval_count": 22393
+      },
+      {
+        "target_id": 452,
+        "median_interval_s": 0.24997901916503906,
+        "interval_count": 20643
+      },
+      {
+        "target_id": 676,
+        "median_interval_s": 0.24998998641967773,
+        "interval_count": 20634
+      },
+      {
+        "target_id": 663,
+        "median_interval_s": 0.4999760389328003,
+        "interval_count": 10822
+      },
+      {
+        "target_id": 241,
+        "median_interval_s": 0.4999871253967285,
+        "interval_count": 10320
+      },
+      {
+        "target_id": 1049,
+        "median_interval_s": 0.5000755190849304,
+        "interval_count": 10104
+      },
+      {
+        "target_id": 778,
+        "median_interval_s": 0.5087324976921082,
+        "interval_count": 9820
+      },
+      {
+        "target_id": 1331,
+        "median_interval_s": 0.5101070404052734,
+        "interval_count": 9608
+      },
+      {
+        "target_id": 58,
+        "median_interval_s": 0.49999213218688965,
+        "interval_count": 9349
+      },
+      {
+        "target_id": 117,
+        "median_interval_s": 0.49998903274536133,
+        "interval_count": 9347
+      },
+      {
+        "target_id": 37,
+        "median_interval_s": 1.0034849643707275,
+        "interval_count": 6280
+      },
+      {
+        "target_id": 1661,
+        "median_interval_s": 0.9999279975891113,
+        "interval_count": 5905
+      },
+      {
+        "target_id": 1533,
+        "median_interval_s": 0.9998699426651001,
+        "interval_count": 5707
+      },
+      {
+        "target_id": 1455,
+        "median_interval_s": 0.9999500513076782,
+        "interval_count": 5666
+      },
+      {
+        "target_id": 541,
+        "median_interval_s": 0.9998525381088257,
+        "interval_count": 5306
+      },
+      {
+        "target_id": 420,
+        "median_interval_s": 0.9999368786811829,
+        "interval_count": 5226
+      },
+      {
+        "target_id": 881,
+        "median_interval_s": 0.9999790191650391,
+        "interval_count": 5218
+      },
+      {
+        "target_id": 65,
+        "median_interval_s": 0.9999809861183167,
+        "interval_count": 5170
+      },
+      {
+        "target_id": 485,
+        "median_interval_s": 0.9999809265136719,
+        "interval_count": 5156
+      },
+      {
+        "target_id": 627,
+        "median_interval_s": 0.9999790191650391,
+        "interval_count": 5155
+      },
+      {
+        "target_id": 1621,
+        "median_interval_s": 0.9999819993972778,
+        "interval_count": 5155
+      },
+      {
+        "target_id": 204,
+        "median_interval_s": 0.9999780654907227,
+        "interval_count": 5153
+      },
+      {
+        "target_id": 253,
+        "median_interval_s": 0.9999330043792725,
+        "interval_count": 5152
+      },
+      {
+        "target_id": 1398,
+        "median_interval_s": 1.0000250339508057,
+        "interval_count": 5107
+      },
+      {
+        "target_id": 695,
+        "median_interval_s": 0.995434045791626,
+        "interval_count": 5103
+      },
+      {
+        "target_id": 6,
+        "median_interval_s": 1.0000289678573608,
+        "interval_count": 5099
+      },
+      {
+        "target_id": 426,
+        "median_interval_s": 1.0000300407409668,
+        "interval_count": 5099
+      },
+      {
+        "target_id": 248,
+        "median_interval_s": 1.0000269412994385,
+        "interval_count": 5098
+      },
+      {
+        "target_id": 953,
+        "median_interval_s": 0.999891996383667,
+        "interval_count": 5087
+      },
+      {
+        "target_id": 300,
+        "median_interval_s": 0.9999871253967285,
+        "interval_count": 5079
+      },
+      {
+        "target_id": 1751,
+        "median_interval_s": 0.9999890327453613,
+        "interval_count": 5079
+      },
+      {
+        "target_id": 683,
+        "median_interval_s": 0.9999884366989136,
+        "interval_count": 5078
+      },
+      {
+        "target_id": 1560,
+        "median_interval_s": 0.9999440312385559,
+        "interval_count": 4688
+      },
+      {
+        "target_id": 1262,
+        "median_interval_s": 0.9999865293502808,
+        "interval_count": 4674
+      },
+      {
+        "target_id": 1512,
+        "median_interval_s": 0.9999849796295166,
+        "interval_count": 4674
+      },
+      {
+        "target_id": 1693,
+        "median_interval_s": 0.9999878406524658,
+        "interval_count": 4674
+      },
+      {
+        "target_id": 930,
+        "median_interval_s": 1.4999799728393555,
+        "interval_count": 3112
+      },
+      {
+        "target_id": 631,
+        "median_interval_s": 1.4999710321426392,
+        "interval_count": 3110
+      },
+      {
+        "target_id": 1649,
+        "median_interval_s": 1.0007400512695312,
+        "interval_count": 517
+      }
+    ],
+    "selected": [
+      {
+        "target_id": 1760,
+        "median_interval_s": 0.010004997253417969,
+        "interval_count": 510151
+      },
+      {
+        "target_id": 14,
+        "median_interval_s": 0.010004997253417969,
+        "interval_count": 468686
+      }
+    ]
+  },
+  "event": {
+    "onset_fraction": 0.3333333333333333,
+    "duration_s": 2.0,
+    "max_duration_fraction": 0.2,
+    "gap_s": 1.0,
+    "time_reference": "elapsed from clip first timestamp",
+    "skip_rule": "skip planned interval if it overlaps any source gap greater than 1 second; no reselect"
+  },
+  "additional_rate_multipliers": [
+    0.25,
+    1,
+    4,
+    16
+  ],
+  "schedule": "onset + period/2 + n*period < end; period=fit median / additional multiplier; independent of target arrivals",
+  "tie_order": "original before synthetic at equal timestamp",
+  "payload": "target first payload byte XOR 0x80, DLC>0, onset inclusive/end exclusive",
+  "paired_anchor": "original 64-row start/end originals inclusive; augmented rows between boundary originals; counts may grow",
+  "positive_opportunity": "native or paired membership contains an added row or payload-changed row",
+  "attribution": "injected eligible crossing OR retained target successor crossing newly above cutoff versus eligible clean original; unknown counterfactual separate",
+  "inputs": {
+    "profile": {
+      "path": "runs/reports/road-per-id-timing-v2-20260929-final/profiles.json",
+      "sha256": "c82f2ccb613f7a9b80d3407d71b8603d358bd5e4ff4b94ecd43943303b25ff3e"
+    },
+    "threshold": {
+      "path": "runs/reports/road-per-id-timing-v2-20260929-final/frozen_thresholds.json",
+      "sha256": "f6e9c35322ebee2bd95a2491ced5b3b914d6724abfd0b03b7cb2dbd89b19511b"
+    },
+    "bus_threshold": {
+      "path": "runs/reports/road-per-id-timing-v1-20260929-final-v2/frozen_thresholds.json",
+      "sha256": "bd5452560562738d0c68bd3b32bad21ed3d0926b4f02cc732e617a763e5b5a5a"
+    },
+    "metadata": {
+      "path": "data/processed/road-capture-v1/metadata.json",
+      "sha256": "72dfcec9eccac4a98923acbbfe0329488bf16f3fdebeba0058adc36a064a0ffb"
+    },
+    "detector": {
+      "path": "cavlab/can_timing_baseline.py",
+      "sha256": "bd17a398930d5c930d696931c2d0dfffc844894a5b5e4b9aead15ea67a1b9e30"
+    }
+  },
+  "captures": [
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_benign_anomaly.test.npy",
+      "prepared_sha256": "2b1ebfe9921d5a7040b8aaf1fe9a3d1dfab4cc6e4ccf5b0d02863d683aece871",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_benign_anomaly.log",
+      "raw_sha256": "2578f97340613b93b62a222769332019e78e4014278840c5e569f6b395b4d10d",
+      "total_prepared_rows": 771519,
+      "source_start_row": 0,
+      "source_end_row": 771519,
+      "clip_start_row": 0,
+      "clip_end_row": 131072,
+      "population": "previously_exposed_clean_evaluation_prefix"
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "prepared_path": "data/processed/road-capture-v1/ambient_highway_street_driving_diagnostics.test.npy",
+      "prepared_sha256": "98367baebd6e0f158941788cda60114379b91d63b00a388918c3fff61373cd33",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_highway_street_driving_diagnostics.log",
+      "raw_sha256": "95ccdc033aadf9156dc055f09ede2ca849b7c69a889c61c74107016c4956fa54",
+      "total_prepared_rows": 1124751,
+      "source_start_row": 0,
+      "source_end_row": 1124751,
+      "clip_start_row": 0,
+      "clip_end_row": 131072,
+      "population": "previously_exposed_clean_evaluation_prefix"
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "prepared_path": "data/processed/road-capture-v1/ambient_highway_street_driving_long.test.npy",
+      "prepared_sha256": "0ed26d5a109ade9bc383b6f1d5e21cc8822cc9f1061529125e67674508ecf0a7",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_highway_street_driving_long.log",
+      "raw_sha256": "5d4d2715dfac8089fdea4e3bfd39609f1e863336657379a705c9ce790efcfc76",
+      "total_prepared_rows": 8821916,
+      "source_start_row": 0,
+      "source_end_row": 8821916,
+      "clip_start_row": 0,
+      "clip_end_row": 131072,
+      "population": "previously_exposed_clean_evaluation_prefix"
+    }
+  ],
+  "expected_case_count": 33,
+  "no_training": true,
+  "no_threshold_tuning": true,
+  "event_hit_policy": "attributed crossing within elapsed onset inclusive/end exclusive; affected successor crossing after end reported separately, not a primary event hit"
+}

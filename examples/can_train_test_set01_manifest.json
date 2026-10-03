@@ -1,0 +1,118 @@
+{
+  "dataset": "can_train_and_test_set01_cross_vehicle_v1",
+  "provenance": {
+    "dataset_record": "https://doi.org/10.11583/DTU.24805533",
+    "dataset_paper": "https://doi.org/10.1016/j.cose.2024.103777",
+    "source_repository": "https://bitbucket.org/brooke-lampe/can-train-and-test",
+    "source_commit": "2d293b6d0439c9a3d73c2e24b57943f9a6032162",
+    "source_license": "CC BY 4.0",
+    "retrieved_date": "2026-09-24",
+    "known_vehicle": "2011 Chevrolet Impala",
+    "test_vehicle": "2016 Chevrolet Silverado",
+    "study_scope": "Benign-only fitting and calibration on the Impala attack-free training captures; untouched test on the Silverado test_02 captures, which the source defines as unknown vehicle and known attacks.",
+    "label_rule": "The source CSV attack column is retained as a binary frame label; a model window is positive if it contains at least one frame labeled 1.",
+    "timestamp_rule": "The source contains occasional small timestamp backsteps. Frames are emitted in stable timestamp order using a 1 ms event-time buffer. Any row more than 1 ms behind the greatest timestamp observed so far is rejected.",
+    "selected_source_hashes": {
+      "set_01/train_01/attack-free-1.csv": "ac377ea04cfcc0c742761ff9e6fad2ba80ab9bbeefffc0ff8fdabd0be9c2f05c",
+      "set_01/train_01/attack-free-2.csv": "a78ed1e6e3c2ddd6711584a7806acbdf146ae4c04cc15a2caf4fae83c755671a",
+      "set_01/test_02_unknown_vehicle_known_attack/DoS-3.csv": "543c7f0f3218657a09fe7bc9fb7c95591725ec3832998323b68d2a9c8e754204",
+      "set_01/test_02_unknown_vehicle_known_attack/DoS-4.csv": "2f059858b0b25520befd23f00d5558ae2714eba72b540357465608ff6ebbde8c",
+      "set_01/test_02_unknown_vehicle_known_attack/force-neutral-3.csv": "be45ea3adc7dc010ff83218cf7ccd7f5a615999476f6b40e5946220dca198bc3",
+      "set_01/test_02_unknown_vehicle_known_attack/force-neutral-4.csv": "2b7b9c19741b51cfb413daeb864cfc50d17a45293066d967e6033ddd4799c94e",
+      "set_01/test_02_unknown_vehicle_known_attack/rpm-3.csv": "03113c53b5eb6a0876810f7b8937501f56e912d576a2d3259e90b4869c711f72",
+      "set_01/test_02_unknown_vehicle_known_attack/rpm-4.csv": "f3c5b8f07306598ef0e260fef9b64617fd2a3b02c2db69af0e1e43b67dee55fb",
+      "set_01/test_02_unknown_vehicle_known_attack/standstill-3.csv": "9956ebfa2702c31c8aebbb57e8b0f270be34535d667d3f2672b18c0197ac4bc9",
+      "set_01/test_02_unknown_vehicle_known_attack/standstill-4.csv": "5b5e8f61bc9af363b876253cb85584fc46f79676b68f662ddee214f706d24442"
+    }
+  },
+  "captures": [
+    {
+      "id": "impala_normal_1",
+      "path": "../data/raw/can_train_test_set01/attack-free-1.csv",
+      "format": "can_train_test",
+      "role": "benign",
+      "family": "normal",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "impala_normal_2",
+      "path": "../data/raw/can_train_test_set01/attack-free-2.csv",
+      "format": "can_train_test",
+      "role": "benign",
+      "family": "normal",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_DoS_3",
+      "path": "../data/raw/can_train_test_set01/DoS-3.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "DoS",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_DoS_4",
+      "path": "../data/raw/can_train_test_set01/DoS-4.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "DoS",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_force_neutral_3",
+      "path": "../data/raw/can_train_test_set01/force-neutral-3.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "force-neutral",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_force_neutral_4",
+      "path": "../data/raw/can_train_test_set01/force-neutral-4.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "force-neutral",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_rpm_3",
+      "path": "../data/raw/can_train_test_set01/rpm-3.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "rpm",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_rpm_4",
+      "path": "../data/raw/can_train_test_set01/rpm-4.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "rpm",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_standstill_3",
+      "path": "../data/raw/can_train_test_set01/standstill-3.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "standstill",
+      "timestamp_reorder_window_s": 0.001
+    },
+    {
+      "id": "silverado_standstill_4",
+      "path": "../data/raw/can_train_test_set01/standstill-4.csv",
+      "format": "can_train_test",
+      "role": "attack",
+      "split": "test",
+      "family": "standstill",
+      "timestamp_reorder_window_s": 0.001
+    }
+  ]
+}

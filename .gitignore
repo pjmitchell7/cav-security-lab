@@ -1,9 +1,22 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-road-gpu/
 data/raw/
 data/processed/
 runs/
 *.pt
 *.npz
 .pytest_cache/
+.venv-can-replay-cpu/
+
+# Continuation publication boundaries
+/data/
+/.codeboarding/
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+docs/CAN_RECORDING_REQUEST.md

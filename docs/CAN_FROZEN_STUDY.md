@@ -5,9 +5,14 @@ directory before starting a study. Every variant and seed then loads that copied
 implementation. This prevents ordinary edits to the development checkout during
 the study from changing the files recorded as its implementation.
 
-**Implementation status:** source reviewed; not executed or test-verified. Adding
-this helper does not start a study, alter the four model/data/reporting files, or
-change an already running process.
+**Implementation status:** executed for the sequence repeat study (seeds 43 and
+44) on September 23, 2026. Both runs and the study summary completed with child
+exit code 0. The manifest records `copy_verified: true` and
+`snapshot_unchanged: true`. The launcher therefore has execution evidence for
+its normal successful path; interruption, abrupt termination, and failure
+cleanup paths remain unverified.
+
+The feature-comparison study completed all nine requested fits across ID-only, timing, and combined configurations. The launcher and child study both exited with code 0. The manifest records copy_verified: true and snapshot_unchanged: true. This provides normal-path execution evidence; interruption, abrupt termination, and failure-cleanup paths remain unverified.
 
 ## Plan first
 

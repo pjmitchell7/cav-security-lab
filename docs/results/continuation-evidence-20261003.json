@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-10-03T15:31:14.082838+00:00",
+  "source_repository": "https://github.com/pjmitchell7/cav-security-lab",
+  "source_head": "6431985eb43f03727ae0ca7bfe8df2c85b8c4693",
+  "source_branch": "main",
+  "source_pending_entries": 145,
+  "source_staged_entries": 0,
+  "scope": "Sanitized provenance and aggregate verification; no raw frames, correspondence, weights, scores or logs.",
+  "new_experiments": false,
+  "local_artifact_identities": [
+    {
+      "path": "runs/bundles/road-attack-replay-v1-20261003/capture-plan.json",
+      "exists": true,
+      "bytes": 7767,
+      "sha256_verified": "d7da8bf0f8bdb4362a1c61cafbf667b7a442fe9961bca7352ceadad35310e03a"
+    },
+    {
+      "path": "runs/bundles/road-timing-supervised-v1-20260930/profile.json",
+      "exists": true,
+      "bytes": 13859,
+      "sha256_verified": "af458a48661d2541eccbf053a0087f5684a63e1b410b5da3eed95bfc7c719794"
+    },
+    {
+      "path": "runs/bundles/road-timing-supervised-v1-20260930/calibration.json",
+      "exists": true,
+      "bytes": 1472,
+      "sha256_verified": "02a617ae32ad52f22a9338a748967465f7691244e3d0dbfd3e4a3929b215a458"
+    },
+    {
+      "path": "runs/bundles/dense42-supervised-20260930/manifest.json",
+      "exists": true,
+      "bytes": 2516,
+      "sha256_verified": "183d7620e4345de43bb0f2527970125a5843bcb48c13a00601e6fd6f14aef253"
+    },
+    {
+      "path": "runs/reports/can-attack-replay-v1-20261003/acceptance.json",
+      "exists": true,
+      "bytes": 9024,
+      "sha256_verified": "3ab70fcff0103d0124a5a023d459e60d943976ef5e2eeb73a160c1036246b803"
+    },
+    {
+      "path": "runs/reports/can-attack-replay-v1-20261003/native-parity.json",
+      "exists": true,
+      "bytes": 3146,
+      "sha256_verified": "e54a1b1a9f04f9aae923ea193f86ab69a7e50aaed7357d6a9a0a95e8a69bdf9d"
+    },
+    {
+      "path": "runs/reports/can-attack-replay-v1-20261003/supervised-parity.json",
+      "exists": true,
+      "bytes": 4364,
+      "sha256_verified": "527c707e05ad8e616a98a5ae669d183ae32320b6149eaa27f3bd053678a075b5"
+    },
+    {
+      "path": "runs/reports/can-attack-replay-v1-20261003/boundary-tests-v2.json",
+      "exists": true,
+      "bytes": 359,
+      "sha256_verified": "8ceb2a051a74993e33ecf888d71d6be827f79c658ef84486ac4647925cd33275"
+    },
+    {
+      "path": "runs/reports/can-attack-replay-v1-20261003/regression-gate/tests.json",
+      "exists": true,
+      "bytes": 3138,
+      "sha256_verified": "13bb6574e4a96d4efd41d8099fc825e1dfeda672376adbfe016d69774039631c"
+    },
+    {
+      "path": "runs/reports/can-attack-replay-v1-20261003/handoff.json",
+      "exists": true,
+      "bytes": 675,
+      "sha256_verified": "5b243b3b3dcd04c5036870a1b1885ec0000e406e4ea6a31694d49988dda9f7f9"
+    },
+    {
+      "path": "runs/replay/road-attack-supervised-v1-20261003/summary.json",
+      "exists": true,
+      "bytes": 12045,
+      "sha256_verified": "acb879334791b3e2df510b386188ab5d6d02965c289d10b32428acbec1b344a2"
+    },
+    {
+      "path": "runs/replay/road-attack-supervised-v1-20261003.launcher.json",
+      "exists": true,
+      "bytes": 20939,
+      "sha256_verified": "7007c3677996a035d0b773e3d36949034c23fc4b4fcec4f086a63b7156fcfd1b"
+    },
+    {
+      "path": "runs/reports/can-timing-supervised-parity-v2-20260930.json",
+      "exists": true,
+      "bytes": 4340,
+      "sha256_verified": "a9a8393b3431b7fa2aee4bb7bfc44ffca36ac18950919ff504d0a3462954c856"
+    },
+    {
+      "path": "runs/reports/road-capture-comparison-20260924-verified/summary.md",
+      "exists": true,
+      "bytes": 780,
+      "sha256_verified": "db987b6c548e49845e05faa966dd8e154cbf1b68c55f07808b77c6c7fc9db89b"
+    },
+    {
+      "path": "runs/can/autohack-c-can-window-mask-v1-20260924/autohack-family-results/summary.md",
+      "exists": true,
+      "bytes": 1426,
+      "sha256_verified": "769996c8aff4f11e0eccb4bf25c821929d3990d0326688d764f253f35542fc45"
+    },
+    {
+      "path": "runs/reports/can-train-test-set01-loso-v1-20260925/summary.md",
+      "exists": true,
+      "bytes": 5609,
+      "sha256_verified": "6912ead62d9e45873960f3f6a1ca582f025ee71b4f45f3b828ed65303670e216"
+    },
+    {
+      "path": "runs/can/can-mirgu-timing-v1-20260930-fixed1/run_manifest.json",
+      "exists": true,
+      "bytes": 22248,
+      "sha256_verified": "3f9ba248e7784267607d0de9f6da459d67e84bcaf0b8b0a462c6161943c4e70b"
+    },
+    {
+      "path": "runs/reports/can-mirgu-reporting-correction-20260930/summary.md",
+      "exists": true,
+      "bytes": 3386,
+      "sha256_verified": "164ba8206416cb9a4a6a991554416ccad832d2e1da2c47522451f305252c8c1b"
+    },
+    {
+      "path": "scripts/check_can_attack_replay.py",
+      "exists": true,
+      "bytes": 15308,
+      "sha256_verified": "e97b11bd0b82649ee250e6d5fdaa7a93dd5c67eb173d36e26d0a9d3647d6ff1e"
+    },
+    {
+      "path": "tests/test_can_attack_replay.py",
+      "exists": true,
+      "bytes": 4077,
+      "sha256_verified": "93234552b62c7a97a91c9d34d65f7a8c74170e3c755bfd0f16b74f91d3364014"
+    },
+    {
+      "path": "examples/can_synthetic_mechanisms_v1.json",
+      "exists": true,
+      "bytes": 19118,
+      "sha256_verified": "a1dbd29d7cec6b524cc834c109d66ddb6cda7f2786497dabd0d83e6d4a87d9b4"
+    },
+    {
+      "path": "examples/can_payload_invariants_v1.json",
+      "exists": true,
+      "bytes": 10925,
+      "sha256_verified": "4d40098f250912323aa8ccdc80147e413357a98d2fd6241a6f745aa2ea572276"
+    }
+  ],
+  "recorded_capture_hashes": [
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "sha256": "2b1ebfe9921d5a7040b8aaf1fe9a3d1dfab4cc6e4ccf5b0d02863d683aece871",
+      "rows": 4096,
+      "available_rows": 771519,
+      "family": "normal",
+      "role": "benign",
+      "selection": "first 4096 prepared rows; selected before labels or scores",
+      "raw_source_sha256": "2578f97340613b93b62a222769332019e78e4014278840c5e569f6b395b4d10d"
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "sha256": "98367baebd6e0f158941788cda60114379b91d63b00a388918c3fff61373cd33",
+      "rows": 4096,
+      "available_rows": 1124751,
+      "family": "normal",
+      "role": "benign",
+      "selection": "first 4096 prepared rows; selected before labels or scores",
+      "raw_source_sha256": "95ccdc033aadf9156dc055f09ede2ca849b7c69a889c61c74107016c4956fa54"
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "sha256": "0ed26d5a109ade9bc383b6f1d5e21cc8822cc9f1061529125e67674508ecf0a7",
+      "rows": 4096,
+      "available_rows": 8821916,
+      "family": "normal",
+      "role": "benign",
+      "selection": "first 4096 prepared rows; selected before labels or scores",
+      "raw_source_sha256": "5d4d2715dfac8089fdea4e3bfd39609f1e863336657379a705c9ce790efcfc76"
+    },
+    {
+      "capture": "correlated_signal_attack_1",
+      "sha256": "6379fb0e320c58f34c1c0113eee4dabcbea0c7608a9aa62874034cf28a575e34",
+      "rows": 81262,
+      "available_rows": 81262,
+      "family": "correlated_signal",
+      "role": "attack",
+      "selection": "complete capture; same historical first three attack names; no score/label selection",
+      "raw_source_sha256": "46f1c4ecd3392515f8e9b4d6ef8d7ebc5890f6695258dc45ece896ad99cd06f1"
+    },
+    {
+      "capture": "correlated_signal_attack_1_masquerade",
+      "sha256": "86788ee4dcd43876a023cbdd095b27a32522d081317736bf1fecb15c5d8de41d",
+      "rows": 79176,
+      "available_rows": 79176,
+      "family": "correlated_signal",
+      "role": "attack",
+      "selection": "complete capture; same historical first three attack names; no score/label selection",
+      "raw_source_sha256": "6b6a32c590f766fe338d29840679b5e6aac44c9b193430cdceda06d80e2d4c7e"
+    },
+    {
+      "capture": "correlated_signal_attack_2",
+      "sha256": "577a13fe2df004724f9e0bc10e664d5b9a90beb2e07bda584995adaeca34529e",
+      "rows": 69657,
+      "available_rows": 69657,
+      "family": "correlated_signal",
+      "role": "attack",
+      "selection": "complete capture; same historical first three attack names; no score/label selection",
+      "raw_source_sha256": "d0f659b172554110e9b67f9951ac478d67ce37481efd6a2dd9ef53b8e305e421"
+    }
+  ],
+  "capture_hash_note": "Copied from frozen plan; large raw/prepared captures were not rehashed in this handoff.",
+  "handoff_fixture_checks": [
+    {
+      "receipt": "timing/tests.json",
+      "sha256": "c66c1ad49fb37911e6a1c3ed2dc513d426bf91db92a9e31b037207aec4da7d0b",
+      "status": "passed",
+      "tests_run": 136,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_unchanged": true,
+      "source_sha256": {
+        "generic": {
+          "can_windowing.py": "d7473e01450a361259777a4f952b62722b35aacbf5a8c242134caa8485f2212c",
+          "can_monitor.py": "b02db4706cc6baa72a03e5bcf5a7c6e60f2d50034fb3c7b9e7b7c9a9b1671676",
+          "can_supervision.py": "50946bf05d874c0e22712d3482ed2fe745fede73fec112661ef431d82cd4a978",
+          "can_worker.py": "f98c7f28eb5d1d689aba9f00599c22e986531286b95e2fdfee1a5012fd8fc780",
+          "can_peer.py": "a15cf69b7ae3d711e44b3f48aa4bb5d4d18f0dcb8ccf3a23512aed9b07fd7b21",
+          "can_supervised_replay.py": "1e02e86dfa89e81a6fcc77b951c671a035e373ef9a3ce764b5aad1c3aa4c9df2",
+          "can_bundle.py": "18ea144be149931d2fe0a2d556756e3e3ce9a8a0fe131dc0caf18638bde7d46b",
+          "can_data.py": "f8bd8ae6b733611b9559302d8267e5bc3533e2494b2a66f255f778c7dbcf193a",
+          "can_models.py": "1beae601f365ad83226f46e89746d3ddbf8eff77af90559ce15c03fdde97d548",
+          "can_diagnostics.py": "9d1f59bc679c0026e67908ce38038973d24a66d9888aaa1d707d2b127801c7a4",
+          "can_replay.py": "70b39363c26d3ca32e263b7a3183c3b514568d0f75525c6049ed1b9a65042d71"
+        },
+        "timing": {
+          "can_timing_adapter.py": "6107a4878e9513c01a9d2fa9696866cc3f35287c2c6f9fe25b39248aa1b32730",
+          "can_timing_worker.py": "0b37c53d75765a0580ac1b30d9df888f332c495b84293045341faffa7e8b446d",
+          "can_timing_supervised.py": "7f0bf5056c273443f3f7ddd876b738f83840c000311f68eb8dc1adea68026296",
+          "can_timing_replay_verify.py": "0b3915b7c57445da059007acc2c46898d5afcdf9c8c18e4484c9c3f907c81f4d",
+          "can_timing_baseline.py": "bd17a398930d5c930d696931c2d0dfffc844894a5b5e4b9aead15ea67a1b9e30"
+        },
+        "tests": {
+          "test_can_timing_adapter.py": "896abf1809f6f65df8770c8331ea38636638d6d6b6342a1452e5c76b2104d74b",
+          "test_can_timing_worker.py": "b72b06a2276c826d49b0902f554b815cea9a619f5bb33fd00bf88be87129ffbd",
+          "test_can_timing_supervised.py": "4d5411df1592b09074ea2e6f12ea35cccd6df1f513027e8ce054abc1f0ad9554",
+          "test_can_timing_verifier.py": "b0eef70ddd5bbb9209fc44f7c14921ae7cc26baa388d687f3312c5a31064bf97",
+          "test_can_windowing.py": "d9c0194cfa3dccd2a9345ee3dfdaa9c4e6a482eb37388166e252ccfbf53fade7",
+          "test_can_supervision.py": "91473ec996c79eb7e3a661dbbd3522f209b778dbf7e110cdf1573f7c3179cb50",
+          "test_can_worker.py": "5eacffe3fe3e7d16603b929a529c144b8708d402b2f0028c2ead60ac3209729f"
+        },
+        "scripts": {
+          "check_can_timing_replay_acceptance.py": "2587e0dac78c5b326aa53a529fd6defa543c52da5725fcdda6b2b19fb50e3a6f",
+          "run_supervised_can_timing_replay.py": "beea76817b51d4e02a0d36cafcc2e2a3f2f1aad5ae0af802a8e3aee835f1480c",
+          "check_can_timing_replay_parity.py": "999b2a576410ef3f36d5426e0588431dfce33e4a2ad1021146a1730ece650504"
+        }
+      },
+      "created_at": "2026-10-03T15:17:59.258995+00:00",
+      "numpy_version": "2.5.3",
+      "torch_version": "2.14.0+cpu"
+    },
+    {
+      "receipt": "generic/tests.json",
+      "sha256": "66ec4296a78663cb728aa235c2a66a5262fa69d0cb7c1e80d647d1fc253f8f2a",
+      "status": "passed",
+      "tests_run": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "test_source_sha256": {
+        "test_can_monitor.py": "24713785689bb22d6d0a86c5c05c54ed3eecf41170d614e856a35473e49bc1ad",
+        "test_can_windowing.py": "d9c0194cfa3dccd2a9345ee3dfdaa9c4e6a482eb37388166e252ccfbf53fade7",
+        "test_can_supervision.py": "91473ec996c79eb7e3a661dbbd3522f209b778dbf7e110cdf1573f7c3179cb50",
+        "test_can_worker.py": "5eacffe3fe3e7d16603b929a529c144b8708d402b2f0028c2ead60ac3209729f",
+        "test_can_bundle_boundary.py": "573fdefda48be28daa00e5140137213549dd4506e529ee6f9ed7db8d5f8e796d",
+        "test_can_peer.py": "f8e66bb561fcae6aae7ee77b186bb82eacbbe93fa6e96c0e5a8d4c5654b386e0",
+        "test_can_supervised_replay.py": "f45611798069a8a935d0a704e0a35ab00278b631c70dd568be75f5e782f1c571",
+        "test_can_replay_verify.py": "05f7983a0fdb2c1a340d8fdc86610377355797f7ed0390b6d57f17a57cc39207",
+        "test_can_replay_launcher.py": "6d59c7673692bdf37538cc3c9bb67272feba476890d9d27cd0f7fc4e5c7ba167",
+        "test_can_replay_parity.py": "bb67330193db86485c1d9040792693fec522a338a55a350a954c956e65262ccc"
+      },
+      "created_at": "2026-10-03T15:18:41.055754+00:00",
+      "numpy_version": "2.5.3",
+      "torch_version": "2.14.0+cpu"
+    },
+    {
+      "receipt": "full-tests.json",
+      "sha256": "b3a045d7f91013d2224a61defc79ed7f977d33af7b82c5e38ae3f1bd2376c3f4",
+      "verified_at_utc": "2026-10-03T15:20:59.544365+00:00",
+      "tests_run": 376,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": true,
+      "source_unchanged": true,
+      "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+      "numpy": "2.5.3",
+      "torch": "2.14.0+cpu",
+      "source_sha256": {
+        "cavlab\\can_bundle.py": "18ea144be149931d2fe0a2d556756e3e3ce9a8a0fe131dc0caf18638bde7d46b",
+        "cavlab\\can_data.py": "f8bd8ae6b733611b9559302d8267e5bc3533e2494b2a66f255f778c7dbcf193a",
+        "cavlab\\can_diagnostics.py": "9d1f59bc679c0026e67908ce38038973d24a66d9888aaa1d707d2b127801c7a4",
+        "cavlab\\can_experiment.py": "5a6bfe3d05de10bf25d242450cb94ed226edc0371847aa1ad647b18cc8e4984e",
+        "cavlab\\can_mirgu_reporting.py": "3cf90bfc954fdad7a0636c89668343787d9a5698e0faddaef1e6ab8e7b8b13ff",
+        "cavlab\\can_models.py": "1beae601f365ad83226f46e89746d3ddbf8eff77af90559ce15c03fdde97d548",
+        "cavlab\\can_monitor.py": "b02db4706cc6baa72a03e5bcf5a7c6e60f2d50034fb3c7b9e7b7c9a9b1671676",
+        "cavlab\\can_payload_invariants.py": "f48b96b8247633df3fa3a4b390b7de5f82c022e1601134c032ebe0ed63257c89",
+        "cavlab\\can_peer.py": "a15cf69b7ae3d711e44b3f48aa4bb5d4d18f0dcb8ccf3a23512aed9b07fd7b21",
+        "cavlab\\can_replay.py": "70b39363c26d3ca32e263b7a3183c3b514568d0f75525c6049ed1b9a65042d71",
+        "cavlab\\can_replay_verify.py": "0c8011d8391ecde308dc0acf69939990904c9b095b6dbc4c7f11b7c765e7cc7b",
+        "cavlab\\can_reporting.py": "afbfe74437b6ee7a19ded338857b5a5185728cd7d85b931f73c5fa28df61eecf",
+        "cavlab\\can_supervised_replay.py": "1e02e86dfa89e81a6fcc77b951c671a035e373ef9a3ce764b5aad1c3aa4c9df2",
+        "cavlab\\can_supervision.py": "50946bf05d874c0e22712d3482ed2fe745fede73fec112661ef431d82cd4a978",
+        "cavlab\\can_synthetic_mechanisms.py": "dd5a2053738c0c8db8eccb225d9076bcec39ad4bf1727a204edb58788c4a9c26",
+        "cavlab\\can_timing_adapter.py": "6107a4878e9513c01a9d2fa9696866cc3f35287c2c6f9fe25b39248aa1b32730",
+        "cavlab\\can_timing_baseline.py": "bd17a398930d5c930d696931c2d0dfffc844894a5b5e4b9aead15ea67a1b9e30",
+        "cavlab\\can_timing_replay_verify.py": "0b3915b7c57445da059007acc2c46898d5afcdf9c8c18e4484c9c3f907c81f4d",
+        "cavlab\\can_timing_supervised.py": "7f0bf5056c273443f3f7ddd876b738f83840c000311f68eb8dc1adea68026296",
+        "cavlab\\can_timing_worker.py": "0b37c53d75765a0580ac1b30d9df888f332c495b84293045341faffa7e8b446d",
+        "cavlab\\can_windowing.py": "d7473e01450a361259777a4f952b62722b35aacbf5a8c242134caa8485f2212c",
+        "cavlab\\can_worker.py": "f98c7f28eb5d1d689aba9f00599c22e986531286b95e2fdfee1a5012fd8fc780",
+        "cavlab\\capture_inventory.py": "a382f92b69ad7896448a758b1e85dde56cc1b4bec4e35c6a910a474f839b07ca",
+        "cavlab\\carla_console.py": "f54ceccc0c25cab9fc45e9dc74ee696f6ddcbe038dc232f9add3ca99844926da",
+        "cavlab\\carla_gui.py": "8350afacc2eb7a10e0c81ce699c007125fab8668a51e3f2bf39538c7fd16b76b",
+        "cavlab\\collision_research.py": "64ba1a5826dde0e3d1e98fa594aa999fe97858db0d689f466dcca24b485d6414",
+        "cavlab\\direct_drive.py": "2b26298c830253c94500daf77159a3ee7751bb9a7a92e7cd0909de3c08b773b3",
+        "cavlab\\guidance.py": "6a9313e9dd0c1320d194b74a2a752e8813baac9e375a60cec88e033142fee632",
+        "cavlab\\research_ui.py": "b3a39f4c1e5efbee691edd48df96203498eaf62fdaf9d2fe1c896fef49064dc1",
+        "cavlab\\research_workspace.py": "9605bd0d63032b076c4438db38779c287e7ca319a2772f7291371ef3d8d2ef84",
+        "cavlab\\road_timing_sources.py": "646e7e9a4078ed8beefefb4869591a298cde75fd222aafdffc58a43c6481f2e7",
+        "cavlab\\telemetry.py": "86572331b725f49e6877e40e94956f2a0c37a2a77ae401cbc63954b78f71cce4",
+        "cavlab\\windows_identity.py": "a1835da44b0014d2ea8e95df875891ffc03db2c9195fdeb104b5bb663fb7d337",
+        "cavlab\\__init__.py": "dbcfe2d6c272cc2167f36ab8a06e338a01628031a8a94366338c19e68a56a65a",
+        "scripts\\acquire_can_mirgu_drive.py": "873b15ce83b0a00d08d59610cce37884f3f4d640aa199a8bfaad4d8d7d685e2b",
+        "scripts\\analyze_autohack_baselines.py": "66a7858fee446a025cbed7acdb748f7274ea3051531364ef1e0355b733c77542",
+        "scripts\\analyze_autohack_sparse_pooling.py": "3bbb80017a1d09ab5979c8af59d50692663e1c1307fbde2648d36d60454edc75",
+        "scripts\\analyze_can_loso_onboarding.py": "6131a9b7dbb63ebad77af15ca7167ee077f8daf4f8a5519773688985ee886ed5",
+        "scripts\\analyze_can_loso_signals.py": "56a11266c026dd1f0201637c7d2e55159b53e30f0fe1b4e09098dbadbdad4b67",
+        "scripts\\analyze_can_train_test_set01_forester_traverse.py": "fdf84f803d814754a15ad35affbedc6b8f65e7011c7816d3c5da8ee4149b4463",
+        "scripts\\analyze_can_train_test_set01_silverado_benign.py": "a205b4dc9317d62a4d59ff22c31d75848ddbc7bedd73479289e411236feb13f7",
+        "scripts\\audit_can_capture_inventory.py": "02e1af9e77c296239accfc0ce1c8f7f00487bec6a183219877b660ac8c803b8c",
+        "scripts\\audit_can_loso_coverage.py": "69e25db2e29040bb36bce976c78c1259d7483d4f1114d89f0bc19a267eb9755a",
+        "scripts\\audit_can_mirgu_intake.py": "081091175a4ef0d53d1d57cc6581840dc251d76bdadf0dfc8677c31a63034877",
+        "scripts\\audit_can_mirgu_label_alignment.py": "dd832759b441c29851eb7af2d83f39b08e921ad3b08fad92ffe6502360112dfa",
+        "scripts\\audit_can_mirgu_reporting.py": "bde1993d71c5845333fac151be2664f3c2b5d5d8d313d0829cac7d783929dd51",
+        "scripts\\audit_hcrl_timing.py": "979176d558b764609689f5c6fc47ca139a669018a29f14029771954017ba3461",
+        "scripts\\build_icon.py": "22478d774aeefa4cea084f41a6abfdca38ef53ecb39eac9fea6bd1b4e1486525",
+        "scripts\\check_can_attack_replay.py": "e97b11bd0b82649ee250e6d5fdaa7a93dd5c67eb173d36e26d0a9d3647d6ff1e",
+        "scripts\\check_can_mirgu_acceptance.py": "b9c42a7120df84a87b8120f1681b6aacfc01d37db4589729771ceee9ab2fdb40",
+        "scripts\\check_can_replay_parity.py": "02ca919248ba39e2c6b233719fae0e5bcaf1d9ab4fc71d4370849ecec41dd072",
+        "scripts\\check_can_timing_replay_acceptance.py": "2587e0dac78c5b326aa53a529fd6defa543c52da5725fcdda6b2b19fb50e3a6f",
+        "scripts\\check_can_timing_replay_parity.py": "999b2a576410ef3f36d5426e0588431dfce33e4a2ad1021146a1730ece650504",
+        "scripts\\check_supervised_can_acceptance.py": "16c26261ad79056dd14c44cbfa5c014cd8499a473973d4f8028240c92d5244cf",
+        "scripts\\direct_collision_smoke.py": "3131053539633d450fe8958b1107f236d41f540129344746b5bc591c3c4a1281",
+        "scripts\\evaluate_can_mirgu_timing.py": "27e69b3b07bc2f4a710ee429e3e9a2ea949977bbb314c681d803f228380a89bb",
+        "scripts\\evaluate_can_payload_invariants.py": "011e7e03ef17dda1f53b47241d9dbe47dc1f461c767672dcfec75d9192dee54b",
+        "scripts\\evaluate_can_synthetic_mechanisms.py": "96d9ae2f7894fb1efa24a64116dcfb6b5004c2b41d6b19e28b1f7e9f6abd3626",
+        "scripts\\evaluate_road_per_id_timing.py": "c0823d94cb3509e6651e81814f1ed51dab861ed98f6bfb55376b00e98110c538",
+        "scripts\\evaluate_road_per_id_timing_v2.py": "a356eb073089dcd05fdbcc7ead5502b30ee0816da6a25cfe1b9278bdf8e501bc",
+        "scripts\\import_hcrl.py": "db02e670380f429d9ff63ae3ad54e4467081b2e40601e68117069d93ace66271",
+        "scripts\\pilot.py": "2d708ef6f5f2d93468fe2d8f52302e9679ab117e9588c80b46e9e725f0a9eb1a",
+        "scripts\\prepare_autohack_dataset.py": "6702d07928fb841b157a663e2aaf935fa5f19f206d0ab2b714d6afdc74f22efe",
+        "scripts\\prepare_can_train_and_test_set01.py": "da1d2a8da13c11e310940baa046c80468e85a153b9f714a1da11d3f3fbc8faff",
+        "scripts\\prepare_can_train_test_set01_multi_vehicle.py": "d43050367689eac2ab0f92ba02e62b6d7ac22550d862b128c56adf7d791b91a7",
+        "scripts\\prepare_gem_can_dataset.py": "5b6467f87bdcd242f662aa29356e2c816a71ea3ebae75477f665bbafc96badfc",
+        "scripts\\prepare_road_dataset.py": "7255ce5e51c7ec5e289d418b5291e631cdafb2cf2f3c11a3ce861fe5893862eb",
+        "scripts\\resume_can_loso_comparison.py": "fbb9a76a4ab674c4124d9909ba2ede03a4c16df74b4100eef82ce624ea0d6418",
+        "scripts\\run_can_loso_comparison.py": "ac3864f8ccccf85a84de6d7718592bea62e0ec269dc91b78ceb8d843e64d8a83",
+        "scripts\\run_can_study.py": "481884257948b85476a797ea1c10dd4a6df1f50d96de19cd4f3ae90e4691b648",
+        "scripts\\run_frozen_can_study.py": "177f54adde858db0f4b35541e929757ab0af751eff68da1d335690b918cab033",
+        "scripts\\run_supervised_can_replay.py": "d0629392ca59a56d0ada3b09394e46ca70d9e11a7f74be57d175e5714526dc5c",
+        "scripts\\run_supervised_can_timing_replay.py": "beea76817b51d4e02a0d36cafcc2e2a3f2f1aad5ae0af802a8e3aee835f1480c",
+        "scripts\\summarize_autohack_families.py": "1444541533c3d7f787ce81e8df934c810dfc064fc9147f1927d80c72396b55bc",
+        "scripts\\summarize_can_loso_comparison.py": "4b9de9ae879a760fec0e9df366db4ebb1a6edf4673694324f58712b73176de4f",
+        "scripts\\summarize_can_train_and_test_set01.py": "1fe03a9e84dda74b60a7f05a2f39ba8bbfdbc3aad58d95589d0f906efdc60cfc",
+        "scripts\\summarize_gem_can_families.py": "af4910c63a5d0f7e2430db1285ee2841463c6cf9987ec23d4aa65516af49b73f",
+        "scripts\\summarize_road_captures.py": "96302e1029292131731c12896d0b1e988e36e0025ddbe2e49cf41fab009d11bf",
+        "scripts\\__init__.py": "0154a3fe07c0abb4628ebd82e0d0d8f526e5fae0443270d4e0f5c4c335424941",
+        "tests\\test_can_attack_replay.py": "93234552b62c7a97a91c9d34d65f7a8c74170e3c755bfd0f16b74f91d3364014",
+        "tests\\test_can_bundle_boundary.py": "573fdefda48be28daa00e5140137213549dd4506e529ee6f9ed7db8d5f8e796d",
+        "tests\\test_can_data.py": "f8ad50df3e623aceb8db7bbe06b846a5eb7833c459206a5f882b53fdf981c649",
+        "tests\\test_can_mirgu_evaluator_integration.py": "b09fdf4d09688c21e701c2328eb17894646b730553f398605ea86c0b1f017b73",
+        "tests\\test_can_mirgu_reporting.py": "2cd85acdc117b994298d153c2a905f52ebab12dd22f6ba43623f348e56334bba",
+        "tests\\test_can_mirgu_reporting_audit.py": "038c0e4a82651f691a268a21d93dbf2c360b17e7f17d00605e2b672c16515a02",
+        "tests\\test_can_mirgu_timing_eval.py": "23b53349ed590baa420fd15d9b7752d61e0c58f6f55f74bb72b61d4e2175871f",
+        "tests\\test_can_monitor.py": "24713785689bb22d6d0a86c5c05c54ed3eecf41170d614e856a35473e49bc1ad",
+        "tests\\test_can_payload_invariants.py": "911be9763172b0ee53268544380ac6f43961570e7751ed7a397d13605d2119dc",
+        "tests\\test_can_peer.py": "f8e66bb561fcae6aae7ee77b186bb82eacbbe93fa6e96c0e5a8d4c5654b386e0",
+        "tests\\test_can_replay_launcher.py": "6d59c7673692bdf37538cc3c9bb67272feba476890d9d27cd0f7fc4e5c7ba167",
+        "tests\\test_can_replay_parity.py": "bb67330193db86485c1d9040792693fec522a338a55a350a954c956e65262ccc",
+        "tests\\test_can_replay_verify.py": "05f7983a0fdb2c1a340d8fdc86610377355797f7ed0390b6d57f17a57cc39207",
+        "tests\\test_can_supervised_replay.py": "f45611798069a8a935d0a704e0a35ab00278b631c70dd568be75f5e782f1c571",
+        "tests\\test_can_supervision.py": "91473ec996c79eb7e3a661dbbd3522f209b778dbf7e110cdf1573f7c3179cb50",
+        "tests\\test_can_synthetic_mechanisms.py": "fd0121250a82bd5a4a92b8d945b73b9233f3ce785f4679527b59e1dd38b163f9",
+        "tests\\test_can_timing_adapter.py": "896abf1809f6f65df8770c8331ea38636638d6d6b6342a1452e5c76b2104d74b",
+        "tests\\test_can_timing_baseline.py": "98898f8df6d686cf9c7d184b024d733ef1d3e0c358daa27af508e5c0a2029869",
+        "tests\\test_can_timing_supervised.py": "4d5411df1592b09074ea2e6f12ea35cccd6df1f513027e8ce054abc1f0ad9554",
+        "tests\\test_can_timing_verifier.py": "b0eef70ddd5bbb9209fc44f7c14921ae7cc26baa388d687f3312c5a31064bf97",
+        "tests\\test_can_timing_worker.py": "b72b06a2276c826d49b0902f554b815cea9a619f5bb33fd00bf88be87129ffbd",
+        "tests\\test_can_windowing.py": "d9c0194cfa3dccd2a9345ee3dfdaa9c4e6a482eb37388166e252ccfbf53fade7",
+        "tests\\test_can_worker.py": "5eacffe3fe3e7d16603b929a529c144b8708d402b2f0028c2ead60ac3209729f",
+        "tests\\test_capture_inventory.py": "3893bcf77dd28a9fdf746d80ab34904d2e13414f4fc29df4fd8a809fa5293039",
+        "tests\\test_direct_drive.py": "aa4ba8af813416fb290db559e5396604b52c404e3fb1bd7579ad1698d2880836",
+        "tests\\test_direct_session.py": "ad0e28522cac8bbc4e6c80a4705a24fef58b0623506f5a35ea5b632d0205261b",
+        "tests\\test_road_per_id_timing_eval.py": "023efed5c46a29da593faac501d5554b84c253d98c4f09f3cf8503daf9155d47",
+        "tests\\test_road_timing_sources.py": "791e5a9841a9addd5189128889d133ea5f290f416ae0665308020cf94baa1385",
+        "tests\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "overlap_note": "The full suite and named gates overlap; do not sum their counts as independent evidence.",
+  "saved_attack_artifact_verification": {
+    "run_id": "402e2754b1954744a71becc97002ba0a",
+    "artifact_consistent": true,
+    "events": 7573,
+    "windows": 7567,
+    "operational_success": true,
+    "shutdown_verification": "verified",
+    "status": "completed",
+    "reconciled_metrics": [
+      "source/capture identity and row accounting",
+      "window identity/outcomes, finite confusion and threshold decisions",
+      "unconditional generated-window recall and finite/timely row unions",
+      "acknowledged finite coverage at complete evidence finalization",
+      "line sequences and artifact hashes"
+    ],
+    "parent_reported_metrics": [
+      "per-window flush ACK ages and delivery-deadline timing",
+      "producer lateness, pauses, and loop/worker age histograms",
+      "unknown-ID warnings"
+    ],
+    "note": "Delivery numerator bounds are checked; ACK timing is not independently reconstructed.",
+    "timing_evidence_consistent": true,
+    "verified_timing_windows": 7567,
+    "healthy_ineligible_windows": 0,
+    "timing_verification_scope": "saved predecessor arithmetic/profile, coverage, attribution and eligible row unions; source bytes and ACK clocks require separate evidence"
+  },
+  "saved_attack_verification_receipt_sha256": "9421baf29acf9ecd1fbfc509602b4208e6e5e904f320f5de32d83bc4935b0fc4",
+  "attack_replay_results": {
+    "rows": 242383,
+    "windows": 7567,
+    "positive_windows": 4851,
+    "positive_window_alarms": 16,
+    "misses": 4835,
+    "clean_negative_windows": 381,
+    "clean_false_alarms": 0,
+    "attack_background_negative_windows": 2335,
+    "attack_background_false_alarms": 0,
+    "episode_overlap_hits": 3,
+    "attack_labeled_current_maximum_frame_hits": 0,
+    "threshold": 0.9370691548971514
+  },
+  "limits": [
+    "Exploratory previously inspected recordings; no independent validation.",
+    "Replay parity does not improve attack detection.",
+    "Current maximum-frame labels do not establish interval-endpoint causal attribution.",
+    "No CARLA, live hardware, end-to-end latency, vehicle safety or fleet-wide validation."
+  ]
+}

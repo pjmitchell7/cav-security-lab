@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "study": "can-payload-invariants-v1",
+  "frozen_at_utc": "2026-10-01T00:06:29.944993+00:00",
+  "source_commit": "6431985eb43f03727ae0ca7bfe8df2c85b8c4693",
+  "scope": "exploratory invariant observability on exposed ROAD data, no payload authentication or safety validation",
+  "minimum_fit_frames_per_id_dlc": 100,
+  "chunk_size": 262144,
+  "excluded_ids": {
+    "4095": "ROAD anonymization merges original IDs; no individual-ID payload mask"
+  },
+  "window_size": 64,
+  "hop_size": 32,
+  "calibration_quantiles": [
+    0.99,
+    0.995,
+    0.999
+  ],
+  "primary_quantile": 0.995,
+  "minimum_calibration_windows": 1000,
+  "cutoff_rule": "higher quantile; strict score > threshold; all finite complete calibration windows",
+  "payload_score": "violated stable real-payload bits / learned stable real-payload bits for exact ID,DLC group",
+  "event": {
+    "onset_fraction": 0.3333333333333333,
+    "duration_s": 2.0,
+    "max_duration_fraction": 0.2,
+    "gap_s": 1.0
+  },
+  "targets": [
+    {
+      "target_id": 1760,
+      "median_interval_s": 0.010004997253417969,
+      "interval_count": 510151
+    },
+    {
+      "target_id": 14,
+      "median_interval_s": 0.010004997253417969,
+      "interval_count": 468686
+    }
+  ],
+  "target_rule": "reuse original benign-fit timing selection; never select by invariant coverage or results",
+  "byte_positions": [
+    "first",
+    "last"
+  ],
+  "xor_masks": [
+    1,
+    128,
+    255
+  ],
+  "mutation": "same declared burst; XOR specified real byte on rows matching target, DLC>0; last means per-row DLC-1; preserve all other fields",
+  "expected_cases": 39,
+  "attribution": "strict newly flagged edited target frame versus eligible original row; unknown clean counterfactual separate; global overlapping background flag not a hit",
+  "opportunity": "complete64/32 window contains at least one actually edited row; no-op has zero denominator",
+  "event_hit": "New attributed edited-frame crossing within onset inclusive/end exclusive, belonging to at least one complete scored window.",
+  "comparison": "timing, payload, coverage, health remain separate; any OR result is descriptive secondary only",
+  "stopping_gate": "Finish the 39 declared cases, report every operating point, coverage and benign burden. No outcome-driven tuning or live promotion; operational tolerance is unspecified.",
+  "not_authentication": true,
+  "no_neural_training": true,
+  "input_hashes": {
+    "metadata": {
+      "path": "data/processed/road-capture-v1/metadata.json",
+      "sha256": "72dfcec9eccac4a98923acbbfe0329488bf16f3fdebeba0058adc36a064a0ffb"
+    },
+    "prior_synthetic_config": {
+      "path": "examples/can_synthetic_mechanisms_v1.json",
+      "sha256": "a1dbd29d7cec6b524cc834c109d66ddb6cda7f2786497dabd0d83e6d4a87d9b4"
+    },
+    "timing_detector": {
+      "path": "cavlab/can_timing_baseline.py",
+      "sha256": "bd17a398930d5c930d696931c2d0dfffc844894a5b5e4b9aead15ea67a1b9e30"
+    },
+    "event_planner": {
+      "path": "cavlab/can_synthetic_mechanisms.py",
+      "sha256": "dd5a2053738c0c8db8eccb225d9076bcec39ad4bf1727a204edb58788c4a9c26"
+    }
+  },
+  "captures": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "split": "cal",
+      "rows": 1063624,
+      "source_start_row": 0,
+      "source_end_row": 1063624,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_basic_short.cal.npy",
+      "prepared_sha256": "94a1f9ffc5ae4fe5f51aeeb839cb726ad38fc6237715dbbca0ae0817a822e86b",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_basic_short.log",
+      "raw_sha256": "c9f65e0050dfbbce10105a48d7da6aae9facb1d3d499b8968262c29cff9612bb"
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "split": "cal",
+      "rows": 932852,
+      "source_start_row": 0,
+      "source_end_row": 932852,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_radio_infotainment.cal.npy",
+      "prepared_sha256": "627aedb934f8577403a12af68e3169b8e3b922da9cd073449af3ebc17d00744f",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_radio_infotainment.log",
+      "raw_sha256": "8e06679eaa54d627a9346ab400a6fc51bba9313ed3f50883aeb4ca9ad0365ff4"
+    },
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "split": "test",
+      "rows": 771519,
+      "source_start_row": 0,
+      "source_end_row": 771519,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_benign_anomaly.test.npy",
+      "prepared_sha256": "2b1ebfe9921d5a7040b8aaf1fe9a3d1dfab4cc6e4ccf5b0d02863d683aece871",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_benign_anomaly.log",
+      "raw_sha256": "2578f97340613b93b62a222769332019e78e4014278840c5e569f6b395b4d10d",
+      "clip_start_row": 0,
+      "clip_end_row": 131072
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "split": "test",
+      "rows": 1124751,
+      "source_start_row": 0,
+      "source_end_row": 1124751,
+      "prepared_path": "data/processed/road-capture-v1/ambient_highway_street_driving_diagnostics.test.npy",
+      "prepared_sha256": "98367baebd6e0f158941788cda60114379b91d63b00a388918c3fff61373cd33",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_highway_street_driving_diagnostics.log",
+      "raw_sha256": "95ccdc033aadf9156dc055f09ede2ca849b7c69a889c61c74107016c4956fa54",
+      "clip_start_row": 0,
+      "clip_end_row": 131072
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "split": "test",
+      "rows": 8821916,
+      "source_start_row": 0,
+      "source_end_row": 8821916,
+      "prepared_path": "data/processed/road-capture-v1/ambient_highway_street_driving_long.test.npy",
+      "prepared_sha256": "0ed26d5a109ade9bc383b6f1d5e21cc8822cc9f1061529125e67674508ecf0a7",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_highway_street_driving_long.log",
+      "raw_sha256": "5d4d2715dfac8089fdea4e3bfd39609f1e863336657379a705c9ce790efcfc76",
+      "clip_start_row": 0,
+      "clip_end_row": 131072
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_long",
+      "split": "train",
+      "rows": 2991272,
+      "source_start_row": 0,
+      "source_end_row": 2991272,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_basic_long.train.npy",
+      "prepared_sha256": "629e3940774feb5a2c4bcdbe9410fbfbb72634a548ac181126b1d7053b95287a",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_basic_long.log",
+      "raw_sha256": "38b6cf1b806dbff515ce31f287d445ae6148db513d58c79509b2311d62bcffe7"
+    },
+    {
+      "capture": "ambient_dyno_drive_extended_long",
+      "split": "train",
+      "rows": 1424208,
+      "source_start_row": 0,
+      "source_end_row": 1424208,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_extended_long.train.npy",
+      "prepared_sha256": "b659989208b1d0443ee6d5c9835b8f8ef85715723531f2fb131e14d0d1ea51d6",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_extended_long.log",
+      "raw_sha256": "f06d22c9f67ce5bf42945441b9b0f48b677a4fc3004cb67147cffb1a58c72788"
+    },
+    {
+      "capture": "ambient_dyno_drive_extended_short",
+      "split": "train",
+      "rows": 790442,
+      "source_start_row": 0,
+      "source_end_row": 790442,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_extended_short.train.npy",
+      "prepared_sha256": "d8ba0d5666f7f20a7a93235d15a9649e126d69f7c72d2ae1b7572c279bb1bc91",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_extended_short.log",
+      "raw_sha256": "ddc11a7ed5dcb85b7de063c609638b123eaf59b52939da55ea8a0cbfe6fe24b0"
+    },
+    {
+      "capture": "ambient_dyno_drive_winter",
+      "split": "train",
+      "rows": 114148,
+      "source_start_row": 0,
+      "source_end_row": 114148,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_drive_winter.train.npy",
+      "prepared_sha256": "55e48634dd5d78e67754c0bac670ea0d7a432dfd2ed41368b989bdf08e8cafd3",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_drive_winter.log",
+      "raw_sha256": "29868df8bdab5380ed7b643ebc4bcfdd6c11cca3486830b7b326ff4745433894"
+    },
+    {
+      "capture": "ambient_dyno_exercise_all_bits",
+      "split": "train",
+      "rows": 4419422,
+      "source_start_row": 0,
+      "source_end_row": 4419422,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_exercise_all_bits.train.npy",
+      "prepared_sha256": "91f5b8f2574739da2ed15fccb48eb5aea76199457505667889b2d4f722e3b066",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_exercise_all_bits.log",
+      "raw_sha256": "710d0deff388686b05765573b36bccdbbc175fa693caafd6f18fadec0f226cd7"
+    },
+    {
+      "capture": "ambient_dyno_idle_radio_infotainment",
+      "split": "train",
+      "rows": 1572318,
+      "source_start_row": 0,
+      "source_end_row": 1572318,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_idle_radio_infotainment.train.npy",
+      "prepared_sha256": "1c48ffc04b2c4bd19688341e81f5f05930d3049cef898b0866fab7266e69b0af",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_idle_radio_infotainment.log",
+      "raw_sha256": "a410eb564cab15a3de84f97f4b8d84753c7fcaaed24da7eb05074ac7ef4d800c"
+    },
+    {
+      "capture": "ambient_dyno_reverse",
+      "split": "train",
+      "rows": 123047,
+      "source_start_row": 0,
+      "source_end_row": 123047,
+      "prepared_path": "data/processed/road-capture-v1/ambient_dyno_reverse.train.npy",
+      "prepared_sha256": "f1e1dcde9ea78cce132812632a8677f7c61c3d50f8f9272177560f5f9fb3205c",
+      "raw_path": "data/raw/road/extracted/road/ambient/ambient_dyno_reverse.log",
+      "raw_sha256": "c21004cd476155bde8459d7a96b87a8eec996d7410d294f51ee66c3217a13001"
+    }
+  ],
+  "window_aggregation": "Maximum finite eligible frame score; unavailable if none. Retain partial coverage and crossings of source-bus gaps above one second. Frame-independent payload scores do not reset at gaps.",
+  "normalization_caveat": "One violated bit scores 1 / stable-bit count; group denominators do not represent physical severity.",
+  "duplicate_policy": "If DLC is one, mark identical first/last transformations; cases are not independent trials.",
+  "target_coverage": "Report windows with eligible edited target rows separately from windows with any finite unrelated-ID score; unconditional opportunities retained.",
+  "recorded_time_offsets": "First attributed frame-evidence offset and earliest qualifying native-window end offset are separate; neither measures wall-clock or end-to-end latency."
+}

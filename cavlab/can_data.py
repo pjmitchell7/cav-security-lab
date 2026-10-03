@@ -5,6 +5,7 @@ from __future__ import annotations
 import bisect
 import csv
 import hashlib
+import heapq
 import json
 import math
 import re
@@ -60,9 +61,31 @@ def _capture_options(spec):
         checked.append((start, end))
     if spec.get("format") == "candump" and spec.get("role") == "attack" and not checked:
         raise ValueError("attack candump captures require verified attack_intervals")
+    timebase = spec.get("interval_timebase", "source")
+    if timebase not in {"source", "capture_elapsed"}:
+        raise ValueError("interval_timebase must be source or capture_elapsed")
+    patterns = spec.get("attack_patterns")
+    if patterns is not None:
+        if not isinstance(patterns, list) or not patterns:
+            raise ValueError("attack_patterns must be a nonempty list")
+        checked_patterns = []
+        for pattern in patterns:
+            if not isinstance(pattern, dict):
+                raise ValueError("each attack pattern needs id and data")
+            identity = pattern.get("id")
+            if identity != "*":
+                identity = _can_id(identity)
+            value = pattern.get("data")
+            if not isinstance(value, str) or not re.fullmatch(r"(?:[0-9a-fA-F]{2}|XX){8}", value):
+                raise ValueError("attack pattern data must contain eight hex or XX byte pairs")
+            checked_patterns.append((identity, tuple(
+                None if value[index:index + 2].upper() == "XX"
+                else int(value[index:index + 2], 16)
+                for index in range(0, 16, 2))))
+        patterns = checked_patterns
     end_time = (_finite_number(spec["end_time_s"], "end_time_s")
                 if "end_time_s" in spec else None)
-    return checked, end_time
+    return checked, end_time, timebase, patterns
 
 
 def _payload(parts, dlc):
@@ -87,7 +110,7 @@ def _flag(value):
 
 def iter_frames(spec, path):
     fmt = spec["format"]
-    intervals, end_time = _capture_options(spec)
+    intervals, end_time, timebase, patterns = _capture_options(spec)
     if fmt == "hcrl":
         with path.open(newline="", encoding="utf-8-sig") as handle:
             for line, row in enumerate(csv.reader(handle), 1):
@@ -137,13 +160,81 @@ def iter_frames(spec, path):
                     yield stamp, can_id, dlc, data, _flag(label)
                 except (ValueError, KeyError, TypeError) as exc:
                     raise ValueError("{}:{}: {}".format(path, line, exc)) from exc
+    elif fmt == "can_train_test":
+        # This dataset has a small number of attack-injection rows whose
+        # timestamps are slightly earlier than the preceding CAN row. Hold a
+        # short event-time buffer and emit a stable timestamp order; reject any
+        # source row that arrives later than the declared bound.
+        reorder_window = _finite_number(
+            spec.get("timestamp_reorder_window_s"), "timestamp_reorder_window_s")
+        if not 0 < reorder_window <= 0.01:
+            raise ValueError("can_train_test timestamp reorder window must be in (0, 0.01] seconds")
+        audit = {
+            "method": "stable timestamp order with bounded event-time buffer",
+            "buffer_seconds": reorder_window,
+            "source_rows": 0,
+            "adjacent_backsteps": 0,
+            "largest_adjacent_backstep_s": 0.0,
+            "maximum_lateness_s": 0.0,
+        }
+        heap = []
+        max_seen = None
+        previous_stamp = None
+        with path.open(newline="", encoding="utf-8-sig") as handle:
+            reader = csv.DictReader(handle)
+            needed = {"timestamp", "arbitration_id", "data_field", "attack"}
+            if not needed.issubset(set(reader.fieldnames or [])):
+                raise ValueError("can_train_test CSV needs timestamp, arbitration_id, data_field, attack")
+            for line, row in enumerate(reader, 2):
+                try:
+                    stamp = _finite_number(row["timestamp"], "timestamp")
+                    can_id = _can_id(row["arbitration_id"])
+                    data_hex = row["data_field"].strip()
+                    if len(data_hex) % 2 or len(data_hex) > 16 or not re.fullmatch(r"[0-9a-fA-F]*", data_hex):
+                        raise ValueError("data_field must contain zero to eight complete hex bytes")
+                    dlc = len(data_hex) // 2
+                    data = _payload([data_hex[index:index + 2]
+                                     for index in range(0, len(data_hex), 2)], dlc)
+                    raw_label = row["attack"]
+                    if raw_label is None or not raw_label.strip():
+                        raise ValueError("attack label is required")
+                    label = _flag(raw_label)
+                    audit["source_rows"] += 1
+                    if previous_stamp is not None and stamp < previous_stamp:
+                        backstep = previous_stamp - stamp
+                        audit["adjacent_backsteps"] += 1
+                        audit["largest_adjacent_backstep_s"] = max(
+                            audit["largest_adjacent_backstep_s"], backstep)
+                    previous_stamp = stamp
+                    max_seen = stamp if max_seen is None else max(max_seen, stamp)
+                    lateness = max_seen - stamp
+                    audit["maximum_lateness_s"] = max(audit["maximum_lateness_s"], lateness)
+                    if lateness > reorder_window:
+                        raise ValueError(
+                            "timestamp is {:.6f} ms behind the observed maximum, exceeding the {:.3f} ms buffer".format(
+                                lateness * 1000, reorder_window * 1000))
+                    heapq.heappush(heap, (stamp, audit["source_rows"], can_id, dlc, data, label))
+                    while heap and heap[0][0] <= max_seen - reorder_window:
+                        ordered = heapq.heappop(heap)
+                        if end_time is None or ordered[0] <= end_time:
+                            yield ordered[0], ordered[2], ordered[3], ordered[4], ordered[5]
+                except (ValueError, KeyError, TypeError) as exc:
+                    raise ValueError("{}:{}: {}".format(path, line, exc)) from exc
+        while heap:
+            ordered = heapq.heappop(heap)
+            if end_time is None or ordered[0] <= end_time:
+                yield ordered[0], ordered[2], ordered[3], ordered[4], ordered[5]
+        spec["_timestamp_order_audit"] = audit
     elif fmt == "candump":
+        first_stamp = None
         with path.open(encoding="utf-8", errors="replace") as handle:
             for line, text in enumerate(handle, 1):
                 match = CANDUMP.match(text.strip())
                 if not match:
                     raise ValueError("{}:{}: unsupported candump line".format(path, line))
                 stamp = _finite_number(match.group(1), "timestamp")
+                if first_stamp is None:
+                    first_stamp = stamp
                 if end_time is not None and stamp > end_time:
                     break
                 data_hex = match.group(3)
@@ -151,8 +242,18 @@ def iter_frames(spec, path):
                     raise ValueError("{}:{}: odd payload length".format(path, line))
                 dlc = len(data_hex) // 2
                 data = _payload([data_hex[i:i + 2] for i in range(0, len(data_hex), 2)], dlc)
-                label = int(any(start <= stamp <= end for start, end in intervals))
-                yield stamp, _can_id(match.group(2)), dlc, data, label
+                can_id = _can_id(match.group(2))
+                interval_stamp = stamp - first_stamp if timebase == "capture_elapsed" else stamp
+                in_interval = any(start <= interval_stamp <= end for start, end in intervals)
+                if patterns is None:
+                    matched_pattern = True
+                else:
+                    matched_pattern = any(
+                        (identity == "*" or identity == can_id)
+                        and all(expected is None or (index < dlc and data[index] == expected)
+                                for index, expected in enumerate(payload))
+                        for identity, payload in patterns)
+                yield stamp, can_id, dlc, data, int(in_interval and matched_pattern)
     else:
         raise ValueError("format must be hcrl, canonical, or candump")
 
@@ -165,13 +266,23 @@ def _hash(path):
     return digest.hexdigest()
 
 
-def _segment_ranges(count, role):
+def _segment_ranges(count, role, split=None):
     if role == "benign":
+        if split is not None:
+            if split not in {"train", "cal", "test"}:
+                raise ValueError("benign capture split must be train, cal, or test")
+            return [(split, 0, count)]
         a, b = int(count * 0.6), int(count * 0.8)
         return [("train", 0, a), ("cal", a, b), ("test", b, count)]
     if role == "attack":
+        if split not in {None, "test"}:
+            raise ValueError("attack captures can only be assigned to test")
         return [("test", 0, count)]
-    raise ValueError("role must be benign or attack")
+    if role == "mixed":
+        if split not in {"train", "cal"}:
+            raise ValueError("mixed captures can only be assigned to train or cal")
+        return [(split, 0, count)]
+    raise ValueError("role must be benign, attack, or mixed")
 
 
 def _id_codes(ids, vocabulary):
@@ -214,10 +325,18 @@ def prepare(manifest_path, output_dir):
         if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name) or name in names:
             raise ValueError("capture IDs must be unique and filename-safe")
         names.add(name)
-        if spec.get("format") not in {"hcrl", "canonical", "candump"}:
-            raise ValueError("format must be hcrl, canonical, or candump")
-        if spec.get("role") not in {"benign", "attack"}:
-            raise ValueError("role must be benign or attack")
+        if spec.get("format") not in {"hcrl", "canonical", "candump", "can_train_test"}:
+            raise ValueError("format must be hcrl, canonical, candump, or can_train_test")
+        if spec.get("role") not in {"benign", "attack", "mixed"}:
+            raise ValueError("role must be benign, attack, or mixed")
+        if "split" in spec and spec["role"] == "benign" and spec["split"] not in {"train", "cal", "test"}:
+            raise ValueError("benign capture split must be train, cal, or test")
+        if "split" in spec and spec["role"] == "attack" and spec["split"] != "test":
+            raise ValueError("attack captures can only be assigned to test")
+        if spec["role"] == "mixed" and (
+                spec.get("split") not in {"train", "cal"}
+                or spec.get("exclude_attack_windows") is not True):
+            raise ValueError("mixed captures need a train/cal split and exclude_attack_windows=true")
         if not isinstance(spec.get("path"), str) or not spec["path"].strip():
             raise ValueError("each capture needs a source path")
         source = (manifest_path.parent / spec["path"]).resolve()
@@ -243,14 +362,16 @@ def prepare(manifest_path, output_dir):
             raise ValueError("benign capture {} contains a labeled attack".format(name))
         if spec["role"] == "attack" and not attack_count:
             raise ValueError("attack capture {} has no attack labels within its retained range".format(name))
+        if spec["role"] == "mixed" and attack_count == count:
+            raise ValueError("mixed capture {} has no benign frames".format(name))
         if count < WINDOW:
             raise ValueError("{} has fewer than 64 frames".format(name))
-        ranges = _segment_ranges(count, spec["role"])
+        ranges = _segment_ranges(count, spec["role"], spec.get("split"))
         if any(last - first < WINDOW for _, first, last in ranges):
             raise ValueError("every split for {} needs at least {} frames".format(name, WINDOW))
         inspected.append((spec, source, source_hash, ranges))
-    if not any(spec["role"] == "benign" for spec, _, _, _ in inspected):
-        raise ValueError("at least one benign training capture is required")
+    if not any(spec["role"] in {"benign", "mixed"} for spec, _, _, _ in inspected):
+        raise ValueError("at least one benign or masked-mixed training capture is required")
     output_dir.mkdir(parents=True, exist_ok=True)
     segments = []
     for spec, source, source_hash, ranges in inspected:
@@ -265,7 +386,10 @@ def prepare(manifest_path, output_dir):
                              "file": target.name, "source": str(source),
                              "source_sha256": source_hash,
                              "source_start_row": first, "source_end_row": last,
-                             "rows": last - first})
+                             "rows": last - first,
+                             "exclude_attack_windows": bool(spec.get("exclude_attack_windows", False)),
+                             **({"timestamp_order_audit": spec["_timestamp_order_audit"]}
+                                if "_timestamp_order_audit" in spec else {})})
         previous = {split: [None, {}] for split, _, _ in ranges}
         last_stamp = None
         for row_number, (stamp, can_id, dlc, data, label) in enumerate(iter_frames(spec, source)):
@@ -282,23 +406,41 @@ def prepare(manifest_path, output_dir):
                 raise ValueError("negative interarrival time in {}".format(name))
             files[split][row_number - first] = (stamp, can_id, dlc, data, label,
                                                 dt_bus, dt_id)
-            previous[split][0] = stamp
-            previous[split][1][can_id] = stamp
+            if spec["role"] == "mixed" and label:
+                # Attack frames are excluded from fit/calibration windows. Reset
+                # timing history so later clean windows cannot inherit attack timing.
+                previous[split] = [None, {}]
+            else:
+                previous[split][0] = stamp
+                previous[split][1][can_id] = stamp
         for array in files.values():
             array.flush()
     train = [row for row in segments if row["split"] == "train"]
     if not train:
-        raise ValueError("at least one benign training capture is required")
-    vocabulary = np.unique(np.concatenate([
-        np.unique(np.load(output_dir / row["file"], mmap_mode="r")["can_id"])
-        for row in train]))
+        raise ValueError("at least one benign or masked-mixed training segment is required")
+    training_ids = []
+    for row in train:
+        frames = np.load(output_dir / row["file"], mmap_mode="r")
+        ids = frames["can_id"]
+        if row["role"] == "mixed":
+            ids = ids[frames["label"] == 0]
+        if len(ids):
+            training_ids.append(np.unique(ids))
+    if not training_ids:
+        raise ValueError("training data has no benign CAN IDs")
+    vocabulary = np.unique(np.concatenate(training_ids))
     sums = np.zeros(12, dtype=np.float64)
     squares = np.zeros(12, dtype=np.float64)
     total = 0
     for row in train:
         frames = np.load(output_dir / row["file"], mmap_mode="r")
         for first in range(0, len(frames), 100000):
-            values, _ = frame_features(frames[first:first + 100000], vocabulary)
+            batch = frames[first:first + 100000]
+            if row["role"] == "mixed":
+                batch = batch[batch["label"] == 0]
+            if not len(batch):
+                continue
+            values, _ = frame_features(batch, vocabulary)
             sums += values.sum(axis=0, dtype=np.float64)
             squares += np.square(values.astype(np.float64)).sum(axis=0)
             total += len(values)
@@ -321,9 +463,10 @@ def prepare(manifest_path, output_dir):
     metadata = {"dataset": manifest["dataset"], "window": WINDOW, "hop": HOP,
                 "feature_names": FEATURE_NAMES, "segments": segments,
                 "timing_audit": timing_audit,
+                "provenance": manifest.get("provenance", {}),
                 "manifest_sha256": _hash(manifest_path),
                 "id_vocabulary_size": int(len(vocabulary)),
-                "split_policy": "benign 60/20/20 contiguous before windowing; attacks test only"}
+                "split_policy": "manifest-assigned captures remain whole when split is specified; otherwise benign 60/20/20 contiguous before windowing; attack captures are test-only; mixed train/cal captures may exclude every positive window and fit preprocessing only on benign frames"}
     (output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return metadata
 
@@ -365,6 +508,7 @@ class WindowDataset:
             raise ValueError("unknown model variant")
         self.variant = variant
         self.segments = []
+        self.window_starts = []
         self.ends = []
         total = 0
         if not isinstance(self.meta.get("segments"), list) or not self.meta["segments"]:
@@ -373,10 +517,14 @@ class WindowDataset:
         for row in self.meta["segments"]:
             if not isinstance(row, dict) or row.get("split") not in {"train", "cal", "test"}:
                 raise ValueError("each segment needs a valid split")
-            if row.get("role") not in {"benign", "attack"}:
-                raise ValueError("each segment needs a benign or attack role")
-            if row["split"] in {"train", "cal"} and row["role"] != "benign":
-                raise ValueError("training and calibration segments must be benign")
+            if row.get("role") not in {"benign", "attack", "mixed"}:
+                raise ValueError("each segment needs a benign, attack, or mixed role")
+            if row["split"] in {"train", "cal"} and row["role"] == "attack":
+                raise ValueError("attack segments cannot be used for training or calibration")
+            if row["role"] == "mixed" and (
+                    row["split"] not in {"train", "cal"}
+                    or row.get("exclude_attack_windows") is not True):
+                raise ValueError("mixed segments need train/cal split and positive-window exclusion")
             filename = row.get("file")
             if (not isinstance(filename, str)
                     or not re.fullmatch(r"[A-Za-z0-9_.-]+\.npy", filename)):
@@ -400,10 +548,17 @@ class WindowDataset:
             if row["role"] == "benign" and np.any(frames["label"]):
                 raise ValueError("{} is marked benign but contains attack labels".format(filename))
             count = max(0, (len(frames) - WINDOW) // HOP + 1)
-            if count:
-                total += count
+            starts = np.arange(count, dtype=np.int64) * HOP
+            if row["role"] == "mixed":
+                prefix = np.empty(len(frames) + 1, dtype=np.int64)
+                prefix[0] = 0
+                np.cumsum(frames["label"], dtype=np.int64, out=prefix[1:])
+                starts = starts[prefix[starts + WINDOW] == prefix[starts]]
+            if len(starts):
+                total += len(starts)
                 self.ends.append(total)
                 self.segments.append((row, frames))
+                self.window_starts.append(starts)
 
     def __len__(self):
         return self.ends[-1] if self.ends else 0
@@ -414,7 +569,7 @@ class WindowDataset:
         segment_index = bisect.bisect_right(self.ends, index)
         offset = self.ends[segment_index - 1] if segment_index else 0
         row, frames = self.segments[segment_index]
-        start = (index - offset) * HOP
+        start = int(self.window_starts[segment_index][index - offset])
         window = frames[start:start + WINDOW]
         values, ids = frame_features(window, self.vocabulary)
         values = (values - self.mean) / self.std

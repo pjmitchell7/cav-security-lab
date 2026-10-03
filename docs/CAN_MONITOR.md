@@ -5,10 +5,16 @@ scorer. It validates incoming Classic CAN data frames, derives timing features,
 limits retained state, and returns explicit evidence and health events. It has no
 CAN transmit, vehicle-control, disconnect, or automatic response action.
 
-**Implementation status:** implemented and reviewed by source inspection; not test-verified.
-No real-time, vehicle-safety, or intrusion-detection performance claim follows
-from this module. Validation of a trained model and validation of this boundary
-are separate work.
+**Implementation status:** reviewed by source inspection, with one controlled
+scorer-exception path demonstrated in the [ROAD case studies](ROAD_CASE_STUDIES.md)
+and nine deterministic unit tests in [test_can_monitor.py](../tests/test_can_monitor.py).
+They exercise malformed and backward input, source-gap and ID-history resets,
+staleness, scorer exceptions and invalid results, post-return deadline misses,
+unknown-ID coverage, and recovery. They do not verify concurrency, overload,
+artifact corruption, a hung scorer, live-bus integration, or real-time behavior.
+No vehicle-safety or intrusion-detection performance claim follows from this
+module. Validation of a trained model and validation of this boundary are
+separate work.
 
 ## Public interface
 

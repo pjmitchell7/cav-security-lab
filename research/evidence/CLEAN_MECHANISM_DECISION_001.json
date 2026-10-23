@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "decision_from_accepted_evidence",
+  "date": "2026-10-23",
+  "sources": [
+    "experiments/001-decoded-causal-context/core-audit-v5.json",
+    "experiments/001-decoded-causal-context/events-audit-v5.json",
+    "experiments/001-decoded-causal-context/case-diagnostic-001/HASHES.json",
+    "experiments/001-decoded-causal-context/clean-attribution-001-attempt-2/HASHES.json",
+    "experiments/001-decoded-causal-context/clean-attribution-001-attempt-2/WINNING_IDS.json",
+    "experiments/001-decoded-causal-context/clean-attribution-001-attempt-2/CLEAN_FIELD_TRACES.jsonl"
+  ],
+  "mechanism": "Absolute-level extrapolation and heterogeneous pooled residual sensitivity are jointly inadequate. Change the observation objective, not merely the network width or test threshold.",
+  "evidence": [
+    "Long-clean fixed10% probe: ID403/slot3 actual0, decoded_own42 prediction-109.7137, codec0..255, persistence residual0; row contribution1094.2821.",
+    "Long-clean50%: ID1693 binary slot3 actual1, prediction-31.3646, persistence0; contribution45.5420.",
+    "Long-clean90%: ID930 slot8 actual64, prediction19.2769, fitmean0/scale1, persistence0; contribution142.8685.",
+    "Population context42 long-clean has228056 residual-alert windows; representative alert IDs include1072:48355,692:36482,403:29226,961:23621. The problem cannot be repaired by a selected-ID allowlist.",
+    "Selected reverse/coolant targets disagree with their predictions yet remain below the shared mean-residual cutoff. A bounded binary discrepancy contributes at most1/11 to an11-field row when other errors are small, versus cutoff~3.32."
+  ],
+  "qualification": "Sparse field examples are not field-level prevalence estimates. Population ID counts are exact but do not reveal all field drivers. Floor1does not prove zero fitting variance. No physical labels or absence-of-information claim.",
+  "next": "Experiment002: bounded native-bit change probability plus supported masked-field conditional evidence. Review source/method before execution; no automatic promotion.",
+  "falsification": "If the new change channel still persistently alarms on stable legitimate states, or conditional evidence behaves like marginal novelty and amplifies unseen legitimate levels, the proposed invariance/relational mechanism fails. Stop that branch and pivot; do not stop the overall goal."
+}

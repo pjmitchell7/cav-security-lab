@@ -20,15 +20,15 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from .can_data import WindowDataset, prepare
+from .can_data import WINDOW, WindowDataset, prepare
 from .can_models import build_model
 
 
 PROTOCOL = {
-    "version": 2, "window_frames": 64, "hop_frames": 32,
-    "splits": "benign chronological 60/20/20 before windowing; attacks test only",
-    "preprocessing": "training-only vocabulary and population z-score; log1p timing in seconds",
-    "positive_window": "at least one labeled injected frame",
+    "version": 3, "window_frames": WINDOW, "hop_frames": 32,
+    "splits": "benign chronological 60/20/20 before windowing; attacks test only; mixed train/cal captures require positive-window exclusion",
+    "preprocessing": "training-only vocabulary and benign-frame population z-score; log1p timing in seconds; timing history resets after positive frames in mixed train/cal captures; source ordering transformations are declared in the input manifest and retained in prepared metadata",
+    "positive_window": "test window is positive when any frame is attack-labeled; mixed train/cal positive windows are excluded",
     "calibration": {"population": "benign calibration windows", "quantile": 0.99,
                     "method": "higher", "decision": "score > threshold"},
     "optimizer": {"name": "Adam", "weight_decay": 1e-5},
@@ -288,9 +288,19 @@ def run_once(processed_dir, variant, seed, epochs, batch_size, learning_rate, de
             raise ValueError("All three splits need at least one window")
         # Enforce benign-only fitting even when consuming externally prepared arrays.
         for dataset in (train, cal):
-            for row, frames in dataset.segments:
-                if row["role"] != "benign" or np.any(frames["label"]):
-                    raise ValueError("Training and calibration must contain only benign frames")
+            for segment_index, (row, frames) in enumerate(dataset.segments):
+                if row["role"] == "benign":
+                    if np.any(frames["label"]):
+                        raise ValueError("Benign training/calibration segments contain attack frames")
+                    continue
+                if row["role"] != "mixed" or row.get("exclude_attack_windows") is not True:
+                    raise ValueError("Training and calibration must use benign data or masked mixed data")
+                starts = dataset.window_starts[segment_index]
+                prefix = np.empty(len(frames) + 1, dtype=np.int64)
+                prefix[0] = 0
+                np.cumsum(frames["label"], dtype=np.int64, out=prefix[1:])
+                if np.any(prefix[starts + WINDOW] != prefix[starts]):
+                    raise ValueError("A training/calibration window includes attack-labeled frames")
         config = _provenance(processed_dir, train.meta)
         model = build_model(variant, len(train.vocabulary)).to(device)
         config.update(schema_version=2, variant=variant, seed=seed, epochs=epochs,

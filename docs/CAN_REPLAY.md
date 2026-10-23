@@ -53,4 +53,4 @@ Processing latency covers the observer call; scorer latency includes feature con
 
 ## Verification status
 
-Source review and an actual recorded-data replay are separate from failure-path testing. Automated regression, malformed-input, overload, stalled-worker, artifact-corruption and live-bus tests have not been performed for this implementation. Successful replay does not establish those properties.
+Source review and recorded-data replay are separate from failure-path testing. Nine deterministic unit tests now exercise selected input, reset, stale, scorer-fault, deadline, coverage, and recovery cases; see the [test file](../tests/test_can_monitor.py). Overload, stalled-worker, artifact-corruption, concurrency, and live-bus tests remain unperformed. Successful replay does not establish those properties.

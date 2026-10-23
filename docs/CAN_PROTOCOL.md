@@ -2,7 +2,7 @@
 
 My main study compares reconstruction-based CAN intrusion detectors on recorded CAN traffic. The question is whether temporal modeling, categorical message identity, and interarrival timing improve detection at a fixed calibration operating point. This is an offline detector study. The CARLA control policy and collision recorder do not supply CAN frames or constitute a deployed IDS.
 
-This document describes protocol version 2 in `cavlab/can_experiment.py`. It specifies the experiment; it does not claim that the full comparison has completed or that a model is effective.
+This document describes protocol version 3 in `cavlab/can_experiment.py`. It specifies the experiment; it does not claim that the full comparison has completed or that a model is effective.
 
 ## Fixed comparison
 
@@ -16,19 +16,27 @@ The planned comparison uses five variants, seeds `42`, `43`, and `44`, and 30 ep
 | `timing` | GRU autoencoder | 12: the `sequence` features plus two timing features | Standardized vocabulary code |
 | `combined` | GRU autoencoder | 11: the `id` continuous features plus two timing features | Learned 16-dimensional categorical embedding |
 
+This is a comparison of declared model configurations, not a pure feature-only
+ablation. `sequence` already includes numeric CAN-ID code. `id` and `combined`
+replace that scalar with an embedding and add a categorical prediction head,
+loss, and parameters. `timing` and `combined` add two features, increasing model
+input/output width and changing the mean-error weighting of shared features.
+Interpret improvements as configuration-level results unless a separate,
+capacity- and objective-controlled experiment isolates the mechanism.
+
 The dense network has widths `640 → 128 → 64 → 32 → 64 → 128 → 640`, with ReLU and dropout `0.1` after each hidden layer. Dropout is disabled when scoring. All four GRU variants use a 128-unit encoder, a 64-unit latent projection with `tanh`, and a 128-unit decoder. The latent vector is repeated across all 64 decoder positions. The models are not matched for parameter count; each run records its count.
 
 The default optimizer is Adam with learning rate `0.001`, weight decay `0.00001`, and batch size `256`. Training windows are shuffled each epoch; calibration and test windows retain dataset order. The loader uses zero worker processes. These fixed defaults are not the result of a hyperparameter search. Overrides create a different comparison and remain separate in reporting.
 
 ## Data and preprocessing
 
-Preparation follows [DATA_FORMAT.md](DATA_FORMAT.md): each benign capture is split into contiguous 60% training, 20% calibration, and 20% test ranges by frame count **before windowing**. Attack captures appear only in test. Windows contain 64 frames, advance 32 frames, and never cross a capture or split boundary. Incomplete trailing windows are omitted. A window is positive if at least one constituent frame is labeled as an injected attack.
+Preparation follows [DATA_FORMAT.md](DATA_FORMAT.md): each default benign capture is split into contiguous 60% training, 20% calibration, and 20% test ranges by frame count **before windowing**. Attack captures appear only in test. A mixed train/calibration capture is permitted only with explicit positive-window exclusion; every window containing a labeled attack frame is omitted from model fitting and calibration, and the scaler and ID vocabulary use only benign frames. Its timing history resets after positive frames so attack timing does not carry into a later clean window. Windows contain 64 frames, advance 32 frames, and never cross a capture or split boundary. Incomplete trailing windows are omitted. A test window is positive if at least one constituent frame is labeled as an attack.
 
-The ID vocabulary and scaler are fitted on training frames only, across all benign training segments. Sorted known IDs receive codes `1..N`; an unseen ID maps to `0`. Continuous features use training population mean and standard deviation. A standard deviation below `1e-8` becomes `1`. Features are not clipped, and calibration/test distributions do not refit the scaler or vocabulary.
+The ID vocabulary and scaler are fitted on benign training frames only, including the normal-labeled frames of a mixed training segment. Sorted known IDs receive codes `1..N`; an unseen ID maps to `0`. Continuous features use those frames' population mean and standard deviation. A standard deviation below `1e-8` becomes `1`. Features are not clipped, and calibration/test distributions do not refit the scaler or vocabulary.
 
 Timing features are `log1p(dt_bus)` and `log1p(dt_id)`, with intervals in seconds. The first frame and the first appearance of each ID within a segment receive interval zero. History resets at every split boundary. This prevents carrying calibration/test history into training but introduces a known boundary convention.
 
-Car Hacking and ROAD require separate manifests, preparations, vocabularies, scalers, thresholds, and model fits. Repeated seeds on one split do not create independent drives, vehicles, or datasets. A candump reader does not establish ROAD results; ROAD label intervals still require an independently checked manifest.
+Car Hacking and ROAD require separate manifests, preparations, vocabularies, scalers, thresholds, and model fits. Repeated seeds on one split do not create independent drives, vehicles, or datasets. ROAD uses capture-elapsed injection intervals combined with the recorded CAN ID and payload mask; its benign captures use whole-file train/calibration/test assignments. See the [ROAD preparation record](ROAD_DATASET.md). ROAD contains one vehicle and its ambient test captures are benign-only, so their false-alert results must be reported separately from negative windows in attack-capture context.
 
 ## Loss, anomaly score, and threshold
 

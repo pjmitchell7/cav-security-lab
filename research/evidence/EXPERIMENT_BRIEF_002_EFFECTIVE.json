@@ -1,0 +1,72 @@
+{
+  "schema": "can-experiment-002-effective-method-v1",
+  "status": "frozen for implementation; source and numerical acceptance still required",
+  "precedence": "This document and the bound independent amendment override conflicting starting-brief text. Unchanged starting architecture, allocations, seeds and goal remain in force.",
+  "references": {
+    "starting_brief": "EXPERIMENT_BRIEF_002.json",
+    "starting_sha256": "b7f3c072ea410bdc584852e61673e54c195eee906df37f08216ddee8d23d067c",
+    "independent_amendment": "METHOD_REVIEW_AMENDMENT_002.json",
+    "amendment_sha256": "cc98b1284784ffe156cd231c6d12d7abc20ffc63bff086be1f7bab16800d95ae",
+    "selected_fit_rows": "experiments/001-decoded-causal-context/FIT_ROWS.npz",
+    "selected_fit_rows_sha256": "81fd5689126a5a07ced589383572a00b01582ad5d3f4278e5697c76634df3ba7"
+  },
+  "candidate_and_controls": {
+    "sole_candidate": "Joint A+Bfull for each predeclared seed42,43,44, with fixed component cutoffs. No channel/seed/operating-point selection after test.",
+    "paired_control": "A+Bmetadata uses the same trained A/B weights, modality flag and separately frozen metadata-mode B cutoff. This is a shared-training modality control, not independently trained architecture isolation.",
+    "diagnostic": "A-only uses the same A weights/cutoff and mandatory support flags. Its allocated0.5percent component calibration budget is not a matched1percent overall-budget claim.",
+    "references": "Reuse hash-bound original and001 saved references without retraining unchanged models. External decoded grouping remains diagnostic provenance."
+  },
+  "representation": {
+    "bit_order": "Physical index=8*payload_byte+LSB_bit; byte0 0x01 is bit0 and0x80 is bit7. All current/history vectors, masks, base logits and native field groups share this order.",
+    "A": "Raw active-bit XOR changes only. Current target is current_bit XOR lag1_bit; feature is lag1_bit XOR lag2_bit with masks, ages, DLC and ID. No absolute payload value enters A. This is fixed-bit-complement invariance, not arithmetic-shift invariance.",
+    "B": "One raw current physical-bit vector plus separate latest other-ID raw-message tokens. Exact target physical bits are removed before current encoding. Entire own-ID history values/masks/ages/presence are removed before encoding/attention. There are no additional decoded-value input views, so alias_mask=0 is valid; conservative unused alias descriptor spans must not erase unrelated raw companions.",
+    "native_helper": "Versioned native_fields_002 descriptors provide exact target groups/cardinalities and fixed per-DLC fragments. Physical presence and task activation are distinct. A covers all current payload bits independently of B qualification; known unrepresented bits remain forced core-unavailable, never silent."
+  },
+  "exact_fit_populations": {
+    "boundaries": "Original immutable7benign fitting captures only;2cal and32test allocations unchanged. No cal/test rows for counts, weights, qualification or score normalization.",
+    "A_base": "Stream every fitting frame once per capture, preserving original ordinal and continuity resets. For each known ID/physical bit count CHANGE0/1 only when current and lag1 physical bits exist in the same run. Use Jeffreys0.5 counts. Lag2 absence is a feature mask, not exclusion.",
+    "B_base": "Count every physically present current fitting bit by ID, regardless of B task qualification. Jeffreys0.5 marginal bit counts; native field mass is the product on its exact target bit set.",
+    "weight_rows": "Exactly the174602 source identities in bound FIT_ROWS.npz, same capture identities and ordinals as001. Preserve unknown/ineligible counts and reasons; no replacement rows chosen from outcomes.",
+    "B_qualification": "For each fixed native task, use task-active selected-fit observations only. Require count>=128, total minus global modal native-configuration count>=16, and at least2fitting captures each containing more than1distinct native configuration. Mode ties choose lowest encoded integer deterministically. Constant observed tasks differ from count0; neither is a qualified B relationship. All remain represented through mandatory A.",
+    "B_queries": "Every qualified task on each selected row with complete current target bits and at least one permitted companion input. Do not sample a favorable task subset. B context input availability depends only on fixed qualification, masks and freshness<=1second, never probability/score/target rarity.",
+    "support_limit": "The B gate establishes observable input availability and declared fitting task counts, not a certificate that a high-dimensional context or physical relationship was learned. Record missing contexts and prior-dominated evidence; confident context extrapolation remains a falsifiable model limitation."
+  },
+  "training_weighting": {
+    "networks": "One A and one B per seed, trained separately with separate Adam states; no shared cross-channel representation. Same20epochs/lr0.001/weight_decay0.00001/finalepoch schedule from starting brief.",
+    "A_loss": "Mean stable Bernoulli BCE over available current-change bits within a row, then mean eligible rows. Required missing bits remain recorded for final support flags even though no fictional target enters loss.",
+    "B_loss": "For each field query, mean BCE over target physical bits. Mean eligible field-query losses within each source row, then mean eligible rows. This per-bit training loss is separate from total-nat detection evidence; no width division in the detection score.",
+    "modality": "For selected global row index r, native field code f and zero-based epoch e, metadata_only=((r+f+e)%2==0). Every eligible row/task receives10epochs per modality over20epochs. Exact mask identity never depends on outcome. An explicit modality flag is input.",
+    "determinism": "Epoch-indexed seeded row permutations and atomic per-epoch optimizer/model checkpoints. Data-loader numerical worker count0;2CPUthreads before numerical imports. No test-selected epoch or best-seed promotion."
+  },
+  "score_and_reference": {
+    "A_raw": "Per-bit negative log probability of observed XOR change, in nats, evaluated stably from bounded-logit model outputs. Required bit availability is separate from finite model predictions.",
+    "B_raw": "max(0,log(Pm_mix)-log(Pc_mix)) in TOTAL NATS, NO division by width. Pm_mix=.95*Pm+.05*2^(-w), Pc_mix=.95*Pc+.05*2^(-w) on the same discrete unit-mass target space. Compute log-domain mixtures and responsibilities.",
+    "references": "After each final epoch20 model is frozen, replay all bound selected fitting rows: every available A bit once and every qualified/context-available B task once in EACH modality. Save eligible reference identities, raw scores and counts so normalization can be independently reconstructed. No cal/test fitting or score-selected reference sampling.",
+    "normalizer": "Per seed/A-ID-bit and per seed/B-ID-field-modality: center=ordinary float64 median (average two central values when even), MAD=ordinary median absolute deviation, scale=max(1.4826*MAD,0.1nat). Positive excess=max(0,(raw-center)/scale). Empty required A reference support is core-unavailable; unavailable B remains explicitly auxiliary-unavailable, not a numeric raw healthy score.",
+    "aggregation": "A frame maximum over available bits, B frame maximum over qualified observable field evidence, window maximum on original64/hop32 lattice. No field-count averaging. B has aggregate identity0 only when there is no eligible relational evidence; preserve raw-unavailable state and triage counts.",
+    "prior_dominance": "Record learned/prior responsibilities for both densities. Both responsibilities<=0.1 is a frozen descriptive prior-dominated annotation, never an eligibility gate or verified-health statement. Qualified/input-available ratios remain computed, including high-marginal/low-conditional contradictions."
+  },
+  "calibration_and_availability": {
+    "population": "EVERY original finite/nondecreasing/internal-gap-valid calibration window, including forced core-warning windows and B-no-evidence windows. Never filter to supported or finite-score subsets.",
+    "A_risk": "If any frame in the window contains unknown ID, unrepresented current payload bits, unavailable observed change, missing required same-run active lag1 bit, or zero mandatory A fitting/reference support: risk=+infinity as a separate support-risk rank, not a likelihood; forced alert=true. Otherwise use finite A excess. Zero-payload/no-observed-target frames remain explicitly core-unavailable.",
+    "B_risk": "Maximum computed eligible B evidence; identity0 if none, with raw unavailable status and auxiliary triage retained. B unavailability/prior uncertainty alone is not a forced whole-frame failure when mandatory A is fully supported. Negative decisions remain in every confusion denominator, including attacks counted as FN.",
+    "cutoffs": "q99.5higher on full valid-cal A risks, full Bfull risks and full Bmetadata risks, independently per seed; strictgreater. Preserve warnings separately. Any infinite/nonfinite required cutoff, missing required normalizer or empty valid-cal population is pretest feasibility failure, not permission to discard windows or invent finite values.",
+    "final_alarm": "A statistical excess>Acut OR B excess>mode-specific Bcut OR any mandatory core warning. Candidate/control share exactly the same forced-warning policy and windows.",
+    "reporting": "Save full/finite/unavailable/triage counts, thresholds, ties and empirical statistical/forced/union/overlap counts. A claimed<=1percent in-sample union must be explicitly verified from the actual counted total including forced alerts. No heldout/conformal/field guarantee follows."
+  },
+  "pretest_feasibility": {
+    "timing": "Finish this screen and save frozen calibration/model/reference/source hashes BEFORE opening002test arrays or producing002attack scores.",
+    "caps": "Report per-task A loose/fitted attainable excess bounds and B field-wide plus one-informative-bit bounds, including fixed logits+-4, shared prior, fitted center/scale and strict cutoff. B loose total-nat cap=min(4*w,log(1+19*2^w)); A loose bit-nat cap=softplus(abs(base_logit)+4). Upper bounds are necessary ceilings, not proof a trained network attains them.",
+    "single_bit_check": "For every qualified B field and each physical target bit, report the single-bit contrast bound with other target bits held at their marginal modal configuration and their conditional logits unchanged from base. Extremize only that bit's allowed correction. Also report complete-field bounds and exact width1 maxima for both native values. These are declared analytic scenarios, not optimized test inputs.",
+    "abort": "Abort002test access if any required cutoff is unusable; if a qualified binary B task's exact fitted-normalized maximum is<=its Bfull strict cutoff; or if the mandatory synthetic relational positive control cannot produce positive correctly measured contrast. Report wide-field/single-bit ceilings and limitations even when not a global abort. Missing optional B qualification is reported, not silently repaired or made a core failure. Do not change epsilon/floor/quantile in-place to clear this screen; preserve evidence and obtain a new mechanism-level revision.",
+    "controls": "Synthetic Pc=Pm null, common-prior tail, supported familiar contradiction, broad field with one inconsistent bit, rare compatible context, coherent multisignal evasion, and required-history/unknown/partial-DLC support cases. No synthetic accuracy claim transfers to ROAD."
+  },
+  "resource_pilot_and_execution": {
+    "ownership": "One owned numerical job using the shared lease/actual process identity. Pure source/analytic tests may proceed separately; no real parallel fitting/scoring. Do not edit accepted live source; run hash-bound frozen copies or coordinated frozen modules.",
+    "pilot": "After reviewed packed fit preparation, run a separately preserved train-only pilot with seed42,100optimizer steps per channel, both B modalities and full query construction. Discard pilot weights before formal seeded20epoch training. Benchmark normalization replay and source-row-to-score throughput on fitting observations, not only a network kernel. Save measured host/GPU/resource scope, task counts, and projected all-seed training/cal/full32 scoring cost.",
+    "history_reuse": "Encode106 historical message tokens once per source row/modality and share across its field queries; prove parity with direct forward. Expand packed bits only in minibatches. Do not replicate dense float history caches per query.",
+    "limits": "Working-array planning bound2GiB (not total processRSS), packed caches<=1GiB, additionaloutputs<=2GiB, freeRAM>=1.5GiB/freeDisk>=8GiB,2CPUthreads. Each numerical phase<=2hours with source/hash-bound checkpoints; explicitly staged per-capture scoring may continue under fresh owned phases without overwriting completed outputs.",
+    "budget_failure": "If measured plan violates a declared resource limit, preserve pilot/cache and issue an execution-only revision before attack access. Never silently reduce rows/captures/seeds or remove mandatory support flags. Checkpoint healthy progress rather than duplicating workers."
+  },
+  "decision": "Close the clean diagnostic now. Implement and test this concrete objective pivot. Compare joint candidate with paired metadata control, A-only diagnostic and preserved references over all original populations. Weak/null experiments do not end the active goal. Qualified external decoded grouping still cannot solely complete the overall goal; exact remaining evidence and scope stay visible."
+}

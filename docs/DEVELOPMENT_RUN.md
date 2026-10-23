@@ -17,4 +17,4 @@ The next analysis should examine why DoS and Gear scores overlap benign scores, 
 
 ## Subsequent work
 
-The [30-epoch dense baseline](BASELINE_30_EPOCH.md) is now complete for seeds 42, 43, and 44, with full run provenance and a strict repeated-seed summary. DoS and Gear remain largely undetected. This page preserves the earlier ten-epoch development result; it is not part of the new three-seed summary. The four GRU configurations and independent ROAD study remain outstanding.
+The [30-epoch dense baseline](BASELINE_30_EPOCH.md), [sequence GRU configuration](SEQUENCE_FIRST_RUN.md), and [ID-only GRU configuration](ID_RESULTS.md) are complete for seeds 42, 43, and 44. Sequence has major DoS and Gear gaps; ID-only has higher recall alongside a larger false-alert burden. This page preserves the earlier ten-epoch development result; it is not part of those three-seed summaries. The timing and combined GRU configurations are complete for three seeds each; see [timing results](TIMING_RESULTS.md) and [combined results](COMBINED_RESULTS.md). Independent ROAD work and longer benign drives remain.

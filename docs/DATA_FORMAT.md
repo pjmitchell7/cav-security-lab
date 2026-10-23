@@ -6,7 +6,7 @@ I keep dataset selection and label provenance in a JSON manifest. Preparation re
 
 A manifest needs a nonempty `dataset` name and a nonempty `captures` list. Each capture has a unique filename-safe `id` (`A–Z`, `a–z`, digits, `_`, `-`), a source `path`, a `format`, and a `role`. I also specify `family` explicitly; the reader otherwise uses `normal`.
 
-Paths are resolved relative to the manifest. Roles are `benign` or `attack`. Preparation rejects duplicate resolved source paths and identical file content within a manifest. This detects exact duplicate inputs; it cannot prove that distinct files contain no overlapping capture excerpts. That requires reviewing dataset provenance.
+Paths are resolved relative to the manifest. Roles are `benign`, `attack`, or `mixed`. Mixed captures are restricted to explicitly assigned train/calibration splits and require `exclude_attack_windows: true`; their positive windows are removed and preprocessing is fitted only on their benign frames. Preparation rejects duplicate resolved source paths and identical file content within a manifest. This detects exact duplicate inputs; it cannot prove that distinct files contain no overlapping capture excerpts. That requires reviewing dataset provenance.
 
 The [Car Hacking manifest](../examples/car_hacking_manifest.json) assigns separate families to DoS, Fuzzy, Gear, and RPM. A family identifies the recording group for reporting; it is not an input feature or learned attack classification label.
 
@@ -14,7 +14,8 @@ The [Car Hacking manifest](../examples/car_hacking_manifest.json) assigns separa
 | --- | --- | --- |
 | `hcrl` | Timestamp, hexadecimal CAN ID, DLC, payload bytes, optional final T/R flag | Attack-role captures require T/R on every row. Benign captures may omit it; any T-labeled row in a benign capture is rejected. |
 | `canonical` | Header-based CSV with `timestamp,can_id,dlc,data0,...,data7,label` | `T`, `1`, `TRUE`, `ATTACK` mean attack. `R`, `0`, `FALSE`, `NORMAL` mean benign. Values are case-insensitive; every row requires an explicit label. |
-| `candump` | Classic `(timestamp) interface ID#PAYLOAD` lines | Inclusive manifest `attack_intervals` supply labels. Attack-role candump files require nonempty verified intervals. |
+| `can_train_test` | `timestamp,arbitration_id,data_field,attack`; DLC is derived from the hex payload length | CAN IDs and payload are hexadecimal. Labels must be `0` or `1`. This source format requires a manifest-declared timestamp reorder window no larger than 10 ms; preparation uses a stable bounded event-time buffer and records the observed reorder counts and maximum lateness. |
+| `candump` | Classic `(timestamp) interface ID#PAYLOAD` lines | Inclusive manifest `attack_intervals` supply labels. An optional `attack_patterns` list further requires a matching CAN ID and eight-byte hex/`XX` payload mask. Attack-role candump files require nonempty verified intervals. |
 
 HCRL payload fields may contain exactly DLC bytes or eight padded bytes. The reader validates supplied bytes, retains the first DLC bytes, and zero-pads the stored representation to eight bytes. A header beginning with `timestamp` is permitted.
 
@@ -22,17 +23,17 @@ Canonical CSV requires the `timestamp`, `can_id`, `dlc`, and `label` headers. Ev
 
 CAN IDs and payload bytes are hexadecimal. A decimal-looking ID such as `123` means `0x123`. IDs must fit `0x000` through `0x1FFFFFFF`; bytes must fit `00` through `FF`. DLC is restricted to `0..8`, so this is classical CAN, not CAN FD. The candump reader accepts the data-frame form above and rejects unsupported lines that require separate conversion.
 
-Timestamps must be finite seconds on the source clock and nondecreasing within each retained capture. Equal timestamps are allowed. Preparation rejects backward timestamps, malformed labels, benign captures containing attack labels, and attack captures without any retained attack label.
+Timestamps must be finite seconds on the source clock and nondecreasing within each retained capture after any explicitly declared format-specific ordering step. Equal timestamps are allowed. Other formats preserve source order and reject backward timestamps. `can_train_test` uses a bounded, stable timestamp ordering step because a small number of injected-frame records are slightly out of order; it rejects any row that arrives more than the declared buffer behind the greatest timestamp seen so far. Preparation rejects malformed labels, benign captures containing attack labels, and attack captures without any retained attack label. Mixed captures are allowed only in train/calibration, and must include some benign frames.
 
 ## Intervals and cutoffs
 
-For candump, `attack_intervals` contains `[start_timestamp, end_timestamp]` pairs on the same clock as the file. Endpoints are inclusive and finite, with end not before start. Intervals label every frame within their bounds; they are only as specific as the ground truth supplied. ROAD intervals need to be derived and checked against ROAD metadata before being used as injection labels.
+For candump, `attack_intervals` contains `[start_timestamp, end_timestamp]` pairs. `interval_timebase` defaults to `source`, meaning the same timestamp clock as the file; `capture_elapsed` measures from that capture's first timestamp. Endpoints are inclusive and finite, with end not before start. Without `attack_patterns`, intervals label every frame within their bounds, as in existing manifests. With patterns, a frame is positive only if it is in an interval and matches at least one pattern. Each pattern has `id` (hex CAN ID or `*`) and `data` (exactly eight pairs, each a hex byte or `XX` wildcard). A fixed-byte comparison beyond the frame's DLC does not match. ROAD interval and pattern labels were checked against the supplied capture metadata before preparation.
 
-`end_time_s` is an optional inclusive cutoff. The reader stops when a timestamp exceeds it. I choose cutoffs from documented recording behavior and preserve the manifest with the study. Car Hacking cutoffs and their reasoning are in [CAPTURE_AUDIT.md](CAPTURE_AUDIT.md). Raw-source hashes cover the entire original file; prepared segment ranges describe retained data.
+`end_time_s` is an optional inclusive cutoff. Readers that preserve source order stop at the first timestamp beyond it. The bounded-reorder `can_train_test` reader processes the full source and applies the cutoff after ordering, so a later row within the allowed backstep bound is not accidentally omitted. I choose cutoffs from documented recording behavior and preserve the manifest with the study. Car Hacking cutoffs and their reasoning are in [CAPTURE_AUDIT.md](CAPTURE_AUDIT.md). Raw-source hashes cover the entire original file; prepared segment ranges describe retained data.
 
 ## Split before windowing
 
-Each benign capture is divided by frame count into contiguous ranges: first 60% training, next 20% calibration, final 20% test. Integer boundaries are `int(count * 0.6)` and `int(count * 0.8)`. Every attack capture goes entirely to test. At least one benign capture is required, and every resulting segment must contain at least 64 frames.
+By default, each benign capture is divided by frame count into contiguous ranges: first 60% training, next 20% calibration, final 20% test. Integer boundaries are `int(count * 0.6)` and `int(count * 0.8)`. A benign capture may instead specify `split` as `train`, `cal`, or `test`; then the whole capture stays in that split. Every attack capture goes entirely to test. Mixed captures require an explicit `train` or `cal` split and `exclude_attack_windows: true`; `WindowDataset` retains only windows with no positive frame. The scaler and ID vocabulary use only frames labeled benign in mixed training captures, and timing history resets after positive frames in mixed train/cal captures. At least one benign or mixed training capture is required, and every resulting segment must contain at least 64 frames.
 
 Window length is 64 frames and hop is 32. Windows stay within a segment; incomplete tails are omitted. A segment with `N` frames yields `(N - 64) // 32 + 1` windows. A positive window contains at least one attack-labeled frame. Overlapping windows and adjacent chronological splits remain statistically related; preventing overlap across boundaries does not create independent drives.
 
@@ -40,7 +41,14 @@ Car Hacking and ROAD get separate preparation outputs and model runs. Their voca
 
 ## Prepared artifacts
 
-Preparation requires a new or empty output directory and does not overwrite existing evidence.
+Preparation requires a new or empty output directory and does not overwrite existing evidence. The ROAD preparation script verifies the downloaded archive checksums, extracts a fixed whitelist of raw captures and documentation, then creates the checked-in manifest:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\prepare_road_dataset.py
+.\.venv\Scripts\python.exe -m cavlab.can_experiment prepare --manifest examples\road_manifest.json --out data\processed\road-capture-v1
+```
+
+The raw archive and extracted data stay under ignored `data/raw/` paths.
 
 | File | Contents |
 | --- | --- |

@@ -42,7 +42,9 @@ def _source_hashes():
     parent = Path(__file__).parent
     return {name: _digest((parent / name).read_bytes())
             for name in ("can_models.py", "can_data.py", "can_diagnostics.py",
-                         "can_bundle.py", "can_monitor.py", "can_replay.py")}
+                         "can_bundle.py", "can_monitor.py", "can_replay.py",
+                         "can_windowing.py", "can_supervision.py", "can_worker.py",
+                         "can_peer.py", "can_supervised_replay.py")}
 
 
 def _calibration(config, calibration):
@@ -90,7 +92,8 @@ def export_bundle(run_dir, data_dir, output):
     if source_hashes["can_models.py"] != config["source_files_sha256"]["can_models.py"]:
         raise ValueError("Model implementation differs from the recorded training source")
     manifest = {
-        "schema_version": 1, "purpose": "passive_recorded_traffic_research",
+        "schema_version": 2, "purpose": "passive_recorded_traffic_research",
+        "acceptance_required": True,
         "variant": config["variant"], "threshold": threshold,
         "decision": "score > threshold", "window_frames": 64, "hop_frames": 32,
         "feature_order": FEATURE_NAMES, "runtime_source_sha256": source_hashes,
@@ -114,14 +117,17 @@ def export_bundle(run_dir, data_dir, output):
 class BundleScorer:
     """CPU scorer over label-free observations whose timing history is maintained upstream."""
 
-    def __init__(self, directory, threads=2):
+    def __init__(self, directory, threads=2, *, allow_provisional=False):
         directory = Path(directory).resolve()
         if type(threads) is not int or threads < 1:
             raise ValueError("CPU thread count must be a positive integer")
         manifest_bytes = (directory / "manifest.json").read_bytes()
         self.manifest_sha256 = _digest(manifest_bytes)
         manifest = _json(manifest_bytes)
-        if (manifest.get("schema_version") != 1 or manifest.get("window_frames") != 64
+        if type(allow_provisional) is not bool:
+            raise ValueError("allow_provisional must be boolean")
+        if (type(manifest.get("schema_version")) is not int or manifest["schema_version"] != 2
+                or manifest.get("window_frames") != 64
                 or manifest.get("hop_frames") != 32 or manifest.get("feature_order") != FEATURE_NAMES
                 or manifest.get("decision") != "score > threshold"
                 or not isinstance(manifest.get("files_sha256"), dict)
@@ -129,6 +135,23 @@ class BundleScorer:
             raise ValueError("Unsupported or incomplete bundle manifest")
         if manifest.get("runtime_source_sha256") != _source_hashes():
             raise ValueError("Runtime implementation changed; review and export a new bundle")
+        if manifest["schema_version"] == 2:
+            if manifest.get("acceptance_required") is not True:
+                raise ValueError("Current bundles require explicit parity acceptance")
+            if not allow_provisional:
+                acceptance = _json((directory / "acceptance.json").read_bytes())
+                if (acceptance.get("accepted") is not True
+                        or acceptance.get("manifest_sha256") != self.manifest_sha256
+                        or acceptance.get("historical_parity") is not True
+                        or not isinstance(acceptance.get("parity_report_sha256"), str)
+                        or len(acceptance["parity_report_sha256"]) != 64):
+                    raise ValueError("Bundle parity acceptance is missing or inconsistent")
+                report_bytes = (directory / "parity_report.json").read_bytes()
+                report = _json(report_bytes)
+                if (_digest(report_bytes) != acceptance["parity_report_sha256"]
+                        or report.get("passed") is not True
+                        or report.get("candidate_manifest_sha256") != self.manifest_sha256):
+                    raise ValueError("Bundle parity report changed or did not pass")
         contents = {}
         for name in sorted(BUNDLE_FILES):
             path = directory / name

@@ -1,0 +1,75 @@
+{
+  "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\001-decoded-causal-context\\evaluation-v5\\RESULTS.json",
+  "sha256": "817cb68ca3f32276a41191ad27f7d066fb6cb4f246779abfa442a31edcc5ac4c",
+  "summary_percent": {
+    "Original baseline": {
+      "Family macro recall": {
+        "mean": 35.10725192850277,
+        "minimum": 35.10725192850277,
+        "maximum": 35.10725192850277
+      },
+      "Positive-class F1": {
+        "mean": 20.414326719081494,
+        "minimum": 20.414326719081494,
+        "maximum": 20.414326719081494
+      },
+      "Clean exposure in alarm": {
+        "mean": 16.942203590092024,
+        "minimum": 16.942203590092024,
+        "maximum": 16.942203590092024
+      }
+    },
+    "Raw-bit context": {
+      "Family macro recall": {
+        "mean": 50.953250341329095,
+        "minimum": 50.94259901257584,
+        "maximum": 50.95857600570572
+      },
+      "Positive-class F1": {
+        "mean": 7.868129893249879,
+        "minimum": 7.81632778908304,
+        "maximum": 7.934381656897292
+      },
+      "Clean exposure in alarm": {
+        "mean": 93.05466976992766,
+        "minimum": 92.6129053244828,
+        "maximum": 93.38744783190766
+      }
+    },
+    "Signal own history": {
+      "Family macro recall": {
+        "mean": 51.45490751715463,
+        "minimum": 51.3903080339505,
+        "maximum": 51.5841064835629
+      },
+      "Positive-class F1": {
+        "mean": 10.282188945862435,
+        "minimum": 10.171751461292857,
+        "maximum": 10.344840224151643
+      },
+      "Clean exposure in alarm": {
+        "mean": 77.6311359546399,
+        "minimum": 77.27993493763911,
+        "maximum": 78.29162219330271
+      }
+    },
+    "Signal + context": {
+      "Family macro recall": {
+        "mean": 51.58854453721009,
+        "minimum": 51.5841064835629,
+        "maximum": 51.597420644504474
+      },
+      "Positive-class F1": {
+        "mean": 9.268192426325237,
+        "minimum": 8.533510686538287,
+        "maximum": 9.825398924140043
+      },
+      "Clean exposure in alarm": {
+        "mean": 82.67333511072292,
+        "minimum": 79.5468327434633,
+        "maximum": 86.93344089441025
+      }
+    }
+  },
+  "new_experiment_results_included": false
+}

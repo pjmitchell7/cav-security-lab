@@ -1,56 +1,11 @@
 """Label-free, bounded Classic CAN ingress and observational anomaly monitoring."""
 
-from collections import deque
 from dataclasses import dataclass
 import math
 import time
 from typing import Callable
 
-
-@dataclass(frozen=True)
-class Frame:
-    timestamp_s: float
-    can_id: int
-    dlc: int
-    payload: tuple[int, ...] | bytes
-
-
-@dataclass(frozen=True)
-class ObservedFrame(Frame):
-    """Accepted frame with timing derived before overlapping window assembly."""
-
-    dt_bus: float
-    dt_id: float
-
-
-@dataclass(frozen=True)
-class MonitorConfig:
-    threshold: float
-    max_gap_s: float
-    stale_after_s: float
-    max_score_latency_s: float
-    window_size: int = 64
-    hop_size: int = 32
-    max_id_history: int = 4096
-    known_ids: frozenset[int] | None = None
-
-    def __post_init__(self):
-        for name in ("threshold", "max_gap_s", "stale_after_s", "max_score_latency_s"):
-            value = getattr(self, name)
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                raise ValueError(f"{name} must be numeric")
-            if not math.isfinite(value) or value < 0 or (name != "threshold" and value == 0):
-                raise ValueError(f"{name} must be finite and {'nonnegative' if name == 'threshold' else 'positive'}")
-        for name, maximum in (("window_size", 64), ("hop_size", self.window_size), ("max_id_history", 4096)):
-            value = getattr(self, name)
-            if type(value) is not int or not 1 <= value <= maximum:
-                raise ValueError(f"{name} must be an integer in 1..{maximum}")
-        if self.known_ids is not None:
-            if not isinstance(self.known_ids, (set, frozenset)) or len(self.known_ids) > self.max_id_history:
-                raise ValueError("known_ids must be a finite set bounded by max_id_history")
-            if any(type(value) is not int or not 0 <= value <= 0x1FFFFFFF for value in self.known_ids):
-                raise ValueError("known_ids contains an invalid CAN ID")
-            object.__setattr__(self, "known_ids", frozenset(self.known_ids))
+from .can_windowing import Frame, MonitorConfig, ObservedFrame, WindowAssembler
 
 
 @dataclass(frozen=True)
@@ -85,15 +40,11 @@ class CANMonitor:
         if not callable(scorer) or not callable(clock):
             raise TypeError("scorer and clock must be callable")
         self.config, self._scorer, self._clock = config, scorer, clock
-        self._window: deque[ObservedFrame] = deque(maxlen=config.window_size)
-        self._id_times: dict[int, float] = {}
-        self._last_source: float | None = None
+        self._assembler = WindowAssembler(config)
         self._last_ingress: float | None = None
         self._last_clock: float | None = None
         self._created_monotonic = self._now()
         self._last_event: MonitorEvent | None = None
-        self._since_score = 0
-        self._has_scored = False
         self._sequence = 0
         self._silence_reset = False
         self._counts = dict(ingress=0, accepted=0, invalid=0, scored=0,
@@ -111,29 +62,25 @@ class CANMonitor:
         return value
 
     def _reset(self):
-        self._window.clear()
-        self._id_times.clear()
-        self._last_source = None
-        self._since_score = 0
-        self._has_scored = False
-        self._counts["resets"] += 1
+        self._assembler.reset()
+        self._sync_assembly_counts()
+
+    @property
+    def _window(self) -> tuple[ObservedFrame, ...]:
+        return self._assembler.window
+
+    @property
+    def _last_source(self) -> float | None:
+        return self._assembler.last_source
+
+    def _sync_assembly_counts(self):
+        counts = self._assembler.counts
+        for name in ("ingress", "accepted", "invalid", "resets", "gaps", "history_exhaustions"):
+            self._counts[name] = counts[name]
 
     @staticmethod
     def _validate(frame: Frame) -> Frame:
-        if not isinstance(frame, Frame):
-            raise ValueError("input_is_not_a_frame")
-        timestamp = frame.timestamp_s
-        if isinstance(timestamp, bool) or not isinstance(timestamp, (int, float)) or not math.isfinite(timestamp):
-            raise ValueError("invalid_timestamp")
-        if type(frame.can_id) is not int or not 0 <= frame.can_id <= 0x1FFFFFFF:
-            raise ValueError("invalid_can_id")
-        if type(frame.dlc) is not int or not 0 <= frame.dlc <= 8:
-            raise ValueError("invalid_classic_can_dlc")
-        if not isinstance(frame.payload, (bytes, bytearray, tuple, list)) or len(frame.payload) != frame.dlc:
-            raise ValueError("payload_length_does_not_match_dlc")
-        if any(type(value) is not int or not 0 <= value <= 255 for value in frame.payload):
-            raise ValueError("invalid_payload_byte")
-        return Frame(float(timestamp), frame.can_id, frame.dlc, tuple(frame.payload))
+        return WindowAssembler.validate(frame)
 
     def _emit(self, status: str, reason: str, start: float, *, score=None,
               alarm=None, scoring_latency=None, source_timestamp=None, end=None) -> MonitorEvent:
@@ -165,14 +112,9 @@ class CANMonitor:
             boundary = "ingress_silence_reset"
         self._last_ingress = start
         self._silence_reset = False
-        self._counts["ingress"] += 1
-        try:
-            frame = self._validate(frame)
-            if self._last_source is not None and frame.timestamp_s < self._last_source:
-                raise ValueError("backward_source_timestamp")
-        except (TypeError, ValueError, OverflowError) as exc:
-            self._counts["invalid"] += 1
-            self._reset()
+        result = self._assembler.ingest(frame, self._counts["ingress"])
+        self._sync_assembly_counts()
+        if not result.accepted:
             timestamp = getattr(frame, "timestamp_s", None)
             if type(timestamp) not in (int, float):
                 timestamp = None
@@ -181,44 +123,19 @@ class CANMonitor:
                     timestamp = float(timestamp) if math.isfinite(timestamp) else None
                 except OverflowError:
                     timestamp = None
-            return self._emit("degraded", str(exc), start, source_timestamp=timestamp)
+            return self._emit("degraded", result.reason, start, source_timestamp=timestamp)
 
-        if self._last_source is not None and frame.timestamp_s - self._last_source > self.config.max_gap_s:
-            self._counts["gaps"] += 1
-            self._reset()
-            boundary = "source_gap_reset"
-        if frame.can_id not in self._id_times and len(self._id_times) >= self.config.max_id_history:
-            self._counts["history_exhaustions"] += 1
-            self._reset()
-            boundary = "timing_history_capacity_reset"
-        observed = ObservedFrame(
-            frame.timestamp_s, frame.can_id, frame.dlc, frame.payload,
-            0.0 if self._last_source is None else frame.timestamp_s - self._last_source,
-            frame.timestamp_s - self._id_times.get(frame.can_id, frame.timestamp_s))
-        if not math.isfinite(observed.dt_bus) or not math.isfinite(observed.dt_id):
-            self._counts["invalid"] += 1
-            self._reset()
-            return self._emit("degraded", "timing_difference_overflow", start,
-                              source_timestamp=frame.timestamp_s)
-        self._last_source = frame.timestamp_s
-        self._id_times[frame.can_id] = frame.timestamp_s
-        self._window.append(observed)
-        self._counts["accepted"] += 1
-        self._since_score += 1
+        if result.reset:
+            boundary = result.reason
         if boundary:
             return self._emit("degraded", boundary, start)
-        if len(self._window) < self.config.window_size:
-            return self._emit("warmup", "collecting_window", start)
-        if self._has_scored and self._since_score < self.config.hop_size:
-            return self._emit("warmup", "awaiting_scoring_hop", start)
-
-        self._since_score = 0
-        self._has_scored = True
+        if result.window is None:
+            return self._emit("warmup", result.reason, start)
         scoring_start = self._now()
         score = None
         error = None
         try:
-            raw_score = self._scorer(tuple(self._window))
+            raw_score = self._scorer(result.window)
             if isinstance(raw_score, (bool, str, bytes)):
                 raise ValueError("score must be numeric")
             score = float(raw_score)

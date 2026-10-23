@@ -2,7 +2,7 @@
 
 I completed the dense reference model at 30 epochs with seeds 42, 43, and 44 on September 22, 2026, local time. Each run reached `completed` status. The strict repeated-seed summary accepted their matching data, source, protocol, and training configurations.
 
-The main finding is consistent across the three seeds: Fuzzy window recall is high, RPM recall is partial, and almost all DoS and Gear attack windows remain undetected. This completes the dense reference portion of the planned comparison. The four GRU configurations and independent ROAD preparation and evaluation remain outstanding.
+The main finding is consistent across the three seeds: Fuzzy window recall is high, RPM recall is partial, and almost all DoS and Gear attack windows remain undetected. This completed the dense reference portion of the planned comparison. As of this baseline record on September 22, 2026, the four GRU configurations and independent ROAD preparation and evaluation remained outstanding; see the [current project summary](../README.md) for later progress.
 
 ## Recorded setup
 

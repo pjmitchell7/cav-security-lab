@@ -263,20 +263,22 @@ class DirectSessionTests(unittest.TestCase):
             self.session.submit(Guidance("speed", 20))
         self.assertEqual(self.actor.autopilot[-1], (False, 8000))
 
-    def test_target_switch_discards_old_sensor_generation_and_identity(self):
+    def test_target_switch_keeps_pre_switch_contact_and_excludes_late_old_sensor(self):
         old_sensor = self.session.collision_sensor
         self.session.start_direct(100, follow_road=False)
         self.contact(sensor=old_sensor)
         self.session.select(2)
         self.contact(sensor=old_sensor)
         self.session._drain_collisions()
-        self.assertEqual(self.events("collision"), [])
+        collisions = self.events("collision")
+        self.assertEqual([event["actor_id"] for event in collisions], [1])
         self.assertIsNone(self.session.crash_summary)
+        self.assertEqual(len(self.events("collision_contact_excluded")), 1)
         self.assertTrue(old_sensor.stopped and old_sensor.destroyed)
         self.assertEqual(self.actor.autopilot[-1], (True, 8000))
         self.contact(actor=self.world.actors[2], other=self.world.actors[3])
         self.session._drain_collisions()
-        event = self.events("collision")[0]
+        event = self.events("collision")[-1]
         self.assertEqual(event["actor_id"], 2)
         self.assertEqual(event["other_actor_id"], 3)
         self.assertEqual(event["impact_impulse"], 5)
@@ -467,6 +469,12 @@ class DirectSessionTests(unittest.TestCase):
             def lift(self):
                 pass
 
+        class Banner:
+            shows = 0
+
+            def grid(self):
+                self.shows += 1
+
         panel.session = self.session
         panel.busy = False
         panel.closing = False
@@ -475,7 +483,7 @@ class DirectSessionTests(unittest.TestCase):
         panel.direct_status_var = Value()
         panel.impact_var = Value()
         panel.impact_detail_var = Value()
-        panel.impact_banner = SimpleNamespace(grid=lambda: None)
+        panel.impact_banner = Banner()
         panel.impact_window = Window()
         panel.seen_impacts = set()
         panel.last_impact_event = None
@@ -566,16 +574,16 @@ class DirectSessionTests(unittest.TestCase):
         self.assertEqual(self.session.direct.target_kmh, 30)
         self.assertEqual(self.session.held_vehicles, {})
 
-    def test_gui_collision_notice_deduplicates_same_event(self):
+    def test_gui_collision_banner_deduplicates_same_event(self):
         panel = self.make_panel()
         self.session.start_direct(100, follow_road=False)
         self.contact()
         self.session._drain_collisions()
         panel._show_impact(self.session.crash_summary)
         panel._show_impact(dict(self.session.crash_summary))
-        self.assertEqual(panel.impact_window.shows, 1)
-        self.assertIn("IMPACT PAUSED", panel.impact_var.get())
-        self.assertIn("Actor 1 contacted 2", panel.impact_detail_var.get())
+        self.assertEqual(panel.impact_banner.shows, 1)
+        self.assertIn("FROZEN AFTER IMPACT", panel.impact_var.get())
+        self.assertIn("Actor 1 contacted 2", panel.impact_var.get())
 
     def test_gui_delayed_notice_does_not_claim_resumed_actor_is_held(self):
         panel = self.make_panel()

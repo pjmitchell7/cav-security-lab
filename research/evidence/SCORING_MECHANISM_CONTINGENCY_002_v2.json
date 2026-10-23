@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "date": "2026-10-23",
+  "status": "Prospective analytical contingency only;002 unchanged and no next experiment selected",
+  "sources_inspected": [
+    "work/autonomous_detector/scoring_002.py:shared_ratio,b_caps,calibration",
+    "work/autonomous_detector/network_002.py:native_field_log_mass,shared_uniform_ratio,bounded4tanh logits",
+    "resource_qualification/CONDITIONAL_RATIO_SUPPORT_DECISION_002.json",
+    "https://arxiv.org/html/1906.02845v1",
+    "https://arxiv.org/html/2209.09923v1"
+  ],
+  "exact_current_scope": "Effective002 uses TOTAL-nat positive conditional-versus-marginal log-mass contrast with identical0.05uniform mixture on each native field, fit median/MAD normalization and window maximum. The initial starting brief's division by width is superseded by accepted effective method; no recommendation here changes that method.",
+  "mathematical_decision": "Finite Jeffreys/bounded conditional logits already define positive proper discrete masses without a uniform mixture, but this does not imply the conditional predictor can express a required relationship. Outcome-specific base-plus/minus4 reachability must be checked BEFORE proposing a score-only branch. Removing the mixture can restore rare-observed-state evidence while doing almost nothing for a marginally common wrong state whose rare legitimate alternative cannot overcome the base odds. Both score policy and predictor parameterization are hypotheses until actual frozen pretest evidence.",
+  "own_algebra_not_a_paper_result": {
+    "definitions": "For observed native configuration s of widthw let p=Pm(s),q=Pc(s|context),u=.05*2^-w,a=.95. Signed mixture contrast R=log(ap+u)-log(aq+u).",
+    "absolute_attenuation_bound": "For fixedp and anyq>=0, R<=log(1+ap/u). Thus if ap/u is tiny the maximum positive evidence is tiny regardless of model ability; q cannot rescue it. If both learned contributions are<=delta*u, abs(R)<=log(1+delta).",
+    "rare_binary_bound": "Forw=1,u=.025: R<=log(1+38p). This is a binary-state-specific bound, not the width-only global cap. Bounded conditional logits can make the attainable bound still smaller.",
+    "invented_scalar_example": "Atp=.0001 andq=sigmoid(logit(p)-4), rawlog(p/q) is approximately3.9999nats, while mixture contrast is approximately.003724nats and its q>=0 upper bound is approximately.003793nats. These are invented scalars, not ROAD/model measurements. With the fixed.1nat scale floor and zero center, the mixture upper bound is only.03793 standardized units.",
+    "raw_boundedness": "For each bit, moving its base logit by at most4 changes its observed log mass by at most4nats. Therefore raw positive field contrast is<=4w. The unmixed score is finite and analytically bounded; no new epsilon is needed to make it finite. Existing positive masses must remain computed in log space.",
+    "qualification_caveat": "A field passing aggregate variation qualification need not give each binary state substantial marginal support. Conversely a particular rare binary cap does not prove every binary task or all attacks are inaccessible. Actual pretest cap/cutoff receipts must decide mechanism feasibility.",
+    "outcome_specific_exact_binary_caps": "For observed outcome with marginal probabilityp in(0,1), max corrective logit shift against that observed outcome is-4, so qmin=sigmoid(logit(p)-4). Exact attainable unmixed positive cap log(p/qmin)=log(p+(1-p)*exp(4)); exact mixed cap log((.95*p+.025)/(.95*qmin+.025)). The coarse4nat bound is tight only as the observed outcome becomes rare; it is not an outcome-independent attainable score.",
+    "common_outcome_capacity_condition": "To make a marginally common observed outcome probability<=alpha, the model needs logit(p)-4<=logit(alpha). Foralpha=.5 this requires p<=sigmoid(4) approximately.982014. Whenp=.9999, the model cannot even express that this common observed state is less likely than its rare alternative, regardless of attention capacity or training success.",
+    "invented_binary_examples": [
+      {
+        "name": "rare_observed_state",
+        "pm": 0.0001,
+        "minimum_pc_under_base_minus4": 1.8317437082886169e-06,
+        "exact_unmixed_positive_cap": 3.999901826745053,
+        "exact_mixed_positive_cap": 0.0037231944001847594,
+        "coarse_prior_only_upper_bound": 0.003792798238696237,
+        "unmixed_excess_cap_if_center0_scale_point1": 39.99901826745052,
+        "mixed_excess_cap_if_center0_scale_point1": 0.037231944001847594
+      },
+      {
+        "name": "common_observed_state",
+        "pm": 0.9999,
+        "minimum_pc_under_base_minus4": 0.9945692925837744,
+        "exact_unmixed_positive_cap": 0.005345502314344674,
+        "exact_mixed_positive_cap": 0.005208067213017045,
+        "coarse_prior_only_upper_bound": 3.6634642054850253,
+        "unmixed_excess_cap_if_center0_scale_point1": 0.05345502314344674,
+        "mixed_excess_cap_if_center0_scale_point1": 0.05208067213017045
+      }
+    ],
+    "example_interpretation": "Invented scalar examples only, no ROAD masses or predictor outputs: rare observed outcome loses almost all of its approximately4nat reachable raw contrast to the shared prior. Common observed outcome cannot generate more than approximately.00535nat even WITHOUT that prior; shared-mixture removal adds little. Hypothetical center0/scale.1 values illustrate accessibility, not actual fitted normalizers/cutoffs."
+  },
+  "primary_source_interpretation": [
+    {
+      "url": "https://arxiv.org/html/1906.02845v1",
+      "claim": "Ren etal motivate likelihood contrast to reduce confounding background effects, using a separately trained perturbed-background model.",
+      "limit": "This is not evidence for our shared uniform mixture, its removal, CAN detection gains or a calibrated attack probability. A ratio's usefulness depends on its learned reference."
+    },
+    {
+      "url": "https://arxiv.org/html/2209.09923v1",
+      "claim": "CAD studies conditional/task-versus-population likelihood ratios and choice of population base.",
+      "limit": "Its task-mixture support rationale does not require our additional uniform contamination mixture. It does not establish CAN null calibration or safe generalization to unseen driving contexts."
+    }
+  ],
+  "prospective_if_then": [
+    {
+      "if": "Accepted002 binary attainable-score screen passes, and no actual cap failure is established",
+      "then": "Run all frozen32test captures and all seeds as planned. Do not remove the mixture because a different score sounds stronger. Use audited channel/family/clean evidence for any subsequent strategy decision."
+    },
+    {
+      "if": "Accepted002 pretest screen fails because exact mixture attenuation makes a qualified binary task unable to cross its strict frozen cutoff",
+      "then": "Preserve failed gate and do not open test arrays. Require outcome-specific functional reachability under the ACTUAL base-plus/minus4 parameterization, alongside exact mixed/unmixed caps under the SAME fixed reference normalization and cutoff accounting. A loose4nat or fieldwidth cap cannot establish functional reachability. Diagnose capacity versus prior attenuation versus global normalization/multiplicity/ties/support risk before choosing any revision."
+    },
+    {
+      "if": "Accepted pretest evidence plus fixed parameterization-respecting dependency fixtures show that the required outcome is functionally reachable, unmixed evidence remains accessible, and only the identical-weight shared prior makes its strict threshold unreachable.",
+      "then": "A separate prospective no-extra-uniform-mixture scoring branch is justified for independent review. Reuse frozen proper conditional/marginal weights to isolate that single score-policy change. Freeze the complete score/reference/calibration/uncertainty contract before further evaluation; no epsilon alternatives, field-ID exceptions, threshold search or sequential accumulation in the same repair. It is a developmental comparison, not independent confirmation."
+    },
+    {
+      "if": "Conditional output fails dependency controls, or legal-state/domain shift drives ordinary false contradictions, or required support risk makes the cutoff nonfinite",
+      "then": "Removing the mixture is not a supported cure. Repair the demonstrated predictor/support/operating-domain mechanism. Do not relabel undefined relationships as healthy or suppress mandatoryA warnings."
+    },
+    {
+      "if": "For a required observed outcome, the most favorable allowed base-plus/minus4 logits cannot express the legitimate conditional relationship or give useful unmixed contrast.",
+      "then": "Do not select prior removal as a cure. Investigate the conditional parameterization/training objective as a distinct mechanism-level decision, preserving scored evidence and prior attempts. A sufficiently expressive network behind an insufficient correction bound cannot solve this case by additional epochs. Do not choose a replacement architecture or widen the bound automatically from test outcomes; actual pretest evidence and a new independently reviewed fixed design are required."
+    }
+  ],
+  "independent_mechanism_evidence_required": {
+    "no_actual_data_work_now": true,
+    "fixtures": "Freeze finite known-dependency synthetic nulls with both rare and common observed outcomes, legitimate rare alternatives, common/rare legal modes and paired contradictory outcomes at matched marginal frequencies. Generate conditional masses through the EXACT current Jeffreys-base-plus/minus4 model restriction, not an arbitrary oraclePc. Separately include an explicitly labeled unconstrained oracle only to show what information exists versus what current parameterization can express; never treat oracle ability as implemented capacity. Include independence and unseen-context uncertainty controls. All scalars invented, not selected to mimic a ROAD target.",
+    "tests": "Pc=Pm gives exactzero contrast; matched units/masses; native widths and aliases; finite positivity with extreme valid logits; analytic mixture upper bounds and4wraw bounds; positive evidence on familiar contradiction; rare but conditionally ordinary state not miscalled solely for rarity; held-out legitimate context confidence failure retained as uncertainty, never proof of health.",
+    "practical_go_no_go": "A score-policy branch is justified only by isolated prior attenuation with a reachable functioning predictor. A predictor-capacity failure instead warrants a separately frozen parameterization/training mechanism review; normalization/cutoff failure warrants its own causal explanation. Do not bundle these mechanisms or sweep parameters until a desired cap passes. Full clean false-alert accounting and goal populations remain mandatory for any later evaluated revision.",
+    "pre_score_branch_gate": "For each relevant binary outcome separately report base marginal, attainable conditional probability interval, raw/mixed score intervals, normalization and strict cutoff feasibility. Require functional reachability before attributing failure solely to prior attenuation. A common-outcome capacity failure falsifies the score-only explanation even when the rare-outcome prior effect is genuine."
+  },
+  "sequential_evidence_separate_question": {
+    "observation": "Positive clipping followed by maximum discards negative compatibility evidence and does not accumulate repeated modest contradictions. That is a distinct temporal decision mechanism, not a reason to silently add CUSUM to a mixture repair.",
+    "exact_null_algebra": "If the true next target conditional law is exactlyf_t given all prior information and current permitted context, andg_t is a proper predictable alternative on the same domain, E_f[g_t(Y_t)/f_t(Y_t)|history,context]=1. Products then form a null martingale and cumulative signedlog(g/f) has expected increment minusKL(f||g). These identities are NOT automatically valid with independently fitted approximate Bernoulli-product models, overlapping windows or adaptive attack-contaminated context.",
+    "risks": "Our field products can miss within-field dependence, conditioning contexts can be attacked, and calibrating on dyno does not validate road nulls. Mean-zero correction, positive clipping, reset/restart rules, maxima over tasks and optional stopping all change false-alert behavior. Online updates may learn poisoned traffic; fixed weights do not prevent context poisoning. Do not call arbitrary accumulated ratios e-values or invoke anytime false-alert guarantees.",
+    "defer_until": "Only after pointwise evidence is structurally accessible and supported benign-domain behavior is credible should a separately frozen temporal test ask whether sustained signed evidence separates attacks from legal transitions. No sequential branch is selected here."
+  },
+  "resource_and_scope": "Metadata/source/text review only; no actualROAD arrays, logits, models, fitting, inference, thresholding or datasets accessed. No public data acquisition. Current002 training/evaluation invariants and70percent full-population goal remain unchanged. This prospective note adds no extra gate beyond already accepted002 pretest requirements.",
+  "supersedes_for_future_decisions": {
+    "file": "SCORING_MECHANISM_CONTINGENCY_002.json",
+    "sha256": "4ce16cb4370bdd6a9f2206f789d559a6702dcbd83a9800051b9385ec8c51947a",
+    "reason": "Distinguish outcome-specific bounded predictor capacity from uniform-prior score attenuation; v1 preserved unchanged."
+  },
+  "best_next_question": "If actual frozen pretest binary caps fail, WHICH outcome and WHICH mechanism makes evidence unreachable: (1)conditional base-plus/minus4 cannot express the supported legitimate relationship, (2)the shared prior suppresses an otherwise reachable contradiction, or (3)the fitted normalizer/global max calibration cutoff and strict ties suppress accessible evidence? No branch selected until this distinction is independently checked.",
+  "current_frozen_002": "No source/model/scoring/calibration changes, no new numerical datasets/model access, no new candidate selected. All32captures remain required if the accepted pretest gate passes. This v2 is theoretical triage for possible failure, not an extra gate."
+}

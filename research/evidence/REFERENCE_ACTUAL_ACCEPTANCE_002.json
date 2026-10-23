@@ -1,0 +1,44 @@
+{
+  "schema": "independently-audited-fitting-references-002-v1",
+  "passed": true,
+  "selected_rows": 174602,
+  "seeds": {
+    "42": {
+      "reference_sha256": "f76b542ae75b6b463466144e89be9eb7cafef9856a2707a9d51f7ef19b9749ec",
+      "reference_wall_seconds": 462.56300000002375,
+      "audit_sha256": "09552b7fbc684f11217707e67704ca051f810c5cd1ddd71b735019ef66776802",
+      "audit_wall_seconds": 47.31300000002375,
+      "normalizer_tasks": {
+        "A": 6784,
+        "Bfull": 413,
+        "Bmetadata": 413
+      }
+    },
+    "43": {
+      "reference_sha256": "a5637607f9f64d12a11374b834e8cf90e9ee6009aa76fd3d37f1d720a8b56501",
+      "reference_wall_seconds": 732.859999999986,
+      "audit_sha256": "04fe4107ddd481e97513321bad8b1f73493b357d4236a636dd1bc59e3c375e29",
+      "audit_wall_seconds": 50.5,
+      "normalizer_tasks": {
+        "A": 6784,
+        "Bfull": 413,
+        "Bmetadata": 413
+      }
+    },
+    "44": {
+      "reference_sha256": "39a03e88dde25b607f94cd191edb4483e149d98ccd98d6d4881544206e446756",
+      "reference_wall_seconds": 987.0160000000033,
+      "audit_sha256": "def83785d995d498916dc43800fc0f9b1e2cee8601d14ea81d6b11464a627341",
+      "audit_wall_seconds": 51.71899999998277,
+      "normalizer_tasks": {
+        "A": 6784,
+        "Bfull": 413,
+        "Bmetadata": 413
+      }
+    }
+  },
+  "auditor_sha256": "ef435001f0f111fcae836f598ffef96b141fac1c02cfd7b6086b6d9130074bbb",
+  "cache_manifest_sha256": "fdc12e9d6b5046a8340fafcc2851d2562b1abf248452b57bba2defb867e38884",
+  "limits": "Saved scores/identities/support/normalizers/hash algebra independently audited; no independent learned-probability replay; no decoder provenance qualification or detector-performance claim.",
+  "goal_complete": false
+}

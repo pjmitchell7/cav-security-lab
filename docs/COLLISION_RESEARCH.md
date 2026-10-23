@@ -46,4 +46,10 @@ The run folder contains `events.jsonl`, including raw contacts and response subm
 - [CARLA 0.9.15 collision sensor implementation](https://github.com/carla-simulator/carla/blob/0.9.15/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Sensor/CollisionSensor.cpp): converts Unreal's centimeter-based impulse to meter-based units before publishing.
 - [Vehicle controls and physics API](https://carla.readthedocs.io/en/0.9.15/python_api/)
 
-This iteration received a source review. Its new research capture and exports have not yet had a runtime or live-simulator verification run.
+## Runtime verification, October 21, 2026
+
+The measurement/export iteration now has analytic measurement, lifecycle, export and session regression checks, plus bounded live CARLA 0.9.15 verification. Live cases cover coast, freeze, unchanged controls and an observation deliberately interrupted by Brake & Hold. A separate collision sensor and a separate world-snapshot capture authenticate reported contacts and trajectory rows. JSON, CSV and HTML exports, automatic versus explicit export, and retention after session close are checked.
+
+The verification uses a temporary local server, Town10HD_Opt, disposable Model 3 actors, a 0.05 s synchronous step and no-rendering mode. Only the verification harness owns ticking. Each final trial preserves the original 23 map actors and removes its vehicles and sensors. The unchanged-control case exercises the ten-second cap; later contacts remain in the raw event log. Missing static-road kinematics remain unavailable rather than being fabricated. These are functional checks of this bounded setup, not matched causal research trials or evidence of injury, structural damage, a network exploit, or general simulator/client reliability.
+
+Evidence and reproduction commands are in `C:\Users\mitch\Documents\Codex\2026-10-20\can-security-central\outputs\carla-validation\VERIFICATION_STATUS.md`. Earlier failed verification-harness attempts are preserved and distinguished from the final passing cases. No production measurement/control implementation was changed to obtain these results.

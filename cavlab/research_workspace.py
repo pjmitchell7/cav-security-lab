@@ -164,6 +164,7 @@ def dataset_status(path, root=ROOT):
         checked = []
         missing = []
         families = set()
+        has_mixed_masking = False
         for segment in segments:
             if not isinstance(segment, dict):
                 raise ValueError("Every metadata segment must be an object")
@@ -174,8 +175,18 @@ def dataset_status(path, root=ROOT):
             filename = segment.get("file")
             if not isinstance(filename, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+\.npy", filename):
                 raise ValueError("Segment file must be a filename within the prepared dataset")
-            if split in ("train", "cal") and segment.get("role") != "benign":
-                result["errors"].append("{} segment {} is not marked benign.".format(split, segment.get("capture", filename)))
+            role = segment.get("role")
+            if role not in {"benign", "attack", "mixed"}:
+                result["errors"].append("Segment {} has an unknown role.".format(segment.get("capture", filename)))
+            if split in ("train", "cal"):
+                valid_benign = role == "benign"
+                valid_mixed = role == "mixed" and segment.get("exclude_attack_windows") is True
+                if not (valid_benign or valid_mixed):
+                    result["errors"].append("{} segment {} must be benign or exclude positive windows.".format(
+                        split, segment.get("capture", filename)))
+                has_mixed_masking = has_mixed_masking or valid_mixed
+            elif role == "mixed":
+                result["errors"].append("Mixed segments are only valid in train/calibration.")
             target = directory / filename
             present = target.is_file()
             if not present:
@@ -186,7 +197,8 @@ def dataset_status(path, root=ROOT):
             family = str(segment.get("family", "unknown"))
             families.add(family)
             checked.append({"capture": segment.get("capture"), "family": family,
-                            "role": segment.get("role"), "split": split, "rows": count,
+                            "role": role, "exclude_attack_windows": segment.get("exclude_attack_windows", False),
+                            "split": split, "rows": count,
                             "file": filename, "path": str(target), "present": present,
                             "source": segment.get("source"), "source_sha256": segment.get("source_sha256"),
                             "source_start_row": segment.get("source_start_row"),
@@ -197,6 +209,9 @@ def dataset_status(path, root=ROOT):
         result.update(segments=checked, segment_count=len(checked), splits=totals,
                       families=sorted(families), missing_files=missing,
                       timing_audit=metadata.get("timing_audit", []))
+        if has_mixed_masking:
+            result["warnings"].append(
+                "Train/calibration window totals are upper bounds; the model loader removes every positive window.")
         if missing:
             result["errors"].append("{} prepared artifact(s) are missing.".format(len(missing)))
         for split, counts in totals.items():
@@ -209,7 +224,11 @@ def dataset_status(path, root=ROOT):
         for audit in metadata.get("timing_audit", []):
             if isinstance(audit, dict) and audit.get("split") in ("train", "cal"):
                 labeled = _integer(audit.get("labeled_frame_count", 0), "Timing audit labeled frame count", 0)
-                if labeled:
+                segment = next((row for row in checked
+                                if row["capture"] == audit.get("capture")
+                                and row["split"] == audit["split"]), None)
+                if labeled and not (segment and segment["role"] == "mixed"
+                                    and segment["exclude_attack_windows"] is True):
                     result["errors"].append("Timing audit reports attack labels in {} capture {}.".format(audit["split"], audit.get("capture", "unknown")))
         result["ready"] = not result["errors"]
         result["status"] = "prepared" if result["ready"] else "incomplete"
@@ -353,6 +372,7 @@ def _validate_manifest(path):
         raise ValueError("Manifest needs a nonempty captures list")
     identifiers, sources = set(), set()
     benign = False
+    has_train_source = False
     for capture in captures:
         if not isinstance(capture, dict):
             raise ValueError("Each capture must be an object")
@@ -360,11 +380,18 @@ def _validate_manifest(path):
         if not isinstance(identity, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", identity) or identity in identifiers:
             raise ValueError("Capture IDs must be unique and filename-safe")
         identifiers.add(identity)
-        if capture.get("format") not in ("hcrl", "canonical", "candump"):
-            raise ValueError("Capture format must be hcrl, canonical, or candump")
-        if capture.get("role") not in ("benign", "attack"):
-            raise ValueError("Capture role must be benign or attack")
-        benign = benign or capture["role"] == "benign"
+        if capture.get("format") not in ("hcrl", "canonical", "candump", "can_train_test"):
+            raise ValueError("Capture format must be hcrl, canonical, candump, or can_train_test")
+        if capture.get("role") not in ("benign", "attack", "mixed"):
+            raise ValueError("Capture role must be benign, attack, or mixed")
+        role = capture["role"]
+        split = capture.get("split")
+        if role == "mixed":
+            if split not in ("train", "cal") or capture.get("exclude_attack_windows") is not True:
+                raise ValueError("Mixed captures need train/cal split and exclude_attack_windows=true")
+        if role in ("benign", "mixed"):
+            benign = True
+            has_train_source = has_train_source or split in (None, "train")
         source = _path(capture.get("path"), path.parent, "Capture path")
         if not source.is_file():
             raise ValueError("Capture does not exist: {}".format(source))
@@ -386,7 +413,9 @@ def _validate_manifest(path):
             if end < start:
                 raise ValueError("Attack interval ends before it starts")
     if not benign:
-        raise ValueError("Preparation requires a benign capture for training and calibration")
+        raise ValueError("Preparation requires benign or masked mixed data")
+    if not has_train_source:
+        raise ValueError("Preparation requires benign or masked mixed training data")
     return manifest, digest
 
 

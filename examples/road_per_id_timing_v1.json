@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "study_id": "road-per-id-timing-development-v1",
+  "status": "completed",
+  "purpose": "Explore short-gap evidence per CAN ID in original ROAD fabrication cases versus their derived masquerade pairs",
+  "evidence_class": "previously_inspected_development_data",
+  "manifest": "examples/road_manifest.json",
+  "data": "data/processed/road-capture-v1",
+  "existing_study": "runs/can/road-comparison-20260923/results",
+  "expected_input_sha256": {
+    "examples/road_manifest.json": "ec60fa6aa7613a69151ef32dbd6c03f7a532d514c3e0815f92d5b7c528df50d2",
+    "data/processed/road-capture-v1/metadata.json": "72dfcec9eccac4a98923acbbfe0329488bf16f3fdebeba0058adc36a064a0ffb",
+    "runs/can/road-comparison-20260923/results/study.json": "a25cbbca6d595b7ca178bce78cc53d34e3336086ed9ab7b9023bbf3da536f294"
+  },
+  "expected_capture_counts": {
+    "train": 7,
+    "cal": 2,
+    "test_benign": 3,
+    "test_attack": 29,
+    "fabrication_masquerade_pairs": 13
+  },
+  "baseline": {
+    "reference": "per_id_median_interarrival_seconds_from_train_only",
+    "minimum_intervals": 100,
+    "include_measured_zero_intervals_in_inventory_and_fit": true,
+    "exclude_first_observation_per_id_per_capture": true,
+    "reset_history_at_capture_and_bus_gap_over_s": 1.0,
+    "exclude_first_observation_after_gap_reset": true,
+    "require_positive_reference": true,
+    "frame_score": "max(0, 1 - observed_interval / reference_interval)",
+    "window_score": "max_supported_frame_score_or_unavailable",
+    "maximum_id_ties": "retain_all",
+    "gap_crossing_window_policy": "finite_eligible_scores_retained_as_degraded_model_only_evidence",
+    "window": 64,
+    "hop": 32,
+    "threshold_quantile": 0.99,
+    "threshold_method": "higher",
+    "calibration_population": "all_finite_scores_including_partial_and_gap_crossing_windows_with_counts",
+    "decision": "score > threshold",
+    "saturation_policy": "report_without_retuning",
+    "unknown_id_policy": "coverage_gap_not_attack"
+  },
+  "comparators": {
+    "saved_neural_variant": "timing",
+    "saved_neural_seeds": [
+      42,
+      43,
+      44
+    ],
+    "controls": [
+      "calibrated_high_whole_bus_rate",
+      "unseen_id_novelty"
+    ],
+    "neural_training": false,
+    "neural_rescoring": false
+  },
+  "reporting": {
+    "source_gap_accounting_threshold_s": 1.0,
+    "gap_setting_scope": "existing_replay_bench_convention_not_operational_requirement",
+    "keep_frozen_window_alignment": true,
+    "occupancy_scope": "retrospective_flagged_window_support_not_alarm_delivery",
+    "model_only_fpr_denominator": "all_finite_score_benign_windows_including_partial_and_gap_crossing",
+    "fully_covered_fpr_denominator": "fully_supported_non_gap_benign_windows",
+    "unconditional_recall_denominator": "all_labeled_positives_including_unavailable",
+    "zero_denominator_metric": null,
+    "primary_episode_rate_denominator": "sum_consecutive_nonnegative_bus_frame_intervals_at_most_1s_in_hours",
+    "occupancy_denominator": "union_duration_of_all_complete_window_intervals_excluding_gaps",
+    "report_scorable_fully_covered_and_unwindowed_exposure": true,
+    "separate_calibration_clean_test_and_attack_context_negatives": true,
+    "independent_session_claim": false,
+    "no_claims": [
+      "CARLA_validation",
+      "live_hardware_validation",
+      "vehicle_safety",
+      "end_to_end_latency",
+      "fleet_generalization"
+    ]
+  },
+  "result_report": "runs/reports/road-per-id-timing-v1-20260929-final-v2/summary.md",
+  "execution": {
+    "date": "2026-09-29",
+    "source_head": "6431985eb43f03727ae0ca7bfe8df2c85b8c4693",
+    "evaluator": "scripts/evaluate_road_per_id_timing.py",
+    "evaluator_sha256": "c0823d94cb3509e6651e81814f1ed51dab861ed98f6bfb55376b00e98110c538",
+    "baseline_module": "cavlab/can_timing_baseline.py",
+    "baseline_module_sha256": "102b755722068178893b2337bb8dc3f86397470c12fb4c48fa2f0b41a77d91a8",
+    "report_checksums": "runs/reports/road-per-id-timing-v1-20260929-final-v2/checksums.sha256",
+    "report_checksums_sha256": "2e1682e252583dd4c0cbcc5b51b037aecab89ad93854cf6470eab31b575f9e38",
+    "training_runs_reused": 15,
+    "neural_training_performed": false,
+    "original_study_launcher_exit_code": 0,
+    "original_study_child_exit_code": 0,
+    "original_study_state": "completed"
+  }
+}

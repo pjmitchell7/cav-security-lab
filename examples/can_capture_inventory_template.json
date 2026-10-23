@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "dataset_id": "CAN-MIRGU",
+    "source_url": "https://archive.ics.uci.edu/dataset/1035/can-mirgu",
+    "source_revision": "UCI dataset 1035; DOI 10.24432/C5H911; downloaded catalog object SHA-256 121163e3e145cfe0d5977ff0bcc7937b279bddc18af6be039712db5f94ef8b7a; nested ZIP member fails validation",
+    "retrieved_at": "2026-09-29",
+    "use_terms": {
+      "status": "verified",
+      "evidence_ids": [
+        "uci-deposit"
+      ],
+      "summary": "UCI states the deposited archive is CC BY 4.0; this does not verify that the author-linked Drive copy is byte-equivalent."
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "uci-deposit",
+      "source": "UCI Machine Learning Repository, CAN-MIRGU dataset 1035",
+      "locator": "https://archive.ics.uci.edu/dataset/1035/can-mirgu",
+      "observed_at": "2026-09-29",
+      "description": "UCI record lists DOI 10.24432/C5H911 and states the deposited dataset is CC BY 4.0; this evidence does not certify integrity of the downloaded archive object or equivalence to the Drive copy."
+    },
+    {
+      "evidence_id": "uci-archive-download",
+      "source": "Downloaded UCI catalog object; local structural check",
+      "locator": "runs/reports/can-mirgu-source-verification-20260929/archive-check.json",
+      "observed_at": "2026-09-29",
+      "description": "Archive SHA-256 recorded; listed nested ZIP member cannot be opened because its expected local file header is absent. No CAN frame data was opened."
+    },
+    {
+      "evidence_id": "creator-paper",
+      "source": "CAN-MIRGU creator paper",
+      "locator": "https://www.ndss-symposium.org/wp-content/uploads/vehiclesec2024-43-paper.pdf",
+      "observed_at": "2026-09-29",
+      "description": "Public dataset description and collection overview; traffic outcomes were not analyzed."
+    },
+    {
+      "evidence_id": "creator-repository",
+      "source": "CAN-MIRGU GitHub repository",
+      "locator": "https://github.com/sampathrajapaksha/CAN-MIRGU/tree/375ad16faeab5f1cbec145e8a963a3619b1a7207",
+      "observed_at": "2026-09-29",
+      "description": "README and complete Git tree reviewed; no license file was listed."
+    },
+    {
+      "evidence_id": "attack-metadata-review",
+      "source": "Author-linked public Drive metadata file",
+      "locator": "https://drive.google.com/file/d/1Fjup-GUt4zeUFsY3UrigI9MkoRSXhP0V/view",
+      "observed_at": "2026-09-29",
+      "description": "SHA-256 verified; 37 trailing commas removed in memory for structure review. A repeated interval key was preserved as ordered values, not interpreted."
+    }
+  ],
+  "captures": [
+    {
+      "capture_id": "REPLACE_WITH_CAPTURE_ID",
+      "source_ref": "REPLACE_WITH_PUBLIC_SOURCE_FILE_REFERENCE",
+      "sha256": null,
+      "acquisition_state": "not_acquired",
+      "capture_type": "unresolved",
+      "partition": "unassigned",
+      "evaluation_population": "unknown",
+      "vehicle": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "session": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "lineage": {
+        "group_id": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "parent_capture_ids": [],
+      "timestamp": {
+        "unit": null,
+        "accuracy": null,
+        "status": "unresolved",
+        "evidence_ids": [],
+        "origin": null
+      },
+      "labels": {
+        "semantics": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "prior_exposure": {
+        "level": "metadata_only",
+        "status": "verified",
+        "evidence_ids": [
+          "attack-metadata-review"
+        ]
+      },
+      "capture_type_evidence": {
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "partition_reason": "Unassigned placeholder pending source inventory.",
+      "acquisition_day": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      },
+      "anonymization": {
+        "value": null,
+        "status": "unresolved",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

@@ -59,7 +59,7 @@ All callback durations in this replay were below the configured **50 ms** budget
 
 ## Evidence limits and retained history
 
-Invalid-input, scoring-error, deadline-miss, reset, source-gap, history-exhaustion, and stale-episode counters were zero. Those conditions were not exercised in this replay, so zero counters do not validate their handling. Automated regression, malformed-input, corruption, overload, stalled-worker, and live-bus tests remain unperformed for this implementation. No acquisition queue, receive-loss measurement, or verified hardware isolation is present.
+Invalid-input, scoring-error, deadline-miss, reset, source-gap, history-exhaustion, and stale-episode counters were zero in this replay. Those conditions were not exercised there, so zero counters do not validate their handling. A separate suite of nine deterministic unit tests now exercises selected malformed-input, backward-time, gap, history-capacity, staleness, scorer-fault, deadline, coverage, and recovery cases. Artifact corruption, overload, stalled-worker, concurrency, and live-bus tests remain unperformed. No acquisition queue, receive-loss measurement, or verified hardware isolation is present.
 
 The earlier replay at `runs/replay/dense42-monitor-20260923/` is retained. Its coarse clock produced zero medians and approximately 15–16 ms steps; its short-operation latency distributions are unsuitable for performance claims. Its counts remain descriptive historical evidence. Timing observations above come only from `runs/replay/dense42-monitor-hires-20260923/`.
 

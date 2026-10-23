@@ -1,0 +1,85 @@
+{
+  "schema": "independent-actual-evidence-acceptance-v1",
+  "reviewer": "/root/autonomous_baseline_critic",
+  "timestamp_utc": "2026-10-23T07:35:53Z",
+  "decision": "Accept completed structural, saved-result/event-audit and sparse-case arithmetic receipts within their exact scopes. Experiment001 fails the detector development gate and materially regresses benign impact/F1. No overall acceptance or rubric grade uplift follows from audit success.",
+  "review_scope": "Read-only saved JSON/JSONL/CSV receipt inspection and small source/JSON/DBC hashes. No capture/score arrays, neural models, checkpoint payloads, Torch, GPU, numerical rescoring or full audits executed. Case output was inspected only after terminal success.",
+  "bound_artifacts": {
+    "core-audit-v5.json": "7d9a348ac224b9ac39a240607091afeb9b524ffd4c5a522ba7a5634c5d49c983",
+    "events-audit-v5.json": "61ca836776f53936a5f406b147ec29807696cbe37106017dff9ce3a237e39ea9",
+    "evaluation-v5/RESULTS.json": "817cb68ca3f32276a41191ad27f7d066fb6cb4f246779abfa442a31edcc5ac4c",
+    "evaluation-v5/FROZEN.json": "e7a9f86efcc58105f8a6081038f23cc8802fc7d7f8f78efd25b190c25dbddc26",
+    "evaluation-v5/CALIBRATION_FROZEN.json": "928361a2447c7f48ba3ba7e5e2f4e505969cc9a2d13d91fcd1da2d35d3ca40a1",
+    "EVALUATOR_READY.json": "a94bfcd542172a0e61f71c4aa027a0fede2e3e668d3847afba2a9c4aad1c45f9",
+    "STRUCTURAL_BIT_COVERAGE_AUDIT_001/RESULT.json": "a99b97aea52aeb17fc97f5e1e6f419b41fcdfec076ef55cd4df1e38a9e9dcb54",
+    "STRUCTURAL_BIT_COVERAGE_AUDIT_001/STATUS.json": "480c32c2b719f4fa943b2b68647be7989fe7872491a78371cac49afddceb9ed3",
+    "STRUCTURAL_BIT_COVERAGE_AUDIT_001/FROZEN_PLAN.json": "48246e330795081c5a097a9c61b0e95e75a89905537f78049135d240a800bfff",
+    "case-diagnostic-001/HASHES.json": "d943054ab9721845adc7cb32fe328031ee90f350c9bd094eba5bba0756794fef",
+    "case-diagnostic-001/status.json": "20f1790c537b036fb76294b034ec4ca9b5711d3bf00f5bc4e7f0cdf36ef16e1b",
+    "case-diagnostic-001/CONSERVATION_CHECKS.json": "baca6965ee55ed91d2833bd896ac1c86ec7734663dd757914e924929035848c6"
+  },
+  "receipt_bindings_passed": [
+    "Both passed actual audits bind the identical final v5 RESULTS, CALIBRATION_FROZEN, FROZEN and reviewed release hashes; current small-file hashes match. Current auditor/fixture sources match their recorded hashes.",
+    "Core audit has34calibration/test capture receipts and reports99source hashes checked. Event audit has32test capture receipts and reports71source hashes verified. Large-file source/model hash claims are accepted from these completed independent audit receipts, not redundantly recomputed by this review.",
+    "Structural fixed-input before/after hashes agree and current small source/JSON/DBC files match. All41per-capture receipts align immutable metadata capture/split/rows and training/evaluation source-hash bindings; histogram denominators, capture totals and aggregate totals reconcile.",
+    "Sparse-case all5output hashes match its HASHES manifest. CASE_SELECTION input map matches HASHES inputs and binds final audits/results/calibration/freeze plus pinned case source091aba8e679191c03b9ec2bdacebcde81780e2ee09e97469950f8a5a04026228."
+  ],
+  "structural_acceptance": {
+    "completed_captures": 41,
+    "splits": {"train": 7, "cal": 2, "test": 32},
+    "total_frames": 27415983,
+    "observed_DLC_frame_counts": {"8": 27415983},
+    "known_frames_all_present_bits_represented_both_modes": 27414978,
+    "unknown_ID_frames_separate_novelty": 1005,
+    "observed_known_partial_bit_gap_frames": 0,
+    "observed_active_fields_with_fitting_count0": 0,
+    "interpretation": "Corpus incidence of the previously identified partial-DLC issue is absent in these immutable inputs, all of which haveDLC8. The general short-DLC source limitation remains; this result cannot establish support for future/unobserved shorter payloads, invertibility, precision or physical semantics."
+  },
+  "detector_result": {
+    "all_nine_candidate_development_gates": false,
+    "primary_windows": 387893,
+    "full_windows": 436949,
+    "decoded_own_primary_F1_seed42_43_44": [0.10344840224151643, 0.10329975152142808, 0.10171751461292856],
+    "decoded_context_primary_F1_seed42_43_44": [0.09825398924140043, 0.09445667668297383, 0.08533510686538287],
+    "fixed_original_primary_F1": 0.20414326719081494,
+    "decoded_context_primary_recall_seed42_43_44": [0.5765210289914251, 0.5763168640261331, 0.5763168640261331],
+    "decoded_context_original_macro_recall_seed42_43_44": [0.5159742064450448, 0.515841064835629, 0.515841064835629],
+    "long_clean_occupied_fraction": {
+      "decoded_own_seed42_43_44": [0.8811977849259146, 0.8818470819255408, 0.8886599854401181],
+      "decoded_context_seed42_43_44": [0.9051183866430759, 0.9332376009190251, 0.989523343859805],
+      "raw_context_seed42_43_44": [0.9904015271450991, 0.9996254754062842, 0.9991378366055836],
+      "fixed_original": 0.19480315889958677
+    },
+    "assessment": "Decoded context does not provide a material frozen-operating-point improvement over matched own-history control and worsens clean exposure/F1 across seeds. Higher recall than the original reference does not offset much lower precision/F1 and overwhelming benign occupied exposure. Passing reconstruction audits establishes trustworthy poor results, not a successful detector."
+  },
+  "case_arithmetic_acceptance": {
+    "terminal_status": "complete, mechanism_review pending",
+    "wall_seconds": 92.89100000000326,
+    "cases": 11,
+    "unique_case_model_checks": 99,
+    "window_records_checked": 594,
+    "target_anchor_records_checked": 585,
+    "trajectory_records_checked": 5040,
+    "verified": [
+      "Exactly11cases times9fixedmodels; all99conservation checks report exact row/window flags, close residuals and current-target exclusion probes.",
+      "Independently recomputed saved-record field denominators/contribution sums, candidate contribution sums, row/saved-row residual agreement, window lattice/source-row/tie arithmetic and frozen-threshold OR/validity decisions using saved JSONL only.",
+      "Saved CSV histories with presence have earlier ordinals, matching continuity and nonnegative actual ages; absent histories carry no row/active field. Zero-fitting-count descriptors do not invent a standard deviation.",
+      "All mechanism judgments remain undetermined. A correct arithmetic receipt and sparse frozen replay are evidence for subsequent record-level interpretation, not evidence that any proposed mechanism has been established."
+    ],
+    "residual_tolerance": {"atol": 0.00001, "rtol": 0.00001},
+    "maximum_reported_working_estimate_bytes": 356617048,
+    "resource_limit": "Planning working-array/state estimate, not measured total RSS or GPU memory. Actual runtime succeeded within declared time; this review did not instrument process memory."
+  },
+  "still_unverified_or_unqualified": [
+    "Independent neural inference/checkpoint payload inspection was not repeated by this reviewer. Auditors reconstruct from saved residuals; source and model bindings do not authenticate physical attack causes.",
+    "Forward median/p95 timings remain explicitly unverified because per-batch timing samples were not saved. Completed full-evaluation wall time is not per-message deployment latency.",
+    "External decoder fit overlaps evaluation allocation; ROAD remains repeatedly exposed development evidence with no new reserved acquisition confirmation.",
+    "Practical alert-budget acceptance, field deployment readiness and industry-grade security certification remain absent. The observed benign burden already prevents a credible operational acceptance claim.",
+    "General partial-DLC behavior remains defective outside this observed allDLC8 corpus; future representation versions must handle it explicitly.",
+    "Mechanism interpretation and next-experiment choice remain a separate reviewed step. Do not infer causation from field-share arithmetic, sparse cases or broad low recall."
+  ],
+  "new_receipt_integrity_findings": [],
+  "global_rubric_regrade_performed": false,
+  "goal_complete": false,
+  "path_convention": "Core/events/case/evaluation artifacts are under autonomous/experiments/001-decoded-causal-context; structural/release artifacts are under autonomous."
+}

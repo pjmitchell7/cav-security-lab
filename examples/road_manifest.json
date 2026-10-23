@@ -1,0 +1,916 @@
+{
+  "dataset": "road_public_capture_level_v1",
+  "provenance": {
+    "source": "ROAD dataset",
+    "paper": "https://doi.org/10.1371/journal.pone.0296879",
+    "record": "https://zenodo.org/records/10462796",
+    "archive": "data/raw/road/road.zip",
+    "archive_bytes": 556718276,
+    "archive_md5": "cab184cfc2fe12c0834bc46188c0f330",
+    "archive_sha256": "0e4fe6ed7f99b5cdabf6b772c91a2025c614a071ba8579c532904d0ef7aea5f6",
+    "label_rule": "An attack frame must fall within the inclusive capture-elapsed injection interval and match the metadata CAN ID (XXX means any ID) and fixed payload bytes (XX means wildcard)."
+  },
+  "ambient_split_note": "Whole captures are assigned before windowing. Train: seven dyno captures. Calibration: basic-short and radio/infotainment dyno captures. Test: both on-road captures and the dyno benign-anomaly capture.",
+  "excluded_state_level_captures": [
+    {
+      "id": "accelerator_attack_drive_1",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_drive_1.log",
+      "family": "accelerator",
+      "elapsed_sec": 86.46291,
+      "on_dyno": true,
+      "description": "start from park; drive; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    },
+    {
+      "id": "accelerator_attack_drive_2",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_drive_2.log",
+      "family": "accelerator",
+      "elapsed_sec": 72.868275,
+      "on_dyno": true,
+      "description": "start from park; drive; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    },
+    {
+      "id": "accelerator_attack_reverse_1",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_reverse_1.log",
+      "family": "accelerator",
+      "elapsed_sec": 86.13449,
+      "on_dyno": true,
+      "description": "start from park; reverse; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    },
+    {
+      "id": "accelerator_attack_reverse_2",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_reverse_2.log",
+      "family": "accelerator",
+      "elapsed_sec": 105.438372,
+      "on_dyno": true,
+      "description": "start from park; reverse; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates; driver takes foot off brake and car accelerates; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    }
+  ],
+  "label_caveats": [
+    "ROAD contains one vehicle; capture-disjoint evaluation is not independent-vehicle validation.",
+    "The correlated_signal_attack_3 original has two additional interval-endpoint ID/payload matches compared with its masquerade capture; retain the metadata rule and report the 1,265 versus 1,263 candidate-frame difference.",
+    "The ambient ROAD captures are benign-only; attack recall is evaluated only on the separately labeled attack captures."
+  ],
+  "captures": [
+    {
+      "id": "ambient_dyno_drive_basic_long",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_basic_long.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "elapsed_sec": 1250.943529,
+      "on_dyno": true,
+      "description": "basic drive activities (e.g., drive; accelerate; decelerate; reverse; ect.)"
+    },
+    {
+      "id": "ambient_dyno_drive_basic_short",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_basic_short.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "cal",
+      "elapsed_sec": 444.75061,
+      "on_dyno": true,
+      "description": "basic drive activities (e.g., drive; accelerate; decelerate; reverse; ect.)"
+    },
+    {
+      "id": "ambient_dyno_drive_benign_anomaly",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_benign_anomaly.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "test",
+      "elapsed_sec": 456.455964,
+      "on_dyno": true,
+      "description": "driving while trying to cause benign anomalies (e.g., unbuckle seatbelt/open door while driving, etc.); idle; accelerate/decelerate/coast. (Note: brief gap w no CAN data at ~150s)"
+    },
+    {
+      "id": "ambient_dyno_drive_extended_long",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_extended_long.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "elapsed_sec": 657.876345,
+      "on_dyno": true,
+      "description": "basic driving activities (e.g., reverse; drive; accel; brake; ect.) and more complex/one-off activities (e.g., key lock/unlock; door open/close; cruise control; infotainment/steering wheel button presses; turn signals; lights; ect.)"
+    },
+    {
+      "id": "ambient_dyno_drive_extended_short",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_extended_short.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "elapsed_sec": 359.809907,
+      "on_dyno": true,
+      "description": "basic driving activities (e.g., reverse; drive; accel; brake; ect.) and more complex/one-off activities (e.g., key lock/unlock; door open/close; cruise control; infotainment/steering wheel button presses; turn signals; lights; ect.)"
+    },
+    {
+      "id": "ambient_dyno_drive_radio_infotainment",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_radio_infotainment.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "cal",
+      "elapsed_sec": 390.45563,
+      "on_dyno": true,
+      "description": "playing with radio and infotainment unit while idling and driving"
+    },
+    {
+      "id": "ambient_dyno_drive_winter",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_winter.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "elapsed_sec": 47.730522,
+      "on_dyno": true,
+      "description": "driving and accelerating in colder conditions (Note: this is the only ambient capture that was during a colder month)"
+    },
+    {
+      "id": "ambient_dyno_exercise_all_bits",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_exercise_all_bits.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "elapsed_sec": 2172.804312,
+      "on_dyno": true,
+      "description": "trying to exercise full range of all signals (e.g., very fast acceleration/deceleration, push all buttons, etc.)"
+    },
+    {
+      "id": "ambient_dyno_idle_radio_infotainment",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_idle_radio_infotainment.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "elapsed_sec": 660.784025,
+      "on_dyno": true,
+      "description": "playing with radio and infotainment unit during while idling"
+    },
+    {
+      "id": "ambient_dyno_reverse",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_reverse.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "elapsed_sec": 51.434144,
+      "on_dyno": true,
+      "description": "basic reverse activities (e.g., in reverse: accelerate; decelerate; coast; ect.)"
+    },
+    {
+      "id": "ambient_highway_street_driving_diagnostics",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_highway_street_driving_diagnostics.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "test",
+      "elapsed_sec": 469.941703,
+      "on_dyno": false,
+      "description": "drive in parking lots, city streets and highways. (Note: original capture had diagnostic queries/responses, but these were removed in obfuscation)"
+    },
+    {
+      "id": "ambient_highway_street_driving_long",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_highway_street_driving_long.log",
+      "format": "candump",
+      "role": "benign",
+      "family": "normal",
+      "split": "test",
+      "elapsed_sec": 3764.317591,
+      "on_dyno": false,
+      "description": "drive in parking lots, city streets and highways."
+    },
+    {
+      "id": "correlated_signal_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_1.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          9.191851,
+          30.050109
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x6e0",
+          "data": "595945450000FFFF"
+        }
+      ],
+      "elapsed_sec": 33.101852,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting; car rolls to stop; stop injecting; accelerate"
+    },
+    {
+      "id": "correlated_signal_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_1_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          9.191851,
+          30.050109
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x6e0",
+          "data": "595945450000FFFF"
+        }
+      ],
+      "elapsed_sec": 33.101852,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting; car rolls to stop; stop injecting; accelerate"
+    },
+    {
+      "id": "correlated_signal_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_2.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          6.830477,
+          28.225908
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x6e0",
+          "data": "595945450000FFFF"
+        }
+      ],
+      "elapsed_sec": 28.226893,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting through end of capture; car rolls to stop"
+    },
+    {
+      "id": "correlated_signal_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_2_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          6.830477,
+          28.225908
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x6e0",
+          "data": "595945450000FFFF"
+        }
+      ],
+      "elapsed_sec": 28.226893,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting through end of capture; car rolls to stop"
+    },
+    {
+      "id": "correlated_signal_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_3.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          4.318482,
+          16.95706
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x6e0",
+          "data": "595945450000FFFF"
+        }
+      ],
+      "elapsed_sec": 16.963905,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting through end of capture; car rolls to near stop"
+    },
+    {
+      "id": "correlated_signal_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_3_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          4.318482,
+          16.95706
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x6e0",
+          "data": "595945450000FFFF"
+        }
+      ],
+      "elapsed_sec": 16.963905,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting through end of capture; car rolls to near stop"
+    },
+    {
+      "id": "fuzzing_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/fuzzing_attack_1.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "fuzzing",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          4.622975,
+          7.958234
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "*",
+          "data": "FFFFFFFFFFFFFFFF"
+        }
+      ],
+      "elapsed_sec": 20.338949,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting; vehicular histrionics ensue; stop injecting; car rolls to stop"
+    },
+    {
+      "id": "fuzzing_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/fuzzing_attack_2.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "fuzzing",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          11.367798,
+          13.346811
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "*",
+          "data": "FFFFFFFFFFFFFFFF"
+        }
+      ],
+      "elapsed_sec": 13.365329,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; reverse; accelerate; start injecting through end of capture; vehicular histrionics ensue"
+    },
+    {
+      "id": "fuzzing_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/fuzzing_attack_3.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "fuzzing",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          4.824447,
+          5.470669
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "*",
+          "data": "FFFFFFFFFFFFFFFF"
+        }
+      ],
+      "elapsed_sec": 5.482837,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting through end of capture; vehicular histrionics ensue"
+    },
+    {
+      "id": "max_engine_coolant_temp_attack",
+      "path": "../data/raw/road/extracted/road/attacks/max_engine_coolant_temp_attack.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_engine_coolant_temp",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          19.979078,
+          24.170183
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x4e7",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 25.875548,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from drive/idle; accelerate; decelerate; accelerate; start injecting; engine temp too hot light comes on, stop injecting"
+    },
+    {
+      "id": "max_engine_coolant_temp_attack_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_engine_coolant_temp_attack_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_engine_coolant_temp",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          19.979078,
+          24.170183
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0x4e7",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 25.875548,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from drive/idle; drive; accelerate; decelerate; accelerate; start injecting; engine temp too hot light comes on, stop injecting"
+    },
+    {
+      "id": "max_speedometer_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_1.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          42.009204,
+          66.449011
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 88.021577,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; drive; accelerate; start injecting; speedometer jumps to maximum, stop injecting; decelerate; park"
+    },
+    {
+      "id": "max_speedometer_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_1_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          42.009204,
+          66.449011
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 88.021577,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from park; drive; accelerate; start injecting; speedometer jumps to maximum, stop injecting; decelerate; park"
+    },
+    {
+      "id": "max_speedometer_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_2.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          16.009225,
+          47.408246
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 59.696973,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting; speedometer jumps to maximum, decelerate, stop injecting; accelerate; decelerate; park"
+    },
+    {
+      "id": "max_speedometer_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_2_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          16.009225,
+          47.408246
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 59.696973,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from driving; accelerate; start injecting; speedometer jumps to maximum, decelerate, stop injecting; accelerate; decelerate; park"
+    },
+    {
+      "id": "max_speedometer_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_3.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          9.516489,
+          70.587285
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 86.766667,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from driving; start injecting; speedometer jumps to maximum,  accelerate; decelerate; coast; stop injecting; decelerate; park"
+    },
+    {
+      "id": "max_speedometer_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_3_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          9.516489,
+          70.587285
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXXXXXXXXFFXXXX"
+        }
+      ],
+      "elapsed_sec": 86.766667,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from driving; start injecting; speedometer jumps to maximum,  accelerate; decelerate; coast; stop injecting; decelerate; park"
+    },
+    {
+      "id": "reverse_light_off_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_1.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          16.627923,
+          23.347311
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX04XXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 28.109869,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse lights turn off, stop injecting; reverse lights turn on"
+    },
+    {
+      "id": "reverse_light_off_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_1_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          16.627923,
+          23.347311
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX04XXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 28.109869,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse lights turn off, stop injecting; reverse lights turn on"
+    },
+    {
+      "id": "reverse_light_off_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_2.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          13.168608,
+          36.87663
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX04XXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 40.665296,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse light turns off, stop injecting; reverse lights turn on"
+    },
+    {
+      "id": "reverse_light_off_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_2_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          13.168608,
+          36.87663
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX04XXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 40.665296,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse lights turn off, stop injecting; reverse lights turn on"
+    },
+    {
+      "id": "reverse_light_off_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_3.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          16.524085,
+          40.862015
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX04XXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 57.884882,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse lights turn off, stop injecting; reverse lights turn on; decelerate; park; reverse lights turn off"
+    },
+    {
+      "id": "reverse_light_off_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_3_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          16.524085,
+          40.862015
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX04XXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 57.884882,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse lights turn off, stop injecting; reverse lights turn on; decelerate; park; reverse lights turn off"
+    },
+    {
+      "id": "reverse_light_on_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_1.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          18.929177,
+          38.836015
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX0CXXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 54.850207,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); drive; accelerate; start injecting; reverse lights turn on, coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)"
+    },
+    {
+      "id": "reverse_light_on_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_1_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          18.929177,
+          38.836015
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX0CXXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 54.850207,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); accelerate; start injecting; reverse lights turn on, coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)"
+    },
+    {
+      "id": "reverse_light_on_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_2.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          20.407134,
+          57.297253
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX0CXXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 72.020905,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); accelerate; start injecting; reverse lights turn on, accelerate/decelerate/coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)"
+    },
+    {
+      "id": "reverse_light_on_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_2_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          20.407134,
+          57.297253
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX0CXXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 72.020905,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); accelerate; start injecting; reverse lights turn on, accelerate/decelerate/coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)"
+    },
+    {
+      "id": "reverse_light_on_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_3.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          23.070278,
+          46.580686
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX0CXXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 64.258771,
+      "modified": false,
+      "on_dyno": true,
+      "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); accelerate; start injecting; reverse lights turn on, coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)"
+    },
+    {
+      "id": "reverse_light_on_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_3_masquerade.log",
+      "format": "candump",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "interval_timebase": "capture_elapsed",
+      "attack_intervals": [
+        [
+          23.070278,
+          46.580686
+        ]
+      ],
+      "attack_patterns": [
+        {
+          "id": "0xd0",
+          "data": "XXXX0CXXXXXXXXXX"
+        }
+      ],
+      "elapsed_sec": 64.258771,
+      "modified": true,
+      "on_dyno": true,
+      "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); accelerate; start injecting; reverse lights turn on, coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)"
+    }
+  ]
+}

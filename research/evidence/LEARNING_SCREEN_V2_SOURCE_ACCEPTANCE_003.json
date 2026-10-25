@@ -1,0 +1,56 @@
+{
+  "schema": "can-learning-screen-v2-source-acceptance-003-v1",
+  "passed": true,
+  "status": "ACCEPTED_SOURCE_ONLY",
+  "scope": "SOURCE_ONLY",
+  "reviewer": "/root/signal_baseline_review",
+  "created_utc": "2026-10-25T12:16:39.845786+00:00",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_bank_003.py": "b82006d0698cc006caee8393653dbc75d33537ece0c6c4fc649cf9f30c7d3bdf",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\screen_learning_003.py": "7acd803de2788fbdad9e5bd28d7d2beb7b39b5b73c5cb63846c80d2b1b108d06",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\screen_learning_003_v2.py": "75248d5c292de24b9f09253f3bc703d7220db8c099a3a6d1ced94d58d9a30761",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_bank_003.py": "1d343587d11a7d8b3b5aa5f806682da8f7e8280ae52bb753accc86880175fa6f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_screen_learning_003.py": "dba81c9105d6bde3edf470061e263ee0fe9fe3e4185fb289bae5b8055577448b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_screen_learning_003_v2.py": "13744421b26684fdb62b1cd2b16499d94ced9058e190f8e36c9f035b0872cc65",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_witness_gate_003.py": "995f2d33348915e58d9d69aff5c0db68e1b336d12097bfc7827ff40731b50c24",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\witness_gate_003.py": "99095d0e1be6026f7ae6bdfbfa77974e5fdbdc39dd6e43ee2e071ff305e1a225"
+  },
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "brief_sha256": "485815a730c50e197138d652e22e67d462e50baf2c6c4a56fe1f56888f29dc77",
+  "amendment_sha256": "ec93d527f037e7f0d16c6d889c68a56d00955216c0753a0d4917687c1879b00c",
+  "rubric_sha256": "d95cb9a3708064d19907748f5fa39bba92696db076de0abef56987ea332203f2",
+  "previous_held_receipt_sha256": "a9ed11432575f6e2a352eda0932b329d143f27cc863af43889c81522439509e8",
+  "closed_findings": [
+    {
+      "id": "V2-F1",
+      "evidence": "Numerical suffix byte paths now limited to exact bank/cache roots, immutable original fitfiles, exact pinned vocabulary or selected FIT_ROWS. Independent prior nested/unrelated path reproductions and new sibling/cal/test negatives reject; legitimate known paths pass. Vocabulary and selector each require identical accepted preparation/original bank/original reference/root/current SHA; opaque invalid-NPY/NPZ fixtures prove no parsing."
+    }
+  ],
+  "source_scope_grades": {
+    "Signal representation and explicit coverage: unchanged source/math subset": 96,
+    "Evidence integrity and confirmation: byte-input guard subset": 96,
+    "Operability and sustained engineering: source/resource guard subset": 94
+  },
+  "pipeline_result_grades": "Unverified: source compatibility review provides no actual detector effectiveness, learned competence, external feature qualification, legitimate-use budget or measured runtime acceptance.",
+  "evidence": [
+    "Exact75248d5c/13744421 versions and all10 required old8+new2 source hashes verified; original7acd803d source unchanged.",
+    "All18 inherited/new invented fixtures pass1.442seconds. Complete positive transitive metadata graph with opaque vocabulary/selector passes; original/root/reference/cache/hash omissions and mutated bytes reject.",
+    "Independent focused path-only probes close the exact prior nested/unrelated numerical allowlist reproduction; no payload opened.",
+    "AST of complete fixed-bank 342-batch numerical loop is identical to original. LearningScreen/FittingCache/proper_nll/Guard/immutable_freeze object aliases are exact; no accepted-code monkeypatch, runtime AST replacement, eval, neural model parser or forward added.",
+    "Strict all-context common-input support, float32 bank logits, proper float64 Bernoulli NLL and accepted max-scaled global-row mean remain unchanged. Empty/failed strata, both outcomes, all seven captures and three-seed common-task intersection preserved.",
+    "Exact ec93 execution amendment and canonical old/new source receipts required, with original bank/reference/audit map/source hashes, terminal receipt, profile/format/current bytes, own initial FROZEN and end-cache/bank/source conservation.",
+    "Shared single numerical lease/queue guard, two-thread environment,2GiB working/whole003 limits,1.5GiB RAM/8GiB disk floors,7200seconds and8MiB fresh-output bounds retained."
+  ],
+  "limits": [
+    "No actual cache, bank arrays, models, captures, learning outcomes or numerical jobs were read/run during review; only source/JSON metadata and invented fixtures.",
+    "Source-only acceptance authorizes no actual execution. Root must separately bind immutable release, actual upstream bank/reference/audit and terminal identities.",
+    "A nonempty necessary-C screen grants no candidate/test permission; an empty P1 task intersection needs independent actual result review before any early003 branch closure.",
+    "Global intensive RUBRIC detection/operability/feature-qualification acceptance remains unverified; these source-scope grades do not complete the goal or certify security."
+  ],
+  "candidate_accepted": false,
+  "test_permission": false,
+  "actual_execution_authorized": false,
+  "goal_complete": false
+}

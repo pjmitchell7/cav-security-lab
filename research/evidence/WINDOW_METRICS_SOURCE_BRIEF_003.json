@@ -1,0 +1,114 @@
+{
+  "schema": "can003-window-metrics-source-brief-v1",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "scope": "SOURCE_ONLY pure window-metric/clean-burden adapter; no I/O, model loading, actual scores/results, test execution or acceptance. Events/target evidence/latency/model size remain separate required components.",
+  "files": [
+    "window_metrics_003.py",
+    "test_window_metrics_003.py"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_seed": 42,
+  "tracks": [
+    "P1S1_joint",
+    "P1S1_metadata_joint",
+    "A_only"
+  ],
+  "input_records": "All32 records with original metadata row, original raw float64 times/raw boolean labels and saved test9 window arrays; declared manifest passed by future root-hash-bound caller. Pure adapter validates exact32/primary19/clean3/derived13/original6family populations, row identities, original64/hop32/gap>1s window geometry/continuity/labels, typed flags and finite nonnegative f32 scores.",
+  "cutoff_keys": [
+    "A",
+    "P1S1_full",
+    "P1S1_metadata"
+  ],
+  "decisions": {
+    "precision": "Widen persisted float32 scores to float64 before strict > against untouched float64 cutoffs",
+    "joint": "A_warning OR A>cutA OR ((NOT B_no_evidence) AND B>cutB)",
+    "A_only": "A_warning OR A>cutA",
+    "no_test_based_changes": true
+  },
+  "average_precision": {
+    "name": "calibrated-margin AP",
+    "joint_rank": "max((A-cutA)/(cutA if cutA>0 else1), (B-cutB)/(cutB if cutB>0 else1)); omit all-unavailable B component from max",
+    "warnings": "Only internal AP rank copy replaces A_warning windows with +inf as highest tied group, using existing audit_results.average_precision. Raw input9 scores MUSTremain finite, including warning windows; no NaN/raw score waiver.",
+    "A_only_rank": "Raw finite A score; same finite ordering as its calibrated margin",
+    "negative_support": "Partial B uses saved available-query maximum; all-no-evidence means absence, never a healthy observation or reason to drop windows",
+    "policy": "Frozen beforetest outcomes. Descriptive cross-channel weighting, not probability/log-odds; direct alarm flags computed separately. No epsilon/clipping/test-based rescaling or alternative rank selection. Reject unusable/nonfinite cutoffs/nonwarning ranks."
+  },
+  "reporting": {
+    "cohorts": [
+      "original19_primary",
+      "full32"
+    ],
+    "metrics": [
+      "TP",
+      "FP",
+      "TN",
+      "FN",
+      "precision",
+      "recall",
+      "F1",
+      "calibrated-margin AP",
+      "aggregate negative-window FPR",
+      "normal-only FPR",
+      "attack-background FPR",
+      "original6family counts/recall/precision/F1 and unweighted recall macro",
+      "derived family metrics separately",
+      "per-capture metrics/support/valid-invalid counts",
+      "all3clean capture episode/exposure/occupancy summaries"
+    ],
+    "support": [
+      "A_warning windows",
+      "B_no_evidence windows",
+      "B_partial_no_evidence windows",
+      "never remove unsupported/unknown windows from unconditional cohorts"
+    ],
+    "primary_rule": "Reuse existing audit_results.primary(row): benign OR capture lacks _masquerade; must reconcile19primary/13derived, not a new selected grouping",
+    "zero_denominators": "Retain existing helper conventions (precision/recall/F1 zero when denominator absent; FPR/AP None when appropriate). Macro requires all6 original family recalls defined and positive denominators; missing family cannot pass.",
+    "seed_summary": "All3seed values mandatory; arithmetic mean and SAMPLE standard deviation ddof1 as historical primary. Any population ddof0 supplementary must be explicitly named. Report defined count for undefined metrics; never pool predictions acrossseeds or selectbestseed."
+  },
+  "clean_burden": {
+    "episode_boundary": "Successive flagged valid window END times differ by more than1second OR continuity changes",
+    "exposure": "Union duration of all valid window [starttime,endtime] intervals per capture",
+    "occupancy": "Union duration of flagged valid window intervals/exposure",
+    "aggregate": "Sum capture-specific episodes/exposure/occupied seconds; never merge separatecapture clocks"
+  },
+  "development_gate": {
+    "sole_candidate": "P1S1_joint",
+    "primary_seed": 42,
+    "strict_targets": "original6family macro recall>0.70 AND primary19 pooled recall/F1>0.70 AND full32 pooled recall/F1>0.70 at same frozen operatingpoint",
+    "per_seed_gate": "Reporteachseed but no bestseed/control promotion",
+    "goal_complete_always_false": true
+  },
+  "reuse_sources": [
+    {
+      "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_results.py",
+      "sha256": "990c6d3255d264fd8e70cbfd4eeb180b453780cbb9a0dcdfcbdb8a62864fc696"
+    },
+    {
+      "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_events.py",
+      "sha256": "2dcc23d2ea367e72d4f9598b38bd6f727d61ecad60242704f898b0face3d2935"
+    }
+  ],
+  "test_pipeline_contract_sha256": "6f2d8dc54693d497b33bf777326447fe11ad3a888faca2d886381a8ce2401d46",
+  "fixtures": [
+    "strictnearfloat32 cutoff boundary",
+    "APgrouped ties/warnings/absentB/zero cutoff",
+    "partial support/unknown retained",
+    "cohort/family/seed conservation",
+    "threshold flags independent AP ranks",
+    "clean episodeexact1second/gap/continuity andintervalunion",
+    "undefined metrics/sample std and strict70 gate"
+  ],
+  "remaining_goal_requirements": [
+    "Historical injection-interval event hit/miss/unscorable andconditional median/p95 delays",
+    "Support-aware target-frame/sustained-after-first-second outcomes separately, not collateral-causation claims",
+    "Actual003 model parameters and separately declared batch1forward-only median/p95 latency/device/synchronization/scope",
+    "Full saved-data independent reconstruction and qualified representation/confirmation limits"
+  ],
+  "numerical_execution_approved": false,
+  "test_permission": false,
+  "goal_complete": false
+}

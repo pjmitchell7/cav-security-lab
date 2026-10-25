@@ -1,0 +1,15 @@
+{
+  "schema": "can003-calibration-first-chunk-terminal-v1",
+  "complete": true,
+  "verified_dead": true,
+  "worker_pid": 3668,
+  "launcher_pid": 6568,
+  "session": 49157,
+  "exit_code": 0,
+  "completion_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-v1\\captures\\ambient_dyno_drive_basic_short\\chunk-0000\\attempt-1\\COMPLETE.json",
+  "completion_sha256": "3037c1b05a1f3fe81ca3d4d4c936fd9b41516fd51b3d4b440b3b804ad9693fa6",
+  "throughput_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-v1\\captures\\ambient_dyno_drive_basic_short\\chunk-0000\\attempt-1\\THROUGHPUT.json",
+  "throughput_sha256": "6d9ec9cd3e2b3b151bd1b6acfc97fa9901e102b684c078943c4a4d968777c026",
+  "calibration_release_sha256": "fc0a860ae074ca801cd8dc9c0f105708b23fcd4a677ec0fbce58e984e9c5985b",
+  "source_range_complete": true
+}

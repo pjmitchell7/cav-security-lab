@@ -1,0 +1,112 @@
+{
+  "schema": "can003-calibration-first-chunk-resource-acceptance-v1",
+  "created_utc": "2026-10-25T13:11:52.130888+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "scope": "FIRST_PRODUCTION_CALIBRATION_CHUNK_RESOURCE_AND_BYTE_INTEGRITY",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "cache_manifest_sha256": "fdc12e9d6b5046a8340fafcc2851d2562b1abf248452b57bba2defb867e38884",
+  "calibration_release_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_SOURCE_RELEASE_003.json",
+  "calibration_release_sha256": "fc0a860ae074ca801cd8dc9c0f105708b23fcd4a677ec0fbce58e984e9c5985b",
+  "first_completion_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-v1\\captures\\ambient_dyno_drive_basic_short\\chunk-0000\\attempt-1\\COMPLETE.json",
+  "first_completion_sha256": "3037c1b05a1f3fe81ca3d4d4c936fd9b41516fd51b3d4b440b3b804ad9693fa6",
+  "first_chunk_complete_sha256": "3037c1b05a1f3fe81ca3d4d4c936fd9b41516fd51b3d4b440b3b804ad9693fa6",
+  "first_throughput_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-v1\\captures\\ambient_dyno_drive_basic_short\\chunk-0000\\attempt-1\\THROUGHPUT.json",
+  "first_throughput_sha256": "6d9ec9cd3e2b3b151bd1b6acfc97fa9901e102b684c078943c4a4d968777c026",
+  "throughput_sha256": "6d9ec9cd3e2b3b151bd1b6acfc97fa9901e102b684c078943c4a4d968777c026",
+  "first_worker_pid": 3668,
+  "first_launcher_pid": 6568,
+  "first_session": 49157,
+  "terminal_receipt": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_FIRST_CHUNK_TERMINAL_003.json",
+  "terminal_receipt_sha256": "ecec77bab00a1249deec7e6de9a12a15e83b78c147dd4e4913a4ec57e1d0fc08",
+  "verification_receipt": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_FIRST_CHUNK_RESOURCE_VERIFICATION_003.json",
+  "verification_receipt_sha256": "aead3567ed91c2cdbdf7c3999df5fa6ff415eaa9df991c1c0edae7bb64e27e09",
+  "first_capture": "ambient_dyno_drive_basic_short",
+  "first_chunk": 0,
+  "first_attempt": 1,
+  "first_start_row": 0,
+  "first_stop_row": 92672,
+  "first_frames": 92672,
+  "first_batches": 181,
+  "first_windows": 2895,
+  "maximum_projected_chunk_seconds": 3353.5046666673834,
+  "planning_basis": {
+    "first_measured_throughput_seconds": 1190.5,
+    "qualification_prefix_projected_92672_row_seconds": 1616.7523333336917,
+    "formula": "max(first measured throughput seconds, qualification prefix projection seconds) * 2 + 120",
+    "variation_multiplier": 2,
+    "fixed_overhead_allowance_seconds": 120,
+    "projection_is_guarantee": false,
+    "throughput_measurement_scope": "Calibration throughput only, not isolated-frame latency/accuracy"
+  },
+  "resource_observations": {
+    "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\FIRST_CALIBRATION_RESOURCE_OBSERVATIONS_003.jsonl",
+    "sha256": "f5d3bced1ee198044f38420e4012b694d8c9b1432a40fb53e455b77a03ab6806",
+    "samples": 2,
+    "peak_observed_working_set_bytes": 1299951616,
+    "maximum_observed_private_memory_bytes": 2149236736,
+    "free_ram_bytes_at_review": 5451980800,
+    "free_disk_bytes_at_review": 12314710016,
+    "working_array_limit_bytes": 2147483648,
+    "memory_interpretation": "2GiB guard applies to bounded working-array allocation plan. Windows total process private-memory metric2149236736 includes framework/runtime/context allocations and is NOT an independent measurement of working-array bytes. No claim total private commit<=2GiB."
+  },
+  "chunk_bytes": {
+    "actual": 10783762,
+    "frame_payload": 9730560,
+    "window_payload": 1004565,
+    "overhead": 48637,
+    "overhead_limit": 131072
+  },
+  "A_warning_rows_by_seed": {
+    "42": 106,
+    "43": 106,
+    "44": 106
+  },
+  "warnings_treated_as_healthy": false,
+  "unique_warning_positions_independently_replayed": false,
+  "fixed_calibration_chunks_total": 23,
+  "remaining_fixed_calibration_chunks": 22,
+  "fixed_calibration_captures": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "rows": 1063624,
+      "chunks": 12
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "rows": 932852,
+      "chunks": 11
+    }
+  ],
+  "remaining_calibration_output_upper_bound_bytes": 224525674,
+  "current_cumulative003_output_bytes": 265573209,
+  "calibration_complete_metadata_planning_total_bytes": 490098883,
+  "remaining_fixed_calibration_resource_prerequisite_satisfied": true,
+  "decision": "Resource and byte-integrity evidence supports continuing remaining22 oforiginalfixed23 calibration chunks under unchangedphase/source/childguards andseparately acceptedcontroller launch. No cohort, method, cutoff orwarning-policy changes.",
+  "required_child_guards": [
+    "Exact fc0a860a... calibrationrelease/currentacceptedsource/model/paritybindings andsame512batchgrid/92672maximumrows.",
+    "Every child7200second deadline, freeRAM>=1.5GiB/freeDisk>=8GiB, conservative2GiBworking-array plan andwhole003cumulative2GiB includingfailedattempts.",
+    "Fresh/preservedattempts, exactpriorCOMPLETE/hash/typed63tail/trace/sourceordinal chain, no overwrite/skipped/filteredrows.",
+    "Shared single numericallease/serialcontrollerownership andterminalsource checks; resourcefailures preserveattempt andstop ratherthan truncatepass."
+  ],
+  "evidence": [
+    "Exact3037c1... firstCOMPLETE and6d9ec9... THROUGHPUT bytes verified; all10sealedartifacts independentlystreamhashed includingNPY/NPZ asopaque bytes. Exactinventory/noextras/duplicates andactualbyteconservation match.",
+    "BEFORE.JSONcalnextrow0 andAFTER.JSONcalnextrow92672/18tracepaths/continuity0 agree withPROGRESScomplete_source_range/pid3668 andfirstchunk capture/range/previousnull. No arrays wereparsed.",
+    "118source/metadata bytehashes independentlyverified;11originalarray/modelpayloadbindings retainedunread. OWNER/FROZEN completebindingmap andfc0a release/23chunkstorage amendment/currentSOURCE receipts/protectedactualparity gate agree; existingacceptedrequire_parity metadata/bytehashcheck passes.",
+    "Observed92672frames/181batches and12arm/mode inference timing channels complete;1190.5second scopedthroughputmeasure. Allmissing-reference querycounts0;106mandatoryA-warningrows reportedperseed andnotclassifiedhealthy. Exactwarningrowpositions/reasons awaitartifactaudit.",
+    "Rootterminalecec77... recordssession49157exit0 andworker3668/launcher6568dead; independentcurrentGet-Process foundbothabsent. Numericalowner/serialqueuebothNone.",
+    "Existingresources() verifies currentfreeRAM5451980800/freeDisk12314710016bytes. Existingcumulativebudget helperpasses265573209bytes/current003outputs, allfailed/partialfiles included; no resourcepolicy exceptions introduced.",
+    "Conservative2\u00d7worseofactual/prefix plus120secondsoverhead produces3353.5046666673834<7200. Thispermits boundedcontinuation planning, whileeachchild stillmustpassitsactualdeadline/resourceguards."
+  ],
+  "limits": [
+    "Metadata/opaque-bytehash/resource review only: no arrayparse/modeldeserialization/neuralforward/NLLreplay ornewnumericaljob. Firstchunkscore/support/window/tracevalue correctness requires laterindependentfullartifactaudit/finalizer.",
+    "MeasuredTHROUGHPUT excludes some initialization/finalhash lifecyclecosts. Planningfactor/overhead isconservativeassumption, not aguaranteeofothercaptures/densities/device scheduling orfullcalibration completiontime.",
+    "Peakworking-set measurement1.299951616GB differsfromprivateprocessmemory2.149236736GB; no privatecommit orGPUmemory certification andno completeallocationbreakdown inferredfromtwoobservations.",
+    "This is resourcecontinuation evidence fororiginaltwo benigncalcaptures/23chunks only. No cutoff, benignriskburden, candidate/witness/accuracy/latency/test permission, physicalsignalqualification orgoalcompletion accepted."
+  ],
+  "scientific_calibration_accepted": false,
+  "candidate_accepted": false,
+  "test_permission": false,
+  "goal_complete": false
+}

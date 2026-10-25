@@ -1,0 +1,13 @@
+{
+  "schema": "learning003-screen-terminal-v1",
+  "complete": true,
+  "verified_dead": true,
+  "worker_pid": 9340,
+  "launcher_pid": 1016,
+  "session": 46080,
+  "exit_code": 0,
+  "screen_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\learning-screen-attempt-1\\SCREEN.json",
+  "screen_sha256": "9e066be932a05e6cd24a19a2bb32f9f7cfbf7d4ad674ce22b051b69ec9415a09",
+  "release_sha256": "c621b79603b22facab276edbf8fde9bcdf3e7d6332dc9fbdeb15d6595e316096",
+  "wall_seconds": 73.125
+}

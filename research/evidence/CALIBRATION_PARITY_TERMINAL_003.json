@@ -1,0 +1,33 @@
+{
+  "schema": "calibration003-parity-terminal-v1",
+  "complete": true,
+  "verified_dead": true,
+  "worker_pids": [
+    14252,
+    3280,
+    7552,
+    7568
+  ],
+  "observed_launcher_pids": [
+    22388,
+    12032,
+    23300
+  ],
+  "sessions": {
+    "whole": 21743,
+    "head": 40058,
+    "tail": 64877,
+    "compare": 37571
+  },
+  "all_session_exit_codes": 0,
+  "result_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-parity-attempt-1\\PARITY_RESULT.json",
+  "result_sha256": "762409dbf4ce5a96c3d057cbfbf4b06f3abb49ebf12ed22d4162133ff3e33037",
+  "qualification_release_sha256": "de6ada3cb38a168d5d561dab1edac64f28c85d5bea753acbeb4bbe7ad43c593b",
+  "stage_receipts": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-parity-attempt-1\\whole\\COMPLETE.json": "7433ebbc39765bf320aafbd5f2398cae68ce3cd03b5359f8c1069120b9ba8d37",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-parity-attempt-1\\head\\COMPLETE.json": "1cf9389ca6f878a707ece8286ca4eee787b2698c1517e39655b012b91ecc1818",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-parity-attempt-1\\tail\\COMPLETE.json": "be7486a3a156a0ce222667db16b90e635fcd171b17e5a08d10e4c334284c2903",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\calibration-parity-attempt-1\\compare\\COMPLETE.json": "921423e014c33be14d75a7d5b32213e6c6ae7161f268a001bf72abf2f5666ef3"
+  },
+  "scope": "All four distinct workers dead after successful owned stages; compare launcher PID not separately observed."
+}

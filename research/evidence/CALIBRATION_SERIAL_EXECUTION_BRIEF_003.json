@@ -1,0 +1,149 @@
+{
+  "schema": "can003-calibration-serial-execution-brief-v1",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "calibration_release_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_SOURCE_RELEASE_003.json",
+  "calibration_release_sha256": "fc0a860ae074ca801cd8dc9c0f105708b23fcd4a677ec0fbce58e984e9c5985b",
+  "purpose": "Reduce coordinator launch/poll overhead for already-declared complete calibration, without altering numerical worker or scientific gates.",
+  "adopted_first_chunk": {
+    "capture": "ambient_dyno_drive_basic_short",
+    "chunk": 0,
+    "attempt": 1,
+    "require_complete_and_terminal": true,
+    "throughput_acceptance_required": true
+  },
+  "remaining_work": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 1,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 2,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 3,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 4,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 5,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 6,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 7,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 8,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 9,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 10,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "chunk": 11,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 0,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 1,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 2,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 3,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 4,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 5,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 6,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 7,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 8,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 9,
+      "attempt": 1
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "chunk": 10,
+      "attempt": 1
+    }
+  ],
+  "ownership": {
+    "worker_field": "owned_numerical_job",
+    "controller_field": "owned_execution_controller",
+    "existing_serial_queue_must_remain_none": true,
+    "coordinator_policy": "Before any manual numerical launch inspect exact live registered controller PID/claim/state as well as worker/legacy queue. A live controller reserves the next fixed chunk even during child launch gaps. Never launch a competing manual worker. Existing numerical lease remains unchanged and exclusive.",
+    "failure": "Stop on any uncertainty; preserve own/foreign evidence. No auto retry, resume, forced termination or foreign-lock reclamation."
+  },
+  "resource_bounds": {
+    "worker_threads": 2,
+    "minimum_free_ram_bytes": 1610612736,
+    "minimum_free_disk_bytes": 8589934592,
+    "experiment_cumulative_new_bytes": 2147483648,
+    "worker_phase_seconds": 7200,
+    "controller_numpy_or_model_imports": false
+  },
+  "scope_limits": [
+    "No altered captures, ranges, model weights, thresholds or scientific criteria",
+    "No calibration finalizer, witness, test or candidate release",
+    "No actual numerical job or controller launch approved by this brief",
+    "Source acceptance and later root plan with actual first-chunk/resource/terminal pins required"
+  ],
+  "numerical_execution_approved": false,
+  "goal_complete": false
+}

@@ -6,11 +6,13 @@ The project follows **Evaluating the Effects of Message Identity, Timing, and Te
 
 ## Research checkpoint — October 25, 2026
 
-The latest detector engineering snapshot is in `research/autonomous_detector`, with review and execution receipts in `research/evidence`. Experiment 002 failed its calibration capability gate and was closed before test scoring. Experiment 003 changes conditional prediction capacity and tests elementary per-bit evidence. Synthetic learning qualification and independent replay passed. All three formal models (seeds 42, 43, 44) completed 20 epochs. The complete fitting bank and reference statistics were generated, and the independent bank artifact audit passed.
+The latest detector engineering snapshot is in `research/autonomous_detector`, with review and execution receipts in `research/evidence`. Experiment 002 failed its calibration capability gate and was closed before test scoring. Experiment 003 changes conditional prediction capacity and tests elementary per-bit evidence. All three formal models (seeds 42, 43, 44) completed 20 epochs. The complete fitting bank and reference statistics passed independent artifact review.
 
-No experiment 003 ROAD detection improvement has been established: the early learning screen, full calibration and attack evaluation remain pending. Source acceptance receipts describe implementation reviews; they do not establish detection accuracy. The next step is the predeclared necessary learning screen before committing to expensive downstream evaluation.
+The necessary fitting-only learning screen retained 87 common tasks across the three new models; this is not attack-detection evidence. Seven-capture scoring verification matched uninterrupted and fresh-process resumed scores, support, windows, history and traces exactly, and its result was independently reviewed. Full benign calibration has started under a reviewed serial launcher. The pure nine-channel candidate scoring kernel has passed source review; attack-test execution remains gated on complete calibration, witness checks and further actual pipeline verification.
 
-Snapshot manifests in `research/evidence/source-update-20261025*.json` record exact published file hashes. Receipt paths identify the original local execution workspace. Raw captures, model weights and numerical caches remain local. The unfinished learning-screen execution adapter is excluded from this snapshot.
+No experiment 003 ROAD recall or F1 improvement has been established. Native signal groups remain an externally informed diagnostic, and practical alert budgets and independent confirmation remain unresolved. These limits also apply if the eventual research metrics pass.
+
+Snapshot manifests in `research/evidence/source-update-20261025*.json` record exact published bytes. Receipt paths identify the original local execution workspace. Raw captures, model weights and numerical caches remain local. Unaccepted test-driver and window-metric implementations are excluded; their source contracts describe planned, gated work.
 
 ## Current work
 

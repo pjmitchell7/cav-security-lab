@@ -1,0 +1,70 @@
+{
+  "schema": "can003-test-scorer-source-brief-v1",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "scope": "SOURCE_ONLY pure numerical kernel; no source/model/data loading, actual test execution, threshold selection or candidate authorization.",
+  "files": [
+    "score_test_003.py",
+    "test_score_test_003.py"
+  ],
+  "api": "score_batch(packed,dataset,models,A_normalizers,guard)",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed_model_keys": [
+    "A",
+    "P1"
+  ],
+  "per_seed_score_channels": [
+    "A",
+    "P1S1_full",
+    "P1S1_metadata"
+  ],
+  "score_dtype": "float32",
+  "score_columns_in_existing_calibration": [
+    0,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    19,
+    20
+  ],
+  "B_support_columns_in_existing_calibration": [
+    4,
+    5,
+    10,
+    11,
+    16,
+    17
+  ],
+  "shapes": {
+    "score": "(n,9)",
+    "core_warning": "(n,3)",
+    "B_no_evidence": "(n,6)",
+    "peaks": "n tuples of6 peak records"
+  },
+  "invariants": [
+    "n integer1..512; fixed global512 batching retained by future caller",
+    "Reuse accepted A score inference and S1 arithmetic/float32 conversion/earliest-available tie winner exactly",
+    "Same P1 model object for full and metadata calls; no P0 model or P0 inference",
+    "infer_b_dual incidental S0 values may be discarded; no normalized S0 path, S0 test channel, reference or metric",
+    "Explicit unknown/history-unsupported/no-evidence flags; never silently healthy or excluded",
+    "No cutoffs, alarm tuning, model fitting/loading, filesystem I/O or actual data access in pure module",
+    "Conserve accepted working-array/resident-model resource checks; residency accounting must be explicit",
+    "Source fixtures only: exact invented calprojection, spy no-P0/no-S0 path, support/precision/tie/seed/resource failures"
+  ],
+  "future_requirements": [
+    "Independent source acceptance and actual fitting-only whole/split scoring parity for test9 channels",
+    "Complete benign calibration and independent artifact audit",
+    "Original all-seed common learning+crossing witness gate and independent actual witness audit",
+    "Root test permission, complete original32capture cohorts and original64/hop32/gap>1s rules",
+    "All metrics, per-family/derived/sustained target evidence and clean episodes/occupancy; no best-seed/control promotion"
+  ],
+  "numerical_execution_approved": false,
+  "test_permission": false,
+  "goal_complete": false
+}

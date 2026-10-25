@@ -1,0 +1,130 @@
+{
+  "schema": "can-test-scorer-source-acceptance-003-v1",
+  "passed": true,
+  "status": "ACCEPTED_SOURCE_ONLY",
+  "scope": "SOURCE_ONLY_PURE_NINE_CHANNEL_KERNEL",
+  "reviewer": "/root/signal_baseline_review",
+  "created_utc": "2026-10-25T13:39:50.203792+00:00",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "brief_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\TEST_SCORER_SOURCE_BRIEF_003.json",
+  "brief_sha256": "5b8854fa6243b1fbc4631c01079197654df55f3eb89e71263323fff791fb87be",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\bank_003.py": "6bf8b215bb9cc02e310652302c09ad80fcb1917370a3b74c6012b7cb53e531fc",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_002.py": "1892563642a963da8e2df09adbb38a6659b36393e0f2f2677a1d2f132927cb62",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_003.py": "d98b14cdd368d27f9678dccae0f2d4bddbbfed5cb84efb52f7bc9960af4f497a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\evaluate_calibration_003.py": "a53a60ae04fa4d0aaeedeb85db62ad420b64c23ad91a4d162ad019054a515cc5",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py": "9e72e07e301d6d8d4c826d52399b67162513a58d95db94407cb1407337194398",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\reference_bank_003.py": "eba508497859e490b9db5082efb7f129976190f665accdf3d0aee25c2b29e945",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\score_test_003.py": "7d1ec0f63b8747062a139904098acb521b23680ebdffbf3531758d34dce508d0",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py": "94e6e2bc87d28bf73aeee0a8c5432f9be175be0ad37ab3be68f22dead74061ac",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_evaluate_calibration_003.py": "86e0d4e1a6f05e522106bb1f92eabc3371a4df94b9ee57afddc607c8cee8d0f9",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_score_test_003.py": "873c84db67f75b7d505f3ebe40c5053bd990afe0f1e6380d29082ce4033c7b50",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\window_trace_003.py": "650e0e8b257bbd8d962212d1517e9dceae9806784e8079593377674d4040b74e"
+  },
+  "required_source_paths": [
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\bank_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\evaluate_calibration_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\reference_bank_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\score_test_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_evaluate_calibration_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_score_test_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\window_trace_003.py"
+  ],
+  "required_source_list_contract": "Exact19-path superset: accepted calibration required_sources plus this pure scorer and its tests. Future caller must bind/current-hash every listed path; module itself exposes no I/O or dispatch.",
+  "accepted_dependency_receipts": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_DRIVER_SOURCE_ACCEPTANCE_003.json": "a4bb37ac98b75a46e725e19813d5d0c9bc68852d1dd1727e4b1fa5bf8aa637db"
+  },
+  "api": {
+    "function": "score_test_003.score_batch",
+    "arguments": [
+      "packed",
+      "dataset",
+      "models",
+      "A_normalizers",
+      "guard"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "model_keys": [
+      "A",
+      "P1"
+    ],
+    "calibration_score_columns": [
+      0,
+      5,
+      6,
+      7,
+      12,
+      13,
+      14,
+      19,
+      20
+    ],
+    "calibration_B_paths": [
+      4,
+      5,
+      10,
+      11,
+      16,
+      17
+    ],
+    "result_keys": [
+      "score",
+      "core_warning",
+      "B_no_evidence",
+      "peaks",
+      "triage",
+      "timings"
+    ]
+  },
+  "source_scope_grades": {
+    "Exact candidate-only projection and model-call fidelity": 97,
+    "Precision/support/unknown coverage conservation": 96,
+    "Pure API and dependency evidence integrity": 96,
+    "Bounded resource and guard behavior": 94
+  },
+  "essential_checks_passed": true,
+  "evidence": [
+    "Exact new source/test hashes and19 required old/new dependency hashes verified. All5 supplied invented spy fixtures pass0.036seconds.",
+    "Loop/channel algebra and supplied cal-projection spy verify score columns0,5,6,7,12,13,14,19,20 and B paths4,5,10,11,16,17 exactly. A warnings unchanged.",
+    "Independent adversarial field-before-bit tie fixture uses competing field3/physical0 versus field1/physical63 andfield1/physical7 with near-f32 values; output correctly picks field1/physical7 after every bit cast tofloat32.",
+    "Independent supported-zero/absence/unknown-warning probes preserve explicit no-evidence flags, zero identities and mandatory unknown warning.",
+    "Independent same-P1 full/meta and poisoned S0/normalized-S0 spies verify six P1calls, same per-seed object, no P0 or normalized S0 path/results; shared adapter incidental raw S0 is computed then discarded as declared.",
+    "Exact integer nonnegative explicit resident bytes required, n1..512, three exact seed maps/A-P1 model keys, guard before each forward and accepted2GiB geometry/resident plan retained; invalid model/memory/seed/size fixtures reject.",
+    "No filesystem/model loader, numerical dispatcher, cutoff, gate, candidate authorization or test permission exists in this pure module. No accepted files edited."
+  ],
+  "limits": [
+    "No actual arrays, models, captures, controller/worker state or jobs accessed/launched; invented arrays and source-only spies only.",
+    "Numerical/inference parity on actual fitting-only whole/split runs, measured resource/runtime evidence, complete calibration and independent artifact audit, learned crossing witness and independent actual acceptance remain unverified and required before any test execution.",
+    "RUBRIC whole-pipeline detector effectiveness, legitimate-use budget, independent feature qualification and operational readiness remain Unverified. Source grades are code-contract assessments, not percentages of detector/security performance.",
+    "Accepted helper reuse is informed: reviewer authored calibration query_peaks earlier, which was separately independently accepted; new nine-channel scorer was authored by a different agent and independently inspected here."
+  ],
+  "actual_execution_authorized": false,
+  "candidate_accepted": false,
+  "test_permission": false,
+  "goal_complete": false,
+  "stop_decision": "SOURCE_TARGET_MET; actual caller/parity/test permission remain held"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "can-calibration-serial-source-acceptance-003-v1",
+  "passed": true,
+  "status": "ACCEPTED_SOURCE_ONLY",
+  "scope": "SOURCE_ONLY",
+  "reviewer": "/root/signal_baseline_review",
+  "created_utc": "2026-10-25T13:22:23.449819+00:00",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_calibration_serial_003.py": "3f7913dfd3cac9493d2522191fefa0132b3793158b0e92949bbaa429bf01b79c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_run_calibration_serial_003.py": "52ba5fb34e872e1801309cacfccd76bd6cdfa553beaeca029d0156b328997ae4"
+  },
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "brief_sha256": "6a923f77fb0628b56bb0001e543305db1b87535e3e776c346949c6a212e02823",
+  "calibration_release_sha256": "fc0a860ae074ca801cd8dc9c0f105708b23fcd4a677ec0fbce58e984e9c5985b",
+  "unchanged_numerical_driver_sha256": "a53a60ae04fa4d0aaeedeb85db62ad420b64c23ad91a4d162ad019054a515cc5",
+  "previous_held_receipt_sha256": "e7427869e5f0a1df49b6be1323c8e0328b22a244a3c3d79933c4c68bd76b1977",
+  "closed_findings": [
+    {
+      "id": "SER-F1",
+      "evidence": "Successful monitor exit requires observed CIM ancestry/exact executable+command+kernel creation and original child lease, matching completion PID, and both launcher/actual worker dead. Independent old exit0/no-lease/no-observation reproduction now rejects; no fallback remains."
+    },
+    {
+      "id": "SER-F2",
+      "evidence": "Every Popen is immediately tracked before any failable state write. Separate LaunchTracker retains registration/lock until terminal launcher+worker and verified completion; independent startup-live and dead-but-incomplete temporary-ledger probes both preserve controller claim even when numerical ledger/COORD are empty."
+    }
+  ],
+  "source_scope_grades": {
+    "Fixed scientific scope and unchanged numerical execution": 97,
+    "Evidence integrity and process identity": 96,
+    "Operability and exclusive controller ownership": 95
+  },
+  "actual_detection_and_runtime_grades": "Unverified: no controller or numerical job launched; source assessment is not detector effectiveness, measured22-chunk runtime, security certification or full-goal acceptance.",
+  "verification": [
+    "Exact3f7913df/52ba5fb3 and all4 required source hashes verified. All10 invented fixtures pass0.644seconds.",
+    "Independent focused fake-process/temporary-ledger probes close both old essential findings. No real process launched or ROOT controller/worker ledger registered.",
+    "Fixed22 remaining work items, source-calibration-release/first-chunk completion/progress/throughput/resource/terminal binding, all source hashes, predecessor/ranges/byte inventories, immutable own/source/root freezes, and no arbitrary retry/resume/adoption/kill/foreign-lock recovery inspected.",
+    "Exclusive controller claim and short COORD registration barrier preserve original owned_numerical_job and owned_serial_queue behavior; unmodified accepted child obtains/releases its own original shared numerical lease.",
+    "No NumPy/model/parser imports or numerical array replay. Actual CIM command+ancestry is queried once per child, then kernel creation-time identity checked while active.",
+    "Per-boundary resource checks retain2GiB whole003/free1.5GiB RAM/8GiB disk and8MiB controller metadata/log allowance; child7200seconds plus300second startup monitor bound retained.",
+    "Original a53a60ae numerical driver, immutable fc0a860a worker release and6a923f77 execution brief are unchanged."
+  ],
+  "limits": [
+    "Future root release must bind exact source/receipt/first-chunk/worker/model/input evidence before controller launch; this SOURCE receipt grants no actual execution.",
+    "Coordinator must honor the registered controller PID/lock/state through launch gaps; existing numerical workers intentionally remain unchanged. Foreign/manual launch policy is a documented requirement, not an OS-wide lock on unrelated software.",
+    "An unresolved launched child retains the claim for explicit root reconciliation. No automatic retry/resume/termination/unlock is permitted.",
+    "Controller validates typed metadata/byte/hash inventories; later independent numerical/calibration artifact audits remain required. No calibration finalizer, witness, candidate or test permission is created."
+  ],
+  "candidate_accepted": false,
+  "test_permission": false,
+  "actual_execution_authorized": false,
+  "goal_complete": false
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "can003-learning-screen-execution-amendment-v2",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "original_core_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\screen_learning_003.py",
+  "original_core_sha256": "7acd803de2788fbdad9e5bd28d7d2beb7b39b5b73c5cb63846c80d2b1b108d06",
+  "original_source_acceptance_sha256": "6e5eb147316883f1a25eb9dbd7b45646a13d90abc31e99fcdb72ee0b4ae2dd2b",
+  "vocabulary_path": "C:\\Users\\mitch\\Documents\\cav-security-lab\\data\\processed\\road-capture-v1\\vocabulary.npy",
+  "vocabulary_sha256": "0adcfa48bc0ad11302554199b4b4b7dc239227f804a2d122400b7aef7c746023",
+  "numerical_execution_approved": false,
+  "test_permission": false,
+  "scope": "Execution compatibility only: byte hash exact vocabulary metadata required by immutable bank/reference provenance. No vocabulary parsing; original learning calculations and gate unchanged."
+}

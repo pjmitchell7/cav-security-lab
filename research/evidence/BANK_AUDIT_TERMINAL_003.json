@@ -1,0 +1,14 @@
+{
+  "schema": "bank003-audit-terminal-v1",
+  "complete": true,
+  "verified_dead": true,
+  "audit_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\bank-audit-attempt-1\\AUDIT.json",
+  "audit_sha256": "f189c28e28e624e62d045bc09d9cf41b295b9c6ec080e13b81e9ac0fc7808e26",
+  "worker_pid": 16692,
+  "launcher_pid": 25132,
+  "session": 81399,
+  "exit_code": 0,
+  "root_release_sha256": "f6f2ede4daa7580a14f8ec67581c2fcf1e11a2d15bcf366c939f184b98ca05c9",
+  "wall_seconds": 308.70299999999406,
+  "observation": "Execution session exited 0; CIM found neither exact worker nor launcher PID."
+}

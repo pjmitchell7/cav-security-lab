@@ -1,0 +1,51 @@
+{
+  "schema": "can-bank-auditor-v2-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T11:49:37.394452+00:00",
+  "passed": true,
+  "scope": "SOURCE_ONLY_EXECUTION_COMPATIBILITY_ADAPTER",
+  "independent_reviewer": "/root/causal_signal_network",
+  "review_independence": "Reviewer did not build this adapter or original bank auditor. Original independently accepted arithmetic is reused unchanged; this review primarily independently certifies the new narrow executor/allowlist integration.",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_bank_003.py": "b82006d0698cc006caee8393653dbc75d33537ece0c6c4fc649cf9f30c7d3bdf",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_bank_003_v2.py": "441770d28ea94a60dd622aa5c2567054caefbe8e1fcf2a418ea8c7568fc7318f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_bank_003.py": "1d343587d11a7d8b3b5aa5f806682da8f7e8280ae52bb753accc86880175fa6f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_bank_003_v2.py": "06b754a62d81e5a711e7f9c50084fe8854603f6d35d1ec9560a4c020e2abcff1"
+  },
+  "dependency_review_receipts": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\BANK_AUDITOR_SOURCE_ACCEPTANCE_003.json": "5bce0a9b78ef592a7b0ab2dfb360addb0c579b1beb10f92e421bacdb10ac436b"
+  },
+  "execution_amendment": {
+    "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\BANK_AUDIT_EXECUTION_AMENDMENT_003_v2.json",
+    "sha256": "f8001e7e56e91a67d2ec93cb4bac712629e78f28f205629cdb498e3c2075e58c"
+  },
+  "findings": [],
+  "checks": {
+    "supplied_invented_fixtures_passed": 8,
+    "seconds": 2.608,
+    "inherited_tiny_algorithm_fixture": "Original invented seven-capture complete-bank/reference numerical audit passes through original core, without real payloads.",
+    "independent_negative_probes": [
+      "Six canonical path alias/sibling/relative/raw-uppercase-extension negatives reject.",
+      "Identical named selector copy outside exact canonical constant rejects.",
+      "Contradictory root source/input maps reject.",
+      "Opaque invalid-NPZ bytes are admissible only as metadata byte evidence when method/cache/root identities agree; root-unbound selector rejects.",
+      "AST confirms no writes/deletes of core attributes, setattr, dynamic execution or replacement of original numerical functions."
+    ],
+    "reviewed_invariants": [
+      "Only the exact pinned FIT_ROWS metadata can extend outside-cache numerical-suffix allowlist; original002 method and accepted preparation and root same-hash identity are mandatory.",
+      "No selector parser, raw-capture array parser, Torch/model parser or neural forward added; selector is byte hashed exclusively.",
+      "Both fixed original4dependency and adapter6dependency source acceptances required with exact schemas/current hashes.",
+      "Original core.load_numpy/core.audit_bank calls preserved without monkeypatch; AUDIT original schema/auditor SHA retained with explicit executor metadata.",
+      "Final bank PHASE full result/freeze/original release/terminal PID, queue/sharedlease, CPU/resource/output budget and own initial FROZEN/root/bank/cache conservation remain explicit."
+    ]
+  },
+  "limitations": [
+    "No actual bank/cache/capture/selector/model payloads were read and no numerical job was launched.",
+    "This source receipt grants no numerical execution permission, independent actual audit result, detector success, test permission or overall goal completion.",
+    "The executor adds only an execution allowlist exception; original numerical/statistical scientific scope and original audit limitations remain unchanged."
+  ],
+  "numerical_execution_approved": false,
+  "test_permission": false,
+  "goal_complete": false
+}

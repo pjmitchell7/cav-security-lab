@@ -1,0 +1,15 @@
+{
+  "schema": "can003-root-phase-schema-registry-v1",
+  "scope": "Exact coordinator phase identities, not execution authorization. Preserve actual bank release unchanged.",
+  "schemas": {
+    "003-bank": "can003-owned-fitting-bank-release-v1",
+    "003-reference": "can003-owned-fitting-reference-release-v1",
+    "003-bank-audit": "can003-owned-bank-audit-release-v1",
+    "003-calibration-parity": "can003-owned-calibration-parity-release-v1",
+    "003-calibration-chunk": "can003-owned-calibration-release-v1",
+    "003-calibration-finalize": "can003-owned-calibration-finalize-release-v1",
+    "003-calibration-audit": "can003-owned-calibration-audit-release-v1"
+  },
+  "historical_cache_rule": "Bank original release binds exact PREPARATION.json hash in input_hashes; no top-level cache_manifest_sha256 existed. Frozen artifact cache identity must match. Never retrofit actual immutable release.",
+  "numerical_execution_approved": false
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "can-window-trace-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T09:04:20.094910+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\window_trace_003.py": "650e0e8b257bbd8d962212d1517e9dceae9806784e8079593377674d4040b74e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_window_trace_003.py": "93031b3b1019ae57ce5cbfd704f086b3b9b760d39c69a418a0f7ed2d55897474"
+  },
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "scope": "Pure bounded provenance reducer only; no calibration/window writer or numerical permission",
+  "evidence": [
+    "All6 supplied stdlib invented fixtures passed independently0.030seconds after repairs.",
+    "Additional exhaustive independent oracles checked1001invented frames for6and18paths with randomizedJSONresume points, every original64/hop32 geometric window and final partial geometry. Ties, supportedzero, allabsence and float32subnormal values matched exactly; running deque remains<=64rows and exported state<=63rows.",
+    "Malformed future ordinals, nonrepresentable float32 decimal scores, reservedfield0, nonfinite/bool scalar misuse, beyond-int64 cursors and invalid path/schema states reject. Originalfield0/int64overflow acceptance findings were independently reproduced and then closed by exact current source.",
+    "No actual source/capture/cache/array/model/checkpoint read, inference, training or numerical job occurred. Pure standard-library code and invented Python records only."
+  ],
+  "accepted_behavior": [
+    "Per-frame reduction selects highest already-persisted float32score, then lowest available field1..65534 and physicalbit; window reduction selects highestscore, earliest available sourceordinal, thenfield/bit. Supportedzero takes precedence overabsence; absentidentity(-1,65535,-1) remains explicit.",
+    "Only exact Python float/int scalar domain accepted; finite nonnegative score must equal its float32roundtrip. Source ordinals/nextposition remain int64-safe; source order is contiguous and invalid observations do not advance state.",
+    "Every geometric64frame/hop32window is emitted independent of later gap validity, labels or support denominators. Restore validates complete63rowtail coverage/types/order and preserves resume emission geometry. No bulk per-frame persistence or expanded histories introduced."
+  ],
+  "integration_requirements": [
+    "Future writer must cast EACH query score into the declared persisted float32domain BEFORE frame/window tie reduction, not choose a float64winner then cast only its score.",
+    "Caller must enforce real native field membership and S0bit=-1 versus S1physicalbit0..63 per path. This generic helper cannot identify predictor/scorer path roles or establish that an input peak came from actual accepted scores.",
+    "Future state envelope must bind capture/source identity, exact cursor and prior completion/hash chain. Structurally valid helper state alone is not authenticated provenance or cross-capture protection.",
+    "Separate writer/auditor still owns original gap validity, labels, all-window support/absence/mandatoryA denominators, numerical score/threshold parity, scalar serialization and full corpus coverage."
+  ],
+  "actual_execution_approved": false,
+  "calibration_access_released": false,
+  "test_access_released": false,
+  "goal_complete": false
+}

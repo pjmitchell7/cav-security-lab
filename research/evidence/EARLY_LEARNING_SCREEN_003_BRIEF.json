@@ -1,0 +1,25 @@
+{
+  "schema": "can003-early-necessary-learning-screen-brief-v1",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "status": "Prospective design; no numerical authorization",
+  "population": "ALL declared qualified binary tasks, both outcomes, all7original fitting captures, all fixed-bank common INPUT-available contexts, seeds42/43/44; preserve absent and failed strata.",
+  "learning": "Exact saved float32 full/meta logits widened to float64 proper Bernoulli NLL; competence iff meanNLL_meta - meanNLL_full > 1e-6. No filtering by scores or normalizer availability.",
+  "necessary_condition": "Each seed task has BOTH outcomes competent in at least2fitting captures each; T is intersection across all3seeds.",
+  "proof": "Original gate requires competence C AND crossing W. Original passing tasks subset necessary C tasks, hence common original tasks subset T. Independently verified empty T proves fixed003 cannot pass for any cutoffs.",
+  "pass_meaning": "Necessary only. Nonempty T continues unchanged calibration and full witness gate. candidate_accepted=false/test_permission=false always.",
+  "failure_policy": "Only independent actual full-population/provenance/precision review can authorize early scientific closure of003; integrity/execution failures are unverified. Overall improvement goal continues.",
+  "advice": "Franklin independently confirmed the implication and complete-population/input-availability caveats before numerical inspection. Root has not inspected bank NLL outcomes.",
+  "resources": {
+    "threads": 2,
+    "working_bytes": 2147483648,
+    "seconds": 7200,
+    "output_bytes": 8388608,
+    "whole003_bytes": 2147483648,
+    "free_ram_bytes": 1610612736,
+    "free_disk_bytes": 8589934592
+  },
+  "numerical_execution_approved": false,
+  "candidate_accepted": false,
+  "test_permission": false,
+  "goal_complete": false
+}

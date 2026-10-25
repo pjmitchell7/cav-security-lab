@@ -1,0 +1,59 @@
+{
+  "schema": "calibration-parity003-source-acceptance-v1",
+  "created_utc": "2026-10-25T10:12:56.629003+00:00",
+  "passed": true,
+  "scope": "SOURCE_ONLY",
+  "independent_reviewer": "/root/causal_signal_network",
+  "review_independence": "Independent reviewer of new qualifier and tests/integration, not author. Previously authored chunked_state_003 helper is reused only under its separate independent acceptance; no fresh independence claimed for that helper.",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\bank_003.py": "6bf8b215bb9cc02e310652302c09ad80fcb1917370a3b74c6012b7cb53e531fc",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_002.py": "1892563642a963da8e2df09adbb38a6659b36393e0f2f2677a1d2f132927cb62",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_003.py": "d98b14cdd368d27f9678dccae0f2d4bddbbfed5cb84efb52f7bc9960af4f497a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\evaluate_calibration_003.py": "a53a60ae04fa4d0aaeedeb85db62ad420b64c23ad91a4d162ad019054a515cc5",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py": "9e72e07e301d6d8d4c826d52399b67162513a58d95db94407cb1407337194398",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\qualify_calibration_parity_003.py": "2a6bc4338b04abff469cb40bb8c1e3833cf7027beb0130b794ab8286a63a082b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\reference_bank_003.py": "eba508497859e490b9db5082efb7f129976190f665accdf3d0aee25c2b29e945",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py": "94e6e2bc87d28bf73aeee0a8c5432f9be175be0ad37ab3be68f22dead74061ac",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_evaluate_calibration_003.py": "86e0d4e1a6f05e522106bb1f92eabc3371a4df94b9ee57afddc607c8cee8d0f9",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_qualify_calibration_parity_003.py": "3423e6453ea3eda550a7383eab625f92a717f031e4447d0c839a84c0bc149687",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\window_trace_003.py": "650e0e8b257bbd8d962212d1517e9dceae9806784e8079593377674d4040b74e"
+  },
+  "dependency_review_receipts": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_DRIVER_SOURCE_ACCEPTANCE_003.json": "a4bb37ac98b75a46e725e19813d5d0c9bc68852d1dd1727e4b1fa5bf8aa637db"
+  },
+  "supersedes_held_review": {
+    "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_PARITY_SOURCE_REVIEW_HELD_003.json",
+    "sha256": "82de2cda293bacc29e8e09901d0c6b98d7e42b5797dc52d7e305ce374468c491"
+  },
+  "findings": [],
+  "checks": {
+    "invented_supplied_fixtures": 7,
+    "latest_fixture_seconds": 1.35,
+    "additional_independent_invented_probes": [
+      "unknown-ID count/final source reference identity",
+      "gaps, labels and original64/hop32 oracle",
+      "512 split exact typed boundary state",
+      "all-absent versus supported zero winner traces",
+      "self-PID rejection",
+      "unlisted predecessor artifact rejection"
+    ],
+    "producer_consumer_contract": "Exact current driver parity_sources and all PARITY_COMMON fields match producer result. Four immutable COMPLETE schemas/file sets/predecessor binding/ranges/captures and distinct-process identities align; separate actual review and root actual acceptance remain mandatory.",
+    "precision": "Exact dtype/shape/bytes including signed zero; float32 scores, typed support/labels/continuity/traces and typed final causal state.",
+    "resources": "Source-checked7200s owned phase/free-resource helper/shared lease/global003 budget/32MiB attempt and before-write reservations; not an actual execution measurement."
+  },
+  "limitations": [
+    "No actual capture/cache/checkpoint/model payloads read; no numerical qualification phase or live scoring launched.",
+    "No calibration, cutoff, heldout test, accuracy, detector improvement, independent actual acceptance or execution permission follows from this source receipt.",
+    "Actual four-stage fitting-only parity still requires a separate root release and independent actual evidence review."
+  ],
+  "execution_permission": false,
+  "actual_qualification_passed": false
+}

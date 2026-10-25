@@ -1,0 +1,15 @@
+{
+  "schema": "can003-bank-audit-execution-amendment-v2",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "reason": "Actual immutable bank requires fixed FIT_ROWS.npz provenance binding, while original audit execute rejects any outside-cache NPZ input. Original numerical core remains unchanged; new thin executor admits only this exact pinned selector for byte hashing, never array parsing.",
+  "original_core_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_bank_003.py",
+  "original_core_sha256": "b82006d0698cc006caee8393653dbc75d33537ece0c6c4fc649cf9f30c7d3bdf",
+  "original_source_acceptance_sha256": "5bce0a9b78ef592a7b0ab2dfb360addb0c579b1beb10f92e421bacdb10ac436b",
+  "selector_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\001-decoded-causal-context\\FIT_ROWS.npz",
+  "selector_sha256": "81fd5689126a5a07ced589383572a00b01582ad5d3f4278e5697c76634df3ba7",
+  "requirement": "Exact canonical selector declared by immutable002method and accepted preparation; root same SHA; byte-only. All raw recording/cal/test arrays remain forbidden. Both old-core and new-adapter source acceptance required. Algorithm/statistics/populations/resources unchanged.",
+  "numerical_execution_approved": false,
+  "test_permission": false,
+  "goal_complete": false
+}

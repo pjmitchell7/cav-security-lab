@@ -1,0 +1,45 @@
+{
+  "schema": "can-chunked-state-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T09:33:43.957661+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_003.py": "d98b14cdd368d27f9678dccae0f2d4bddbbfed5cb84efb52f7bc9960af4f497a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_chunked_state_003.py": "7d57b1ee94471dc1e63ed91ac4c494652c4e2ef17d446024b0e5bdef9677f610",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_002.py": "1892563642a963da8e2df09adbb38a6659b36393e0f2f2677a1d2f132927cb62",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_chunked_state_002.py": "e6e27df1285c8f40a89006abe05bef12c06497e72baabd535571cc0d9f05212e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\window_trace_003.py": "650e0e8b257bbd8d962212d1517e9dceae9806784e8079593377674d4040b74e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_window_trace_003.py": "93031b3b1019ae57ce5cbfd704f086b3b9b760d39c69a418a0f7ed2d55897474",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b"
+  },
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "prior_held_review": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CHUNKED_STATE_SOURCE_REVIEW_003_HELD.json",
+  "prior_held_review_sha256": "b42b75a99db476e1fffaf2f38d4e2be7af1f2440006b8953928f77fc29a6c6ef",
+  "scope": "Pure003 typed causal-boundary/window/trace helper source only; no driver or numerical phase authorization",
+  "decision": "Accept exact repaired helper source; verified continuity defect closed.",
+  "closed_findings": [
+    {
+      "id": "continuity-source-bound",
+      "evidence": "_tail now rejects run>corresponding global source_row and source0 nonzero run before downstream use. Independent exact prior two-row run7/metadata7 probe and a129-row late-tail +200 probe reject; original arrays remain unchanged. Internal gap increments, nonnegative/int64 and metadata-tail equality checks retained."
+    }
+  ],
+  "verification": [
+    "Exact source/test pins independently rehashed. All eight supplied invented fixtures passed0.483seconds.",
+    "Independent1001-row oracle for both calibration and test, with random1..118row chunk boundaries and original gap interruptions, checked all32-lattice starts/ends, maxima, any labels/warnings, all/partial support, gap>1s validity, global continuity and earliest-row/field/bit traces. No windows filtered.",
+    "Source review confirms calibration21/test9 seed-major channels, Aindices0/7/14 or0/3/6, B18/6 paths and only P1S0 full/metadata marked S0. S0 uses bit-1; S1 bit0..63; unavailable aggregate0 with explicit support and sentinel(-1,65535,-1).",
+    "Float32 persistence precedes query ties; supportedzero wins absence. Strict dtypes and source coverage, maxint64 ordinal, finite/nonnegative score/time validation, independent trace/score/support agreement, typed63row tail, copied predecessor state and exact causal identity/time/vocabulary checks are retained.",
+    "Window byte sums are explicitly enforced at347cal/143test including traces. Boundary accounting covers BOTH typed BEFORE/AFTER payloads plus conservative256byte NPYheaders and4096byte receipt within98304; supplied vocab106 fixture passes and oversized state rejects."
+  ],
+  "limitations": [
+    "Source-only acceptance: no actual ROAD/cache/capture/model/checkpoint payload read, no inference/fitting or shared numerical ownership job launched; active training untouched.",
+    "Caller must authenticate capture/source/model/method/phase and BEFORE/AFTER hash-chain identity and global coverage in separately reviewed driver. Helper does not prove arbitrary internally-consistent state originated from the source stream.",
+    "Caller supplies correct per-query frame peaks and task/native-field membership in persistedfloat32 domain; helper does not reconstruct model scores or native groups. Labels/core-warning meanings and unchanged cohort membership remain driver obligations.",
+    "Pure helper does not implement durable file/header/receipt enforcement, owned lease, resource checks, calibration cutoffs or scientific utility gates. Driver/source release and actual fitting parity/calibration/test permission remain separate.",
+    "No runtime, detector performance, industry qualification or goal-completion claim."
+  ],
+  "actual_execution_approved": false,
+  "goal_complete": false
+}

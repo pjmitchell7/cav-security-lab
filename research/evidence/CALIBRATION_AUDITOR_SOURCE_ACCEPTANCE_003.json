@@ -1,0 +1,93 @@
+{
+  "schema": "can-calibration-auditor-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T10:34:57.285824+00:00",
+  "passed": true,
+  "scope": "SOURCE_ONLY",
+  "independent_reviewer": "/root/causal_signal_network",
+  "review_independence": "Independent review of newly authored auditor/test integration. Reviewer did not build auditor or finalizer. Previously authored helper is independently accepted and not reused as an auditor certification predicate.",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_calibration_003.py": "5b3e6dceeeb24b0daab1a22e62f06b670cc1957753f6d3669a9e2b435546de4c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\bank_003.py": "6bf8b215bb9cc02e310652302c09ad80fcb1917370a3b74c6012b7cb53e531fc",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_002.py": "1892563642a963da8e2df09adbb38a6659b36393e0f2f2677a1d2f132927cb62",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_003.py": "d98b14cdd368d27f9678dccae0f2d4bddbbfed5cb84efb52f7bc9960af4f497a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\evaluate_calibration_003.py": "a53a60ae04fa4d0aaeedeb85db62ad420b64c23ad91a4d162ad019054a515cc5",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\finalize_calibration_003.py": "aba32ebff5f7a453bf9f46b2d9937def09a1c1f22a9ee6f8aff012cc5652dd35",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py": "9e72e07e301d6d8d4c826d52399b67162513a58d95db94407cb1407337194398",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\reference_bank_003.py": "eba508497859e490b9db5082efb7f129976190f665accdf3d0aee25c2b29e945",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py": "94e6e2bc87d28bf73aeee0a8c5432f9be175be0ad37ab3be68f22dead74061ac",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_calibration_003.py": "72b61cc5ff343a3941d456b35044ecdb74ce5dc454a4254e9b0080f84d57afa5",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_evaluate_calibration_003.py": "86e0d4e1a6f05e522106bb1f92eabc3371a4df94b9ee57afddc607c8cee8d0f9",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_finalize_calibration_003.py": "dd6d5a7f653e50dc881446a1c567ecfe0c9070d28fe2dd7dc65e170b1ac89750",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\window_trace_003.py": "650e0e8b257bbd8d962212d1517e9dceae9806784e8079593377674d4040b74e"
+  },
+  "required_auditor_sources": [
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_calibration_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_calibration_003.py"
+  ],
+  "informed_dependency_sources": [
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\bank_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\chunked_state_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\evaluate_calibration_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\finalize_calibration_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\reference_bank_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_evaluate_calibration_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_finalize_calibration_003.py",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\window_trace_003.py"
+  ],
+  "dependency_review_receipts": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_FINALIZER_SOURCE_ACCEPTANCE_003.json": "ceb70ef7be5cc6281b1349bed7f286d5b38a73f7905f258966c16ad468a7ebbe"
+  },
+  "supersedes_held_review": {
+    "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_AUDITOR_SOURCE_REVIEW_003_HELD.json",
+    "sha256": "e45a98cac444c9826873918d604fccb4b3d940d46bd46f84d4d53de0111813be"
+  },
+  "findings": [],
+  "closed_findings": [
+    "Mandatory canonical finalizer source acceptance, exact19 source hashes, conflict-free original phase maps present in root maps and rehashed before/after; original calibration device/terminal context bound.",
+    "Full20-array boundary key/dtype/shape schema plus independent raw original-source last2 known-ID payload/DLC/time/ref, gap resets, bus/unknown count, exact63 tail support/time/label/continuity and native trace membership. Prior resealed linked float64 boundary forgery now rejects."
+  ],
+  "checks": {
+    "supplied_invented_fixtures_passed": 10,
+    "seconds": 2.288,
+    "independent_probes": [
+      "Exact previous resealed matched AFTER/BEFORE float64 causal_payload probe now rejects with Boundary exact dtype/shape causal_payload.",
+      "Independent256-frame raw boundary oracle with2knownIDs, unknownIDs on boundary edges, multiple gaps including consecutive gaps, exact1second interval, DLC0..8 and typed payload histories passes.",
+      "Same-dtype unknown-frame count mutation rejects.",
+      "All19 finalizer dependency hashes match canonical accepted receipt."
+    ],
+    "source_review": [
+      "Original2cal geometry62387valid/89forced eachseed is explicitly conserved.",
+      "Independent64/hop32/gap>1 lattice, labels, max/support/partial, earliest AVAILABLE source/native task/physicalbit membership and canonical absence are checked.",
+      "Exact q995higher/full valid populations, strict burden and inherited independently accepted FAILED002 A cutoffs are compared with BENIGN_CALIBRATION_ONLY finalizer result.",
+      "Shared owned phase, root/source/model/reference/actual parity/finalizer provenance, resource floors,32MiB private/2GiB cumulative and7200second deadline remain explicit."
+    ]
+  },
+  "limitations": [
+    "No actual array/cache/capture/model/checkpoint payloads or numerical jobs accessed.",
+    "Artifact audit checks saved-frame maxima, source/member trace consistency and complete raw-source boundary state; it does not independently forward neural queries or prove within-frame field/bit tie winners.",
+    "This SOURCE receipt does not supply actual artifact audit, capability witness, cutoff/test permission, accuracy evidence or goal completion."
+  ],
+  "execution_permission": false,
+  "actual_audit_passed": false
+}

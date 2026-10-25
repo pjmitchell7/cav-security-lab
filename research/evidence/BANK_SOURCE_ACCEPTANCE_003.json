@@ -1,0 +1,61 @@
+{
+  "schema": "can-bank-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T09:18:43.135358+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\bank_003.py": "6bf8b215bb9cc02e310652302c09ad80fcb1917370a3b74c6012b7cb53e531fc",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\reference_bank_003.py": "eba508497859e490b9db5082efb7f129976190f665accdf3d0aee25c2b29e945",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_reference_bank_003.py": "11712d6394928e0374a421f7c5276f13130c02f7fdb2045b1a50ea03d9f27704",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\qualify_learning_003.py": "8cd52d602e36d7fab82ff2ea923704f14c909ccc1c6f164044bb6cb95ef77215",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\pilot_profile_003.py": "371d277aa462756ea3a26572d6e28d11230e75ef84d7bd4dafba65d9f24dbbb4",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_bank_003.py": "6fa11beb96ff3e166c882c6f560d7f1a379db438a5eb12c4f0301311fe46df32",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py": "94e6e2bc87d28bf73aeee0a8c5432f9be175be0ad37ab3be68f22dead74061ac",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py": "9e72e07e301d6d8d4c826d52399b67162513a58d95db94407cb1407337194398",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41"
+  },
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "cache_manifest_sha256": "fdc12e9d6b5046a8340fafcc2851d2562b1abf248452b57bba2defb867e38884",
+  "scope": "Fitting bank writer and full-fitting P1S0 reference source only; no numerical dispatch, bank result or calibration/test acceptance",
+  "prior_held_review": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\BANK_SOURCE_REVIEW_003_HELD.json",
+  "prior_held_review_sha256": "db5444c052f8879ed34dba9c09b5761c3a5753832ac95d03f9e2637a7a30d225",
+  "evidence": [
+    "Read repaired source against frozen bf43066 plan and prior held findings. All14 invented bank/reference fixtures independently passed4.956seconds.",
+    "Independently reran the exact prior four-row duplicate-empty-batch exploit with dataset geometry: rejected afterrepair. Negative batch, missing/duplicate rowranges, negative availableS0 inwriter/reference and wrongP1kind/pilot/method probes reject.",
+    "Existing fixtures verify all7NPYs forzero-query batches, final10rowemptybatch coverage, <=4096byte receipts/NPYheader bounds, commonseed/mode geometry abort, unavailableNaNs, exclusive writes and cumulative reservation denial. Reference fixtures cover evenordinary median/MAD,floor0.1,zeroMAD,allfitting population and absenttasks.",
+    "No actual bank/cache/capture/model/checkpoint payload, optimizer state or numerical ownership job was accessed. Invented arrays/fakeinference and temporary files only; original002 and active trainer sources untouched."
+  ],
+  "accepted_behavior": [
+    "Shared25byte INDEX for all12 seed/predictor/modality paths; float32[4,targetbits] logits and originalTorchS0 results storedfloat64[2,queries] perseed. Geometry, availability and target offsets must match exactly withoutintersection/filtering; unavailablequeries remain represented with finite emittedlogits/NaNrawS0.",
+    "Only finalP0B/freshformalP1B models with seed/config/status/checkpoint/source/20epoch history, exact tensor schema/finite state and originalbase/count buffers load. P1payload explicitly requireskindP1,pilotfalse,exactmethod. No A training/model is included.",
+    "Every batch commits seven exclusivelywritten/fsynced/hashverified uncompressedNPYs and bounded completion receipt. Reuse verifiesfile inventory/size/hash/dtype/header/support and exactdirectory/batch/rowrange. Finalization proves contiguous expectedbatch0..341, sums174602source rows and exact693944queries/3673222bits, includingzeroqueries and last10rows.",
+    "Freshbank reserves full228986264bytes before bank output allocation. Continuation subtractsonly fullyverified committed7file+completion actualbytes; allpartial/root/reference/failurebytes remainwhole003actuals. Remainingwholebank allocation and eachwrite are freshlychecked under cumulative2GiB/freeRAM/disk/7200phase guards.",
+    "Reference stage requirescompletebank andcache geometry, then usesall available selectedfitting values perseed/field/mode with ordinaryfloat64median/MAD,max1.4826MAD/0.1 scale. Optionalabsenttasks retained; perfield gatherbounded64MiBplan. Negative/nonfiniteavailable scores reject; no sample or calibration fitting substitution.",
+    "Exactrootmethod/source/format/profile/review/cache/modelbindings, pre/insidelease emptyserialqueue, shared numericalowner, releaseddevice,2threads,<=2GiBworking plan and reusedcache<=1GiB remain. Initial perphase release/FROZEN/cache/source conservation and exclusive failure artifacts preserve evidence."
+  ],
+  "resolved_essentials": [
+    "Directory/loop-bound batch identity and source-row sum close initial zeroquery coverage forgery.",
+    "Wholebank fresh/remaining aggregate reservation closes unusedBANK_BYTES planning gap.",
+    "Available rawS0 must be nonnegative in bothwriter and reference.",
+    "FormalP1payload kind/pilot/method checked explicitly in addition to configuration/status."
+  ],
+  "limitations": [
+    "This source review does not establish actualbank inference parity, observed score precision, reference correctness on real saved values, learned competence or resource/runtime success. Independent actualbank/reference auditor and exact root phase release remainrequired.",
+    "Continuation reuses only verified completed bank batches; it is not model training resume. Rebuildingpartialattempts consumesadditionalrealbytes and may fail resourceguards; no deletion/compression savings.",
+    "S0float64 storage retains originalTorch arithmeticprecision. Future counterfactual code must rebuild original64physical-position maskedTorchdtype/device reductions and demonstrate observedscore parity before strictcutoff witnesses; CPUfloat64fieldsum is not accepted substitution.",
+    "Window/capturestate writers,auditors,per-arm full benigncalibration,completefixedbank capability/witness gates and solecandidate tests remainheld. No decoder/physicalmeaning/industry-grade or globalgoal claim follows."
+  ],
+  "actual_execution_approved": false,
+  "bank_execution_approved": false,
+  "calibration_access_released": false,
+  "test_access_released": false,
+  "goal_complete": false
+}

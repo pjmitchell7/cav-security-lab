@@ -1,0 +1,56 @@
+{
+  "schema": "can-witness-bank-auditor-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T11:24:29.425414+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_witness_bank_003.py": "311b13dfa926da7c5a84611c583bdd40cd31897844316b1f74b37c8efca19c45",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_witness_bank_003.py": "cde579d7ee62e0249e99e93a1cd44a1ca6967f27e61a73463756093f5ac596f6",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_bank_003.py": "b82006d0698cc006caee8393653dbc75d33537ece0c6c4fc649cf9f30c7d3bdf",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_bank_003.py": "1d343587d11a7d8b3b5aa5f806682da8f7e8280ae52bb753accc86880175fa6f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552"
+  },
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "cache_manifest_sha256": "fdc12e9d6b5046a8340fafcc2851d2562b1abf248452b57bba2defb867e38884",
+  "scope": "SOURCE_ONLY_INDEPENDENT_FIXED_BANK_WITNESS_AUDITOR",
+  "decision": "Accept exact repaired independent auditor source. All held provenance/conservation defects closed; no actual numerical/result/candidate/test acceptance.",
+  "prior_held_review": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\WITNESS_BANK_AUDITOR_SOURCE_REVIEW_003_HELD.json",
+  "prior_held_review_sha256": "a274253be949d3ec8c0951f40917188d721783d7869e771204bcca5ea608be4f",
+  "closed_findings": [
+    {
+      "id": "bank-terminal-phase-provenance",
+      "evidence": "BankAUDIT originalbankrelease path/SHA and exactsuccessfulfinalBANK/PHASE/rootrelease/FROZEN identities validated. PHASEpath/hash anchored inORIGINALimmutablebank-auditphase inputmap; rewritingPID toanotherotherwiseallowedterminalworker stillrejects. Targetedfixtures independentlyrerun."
+    },
+    {
+      "id": "end-cache-ownfreeze-conservation",
+      "evidence": "END explicitrehash of every root input, bankartifact andcache.artifacts plus initialrootrelease andinitialownFROZEN digest. Independent non-root-enumeratedcache andownFROZEN mutations reject; callbackmutationfixturespass."
+    },
+    {
+      "id": "producer-result-phase-completion-coupling",
+      "evidence": "Result root_release_sha256 equals actualphase SHA andFROZENclaim, frozen_sha256 equalsactualFROZENbytes, worker_pid isstrictpositiveint equalstrictintCOMPLETE.pid andterminalset. Independently resealedWITNESS/COMPLETE forgeries reject forwronghashes,anotherallowedworker,bool,float,zero; validinventedidentitypasses."
+    }
+  ],
+  "verification": [
+    "Exact311b/cde5 andall7 requiredsource/dependency hashes independentlyverified. All12 currentinventedfixtures passed4.669seconds, process0.",
+    "Sourceindependence inspected: no produceranalysis/witnesscore/bankproducer predicates orneuralforward. Acceptedindependentbank-audit codec/geometry andlowleveloriginalnative64 Torchprobability kernels reused; own fullfloat64Bernoullilaw, normalization, replacements,NLLmeans,strata/predicates/intersection/reports reconstructed. Scalarclosed-formfixture verifiesS0law independently (finiteprecisiontolerance onlyfor mathematicaloracle; actualsavedS0 parity isstrictbitexact).",
+    "OriginalS0observed andeveryreplicatedflip geometry must reproduce rawsavedfloat64storage fromoriginaldevicefloat32kernel beforeflipping; finitebytes/dtype/support andULP/signedzero negatives reject. No allclose orS1substitution.",
+    "Independent strictNLLboundary probes fromsavedfloat32signedlogit1.9999999949504854e-6 yieldadv9.999994974307924e-7/fail;2.0000040876766434e-6 yieldadv1.0000015437938714e-6/pass, matching independentmath.log1p oracle. Completecanonical lossarrays/normalizedNumPymean order retained; nostreamsumchange.",
+    "1000 independent allqueryframeexclusion oracle cases matchwide/tiedmax/zeroavailable/absence/singleton/selectedqueryreplacement behavior. SuppliedwideMETADATAalarm andall3seedintersection/support/omittedcontext/absentstratum/strictf64cutoff/reportforgeryfixturespass.",
+    "Sourceconserves all174602originalselectedrows/693944queries/3673222targetbits across3seeds/all3arms/fullmetadata; ALLwide/binary/unavailable singlebitflip count/digests audited, no truncatedpass. Own exactfullcontext properNLL>1e-6 andactualqueryANDframelegal/probability/flipfullcross/flipMETADATAWHOLEFRAMElegal predicates,twocapturesbothdirections/commonall3seedtasks,soleP1S1 andcontrols-nopromotion retained.",
+    "OriginalproducerResult/FROZEN/COMPLETE/phase/SOURCE, fullbank/reference/audits/calibration/finalizer originalphase mergedmaps,rootmodeltriplets/checkpointPm/currenttransitiveSHAs andterminalworkers required; registryfixedschemas/historicalcacheinput rule explicit. Finalgate mathematics/caps remainseparatefrompriorparameterizationdiagnostics.",
+    "Futureownedstage checks7200seconds,full2GiBworkingplan,free1.5GiBRAM/8GiBdisk,whole003cumulative2GiB/allfailedoutputs,own32MiBprewrite,serialNone/sharedlease/freshattempt andinitial/endconservation. Actualfullruntime/memorynotmeasured."
+  ],
+  "limitations": [
+    "SOURCE_ONLY: no actual ROAD/cache/capture/checkpoint/model/logit/bankpayload read andnoactualownedjob. Tinyinventedprobability/tensor/filefixtures andSOURCEreceiptmetadata only. Activeworker untouched.",
+    "Futureexecution requires separateexactrootphase release/allprerequisites/terminalfreelease. ActualCUDAoriginalS0parity, completecapabilityoutcomes,resourceuse andindependentactualacceptance remainunverified. Anyfailure preservesoutputs; nopartial scope canpass.",
+    "Savedbanklogits are audited mathematically; neuralpredictions areNOTreplayed. Targetexclusion/fieldidentity/modelcompetence provenance depends on separatelyacceptedsource/actualparity/model/bankaudit evidence.",
+    "Necessarybounds are not trainedwitnesses; fittingbank query-local capability isinsample andnot packetattackrealism, authenticatedphysicalcausality, familycoverage, generalization or practicaldetectorutility.",
+    "No testpermission/industryqualification/goalcompletion."
+  ],
+  "actual_execution_approved": false,
+  "test_permission": false,
+  "goal_complete": false
+}

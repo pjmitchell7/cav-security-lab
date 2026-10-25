@@ -1,0 +1,17 @@
+{
+  "schema": "bank003-root-terminal-v1",
+  "complete": true,
+  "verified_dead": true,
+  "worker_pid": 20044,
+  "launcher_pid": 19368,
+  "token": "3464417c12614f3f93e19846008ebe79",
+  "bank_directory": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\bank-v1",
+  "bank_manifest_sha256": "8ef02f0664511eeb2a38c33c7b46fbf1eac016ee6dc83f0701572142239600fa",
+  "freeze_sha256": "f457474cd58af5c3389581fed99599e16fce928b024f685df7e88c425e0bb026",
+  "phase_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\bank-v1\\PHASE-1792927926402097700.json",
+  "phase_sha256": "badf70c1dcdae72b397d95354d6cf8abfd76fcccbccdec030891fbc59f25f24a",
+  "release_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\BANK_SOURCE_RELEASE_003.json",
+  "release_sha256": "85d0855793d1b78d758d9569a12059d8113c7c3ecd2041729366e76381823aeb",
+  "wall_seconds": 4697.578000000001,
+  "scope": "Producer terminal/provenance check only; independent bank audit still pending"
+}

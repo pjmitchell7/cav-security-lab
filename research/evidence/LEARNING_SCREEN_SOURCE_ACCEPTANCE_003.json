@@ -1,0 +1,50 @@
+{
+  "schema": "can-learning-screen-source-acceptance-003-v1",
+  "passed": true,
+  "status": "ACCEPTED_SOURCE_ONLY",
+  "scope": "SOURCE_ONLY",
+  "reviewer": "/root/signal_baseline_review",
+  "created_utc": "2026-10-25T11:20:56.788315+00:00",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "brief_sha256": "485815a730c50e197138d652e22e67d462e50baf2c6c4a56fe1f56888f29dc77",
+  "registry_sha256": "95a627f9db61e2d8cc856a379e7e823d5ff64ab38243c109e02ab1d4d615f2a4",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\audit_bank_003.py": "b82006d0698cc006caee8393653dbc75d33537ece0c6c4fc649cf9f30c7d3bdf",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\screen_learning_003.py": "7acd803de2788fbdad9e5bd28d7d2beb7b39b5b73c5cb63846c80d2b1b108d06",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_audit_bank_003.py": "1d343587d11a7d8b3b5aa5f806682da8f7e8280ae52bb753accc86880175fa6f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_screen_learning_003.py": "dba81c9105d6bde3edf470061e263ee0fe9fe3e4185fb289bae5b8055577448b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_witness_gate_003.py": "995f2d33348915e58d9d69aff5c0db68e1b336d12097bfc7827ff40731b50c24",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\witness_gate_003.py": "99095d0e1be6026f7ae6bdfbfa77974e5fdbdc39dd6e43ee2e071ff305e1a225"
+  },
+  "previous_held_receipt_sha256": "9ece6ddc24c6df748fbf8117be8724a3ba5a0dc7fff4402648e8805687a922b0",
+  "closed_findings": [
+    {
+      "id": "F1",
+      "evidence": "Own initial FROZEN SHA is captured immediately, compared before SCREEN and again before COMPLETE; COMPLETE seals the original SHA. Independent altered-valid-JSON freeze probe now rejects."
+    },
+    {
+      "id": "F2",
+      "evidence": "Original reference and audit phase_context now explicitly require pinned CACHE input and bank-context device. Independent omitted/wrong-cache/missing/wrong-device probes reject. Original reference resource profile/review/format identity and full populations are checked."
+    }
+  ],
+  "verification": [
+    "Exact final source/test and all8 required source dependencies hashed.14 supplied invented fixtures pass0.476seconds.",
+    "ASTs for proper_nll and LearningScreen are exactly unchanged from held9df source; mathematical evidence carries across the narrow guard repair.",
+    "Prior independent80 randomized all-context proper-NLL/ordered-mean/stratum/intersection probes passed;2000 C/W combinations confirm frozenG common task set is a subset of the necessaryC common task set.",
+    "All qualified binary tasks, both outcomes, seven captures and three seeds remain declared; unavailable/empty/failed strata retained. Canonical global-row order and strict1e-6 accepted-core reduction retained.",
+    "Complete original174602 source rows/693944 queries/3673222 target bits, exact batch geometry, independent actual bank audit/source/model-byte provenance and immutable upstream/cache/bank end hashes remain required.",
+    "No model parser/forward/Pm/calibration/test numerical data is used. Historical raw/weight provenance may be byte-hashed, explicitly reported separately from parsed selected fitting arrays.",
+    "Source/dependency review is informed: audit_bank_003 codec was authored earlier by this reviewer and already independently accepted; this screen implementation was authored by a different agent and independently inspected here."
+  ],
+  "conditions": [
+    "Future owned execution still requires exact fresh root release, actual complete bank/reference/artifact audit and terminal upstream workers, two threads/resources/shared numerical lease.",
+    "If the actual P1 necessary-task intersection is empty, only a separate independent actual result review may authorize early003 branch closure. A nonempty set requires the unchanged full calibration/witness gate.",
+    "candidate_accepted and test_permission stay false for every screen result; P0 cannot promote or replace P1. This is no detector performance or deployment certification."
+  ],
+  "candidate_accepted": false,
+  "test_permission": false,
+  "actual_execution_authorized": false,
+  "goal_complete": false
+}

@@ -6,9 +6,11 @@ The project follows **Evaluating the Effects of Message Identity, Timing, and Te
 
 ## Research checkpoint — October 25, 2026
 
-The latest detector engineering snapshot is in `research/autonomous_detector`, with review and execution receipts in `research/evidence`. Experiment 002 failed its calibration capability gate and was closed before test scoring. Experiment 003 changes conditional prediction capacity and tests elementary per-bit evidence. Its synthetic learning qualification and independent replay passed; a 100-update ROAD pilot completed. These checks establish implementation and learning behavior, not an improvement in ROAD detection accuracy. Resource profiling and formal evaluation remain pending.
+The latest detector engineering snapshot is in `research/autonomous_detector`, with review and execution receipts in `research/evidence`. Experiment 002 failed its calibration capability gate and was closed before test scoring. Experiment 003 changes conditional prediction capacity and tests elementary per-bit evidence. Synthetic learning qualification and independent replay passed. All three formal models (seeds 42, 43, 44) completed 20 epochs. The complete fitting bank and reference statistics were generated, and the independent bank artifact audit passed.
 
-The snapshot manifest `research/evidence/source-update-20261025.json` records exact file hashes. Receipt paths refer to the original local execution workspace. Raw captures, model weights, caches, and unfinished output arrays are not included.
+No experiment 003 ROAD detection improvement has been established: the early learning screen, full calibration and attack evaluation remain pending. Source acceptance receipts describe implementation reviews; they do not establish detection accuracy. The next step is the predeclared necessary learning screen before committing to expensive downstream evaluation.
+
+Snapshot manifests in `research/evidence/source-update-20261025*.json` record exact published file hashes. Receipt paths identify the original local execution workspace. Raw captures, model weights and numerical caches remain local. The unfinished learning-screen execution adapter is excluded from this snapshot.
 
 ## Current work
 

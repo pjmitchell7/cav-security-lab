@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-25",
+  "status": "Franklin advisory from independently audited actual pretest; not independent acceptance of a replacement",
+  "audit": {
+    "file": "experiments/002-change-and-conditional-evidence/calibration-pretest-audit-attempt-1/AUDIT.json",
+    "sha256": "dc95c47cc754b2de2a6e0a59b58ddaa9ca37f1d77308956bb47d3b4033ce940a",
+    "passed": true,
+    "complete": true,
+    "scientific_pretest_passed": false,
+    "wall_seconds": 189.812
+  },
+  "pretest": {
+    "file": "experiments/002-change-and-conditional-evidence/evaluation-chunked-v1/PRETEST_FEASIBILITY.json",
+    "sha256": "cd91a5794ecebd089ef6f72a22791bf1082ce7a32a54f20e2018d6e878f10dd5",
+    "calibration_captures": 2,
+    "frames": 1996476,
+    "valid_windows": 62387,
+    "forced_windows": 89,
+    "Bfull_cutoffs_seed42_43_44": [67.15056610107422, 72.81807708740234, 73.45246887207031],
+    "qualified_B_tasks": 413,
+    "qualified_binary_tasks": 103,
+    "binary_tasks_failing_each_seed": [103, 103, 103],
+    "maximum_single_bit_excess_all_widths_seed42_43_44": [39.98577449500049, 39.91494936838645, 39.98577449500049]
+  },
+  "mechanism": "The joint native-field probability, fixed scale floor and global maximum operating point make isolated-bit evidence structurally inaccessible. This is a sensitivity mismatch established before attack evaluation, not a measured failure rate or evidence that conditional context contains no information.",
+  "exact_distinctions": {
+    "single_bit_ceiling": "An allowed correction of magnitude at most4 changes an observed bit log mass by at most4 nats. With other field conditional logits unchanged from their marginal base, even UNMIXED positive contrast is <=4. Nonnegative fitting-reference centers and scale>=0.1 give standardized evidence<=40, below every actual Bfull cutoff. Shared identical uniform contamination contracts positive log ratios and cannot improve this ceiling. Finite4*tanh gives a supremum rather than an attained endpoint.",
+    "binary_prior_ceiling": "For a width1 field, the shared0.05 uniform mixture additionally caps any conditional/marginal positive ratio by log39, even with an otherwise unconstrained conditional predictor. The current floor gives a loose standardized ceiling<=36.6357. Thus changing only network capacity leaves the old mixed-score policy structurally bounded at the current normalization/cutoff.",
+    "common_wrong_capacity": "For observed fitted marginal p, the current conditional law cannot go below sigmoid(logit(p)-4). Its UNMIXED outcome-specific cap is log(p+(1-p)*exp4). A common wrong outcome can therefore have much smaller evidence than a rare outcome even before the shared prior. More epochs cannot remove this parameterization bound.",
+    "prior_removal_limit": "Deleting the shared prior alone cannot restore any binary or declared isolated-bit scenario at the CURRENT frozen normalization and cutoffs. A prospectively refitted/recalibrated alternative has different thresholds; its performance is unknown. Do not misstate this current-operating-point impossibility as a universal theorem against likelihood contrast.",
+    "normalization_limit": "Blindly reducing a common floor can rescale both evidence and the calibration maximum and preserve the same ordering. No floor or threshold sweep is justified. More general task-score heterogeneity and multiplicity are demonstrated competing mechanisms, not uniquely attributed by these caps.",
+    "learned_competence": "Actual reference and calibration scores plus mathematical ceilings do not establish that the trained conditional network learned useful payload relationships. The positive synthetic arithmetic toy is not trained-predictor evidence. Context availability does not establish familiar-domain support or semantic observability.",
+    "population_estimand": "Source confirms prepare_features.py chooses up to256 linspace rows per ID per fitting capture; features_002.py accumulates Bmarginal counts over ALL physically present fitting frames, while training_002.py averages bit loss then fields per selected row then rows. Hence reference marginal and conditional-training observation weighting need not describe the same population law, particularly across captures of different duration. Actual numerical distribution mismatch is not measured here. Full/meta shared-weight comparison and full benign calibration must remain; neither proper Bernoulli targets nor likelihood-ratio notation provides a true-null likelihood or e-process guarantee. Do not silently change marginal counts or add importance weighting as an undeclared third mechanism.",
+    "remaining_wide_fields": "Some wide-field necessary ceilings exceed the cutoff, but independently extremized marginal/conditional bounds need not correspond to an attainable outcome or context. Do not infer that those fields work, or that all relational detection is impossible."
+  },
+  "decision": "Close002 as a failed pretest branch with all weights, references, calibration and receipts unchanged. Do not open its test arrays. Advance a separately reviewed003 mechanism experiment that removes the marginal-relative output restriction and tests evidence at the elementary bit level, with factorial controls preserving attribution. No accuracy gain or completed overall goal is claimed.",
+  "provenance": "Keep current native groups for the immediate attribution experiment; external ROAD decoder provenance remains diagnostic. Fixed bytes are the preferred subsequent decoder-independent grouping control if the mechanism survives. Grouping changes do not cure the demonstrated score/capacity mismatch. A raw-only A packaging/provenance witness and reserved confirmation remain separate completion obligations.",
+  "scope": "Only saved JSON, source and algebra inspected. No arrays, models, new numerical workers, public downloads, threshold search or independent acceptance performed by this advisor."
+}

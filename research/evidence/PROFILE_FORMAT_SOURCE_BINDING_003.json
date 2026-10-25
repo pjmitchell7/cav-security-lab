@@ -1,0 +1,111 @@
+{
+  "schema": "can-profile-format-source-binding-003-v1",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "format": {
+    "schema": "can003-profile-format-v1",
+    "test": {
+      "scores_float32": 9,
+      "support_bool": 9,
+      "bytes_per_frame": 45,
+      "window_bytes": 143
+    },
+    "calibration": {
+      "scores_float32": 21,
+      "support_bool": 21,
+      "bytes_per_frame": 105,
+      "window_bytes": 347
+    },
+    "bank": {
+      "query_index_dtype": [
+        [
+          "global_row",
+          "int64"
+        ],
+        [
+          "field_code",
+          "int64"
+        ],
+        [
+          "bit_offset",
+          "int64"
+        ],
+        [
+          "available",
+          "bool"
+        ]
+      ],
+      "query_index_bytes": 25,
+      "logits": "Per seed float32[4,total_target_bits], order P0full,P0metadata,P1full,P1metadata; all qualified task-active queries including unavailable",
+      "target_logit_bytes_per_bit_all_seeds": 48,
+      "P1S0": "Per seed float64[2,total_queries], full/meta original Torch mixed-mass raw score, NaN unavailable",
+      "P1S0_bytes_per_query_all_seeds": 48,
+      "geometry": "Physical positions from immutable native layout; one query index shared across seeds/modes; no copied features/history"
+    },
+    "window_peak_trace": {
+      "granularity": "Per original window per B path; NO per-frame winner arrays",
+      "dtype": [
+        [
+          "source_row",
+          "int64"
+        ],
+        [
+          "field_code",
+          "uint16"
+        ],
+        [
+          "physical_bit",
+          "int8"
+        ]
+      ],
+      "bytes_per_B_path_per_window": 11,
+      "test_B_paths": 6,
+      "calibration_B_paths": 18,
+      "field_code_limit": 65534,
+      "absent": "source_row=-1,field_code=65535,physical_bit=-1; S0 joint-field physical_bit=-1",
+      "ties": "Earliest available original source frame, then deterministic lowest field/physical-bit order; supported zero score must not select an unavailable frame",
+      "buffer": "At most64-row winner buffer; bounded boundary-state allowance included, no bulk frame winner persistence",
+      "verification": "Future window writer/auditor must verify peak source identity, support, tie order and original score maximum; unchanged statistic/threshold"
+    },
+    "npy_header_bound": 256,
+    "bank_batch_rows": 512,
+    "bank_files_per_batch_all_seeds": 7,
+    "bank_receipt_bytes_per_batch": 4096,
+    "state_tail_receipt_bytes_per_evaluation_chunk": 98304,
+    "window_and_frame_npy_headers_per_capture": 8192,
+    "future_reserve_bytes": 268435456,
+    "compression": "None; uncompressed NPY payload+bounded headers, no cleanup assumed",
+    "scope": "Frozen resource format only; later formal bank/scoring/witness source and independent audit remain held"
+  },
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py": "94e6e2bc87d28bf73aeee0a8c5432f9be175be0ad37ab3be68f22dead74061ac",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_002.py": "60e15f8ae38c865de62e101dfdc13d00527df5701c6f148ce7a9fff142effa3b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\pilot_profile_003.py": "371d277aa462756ea3a26572d6e28d11230e75ef84d7bd4dafba65d9f24dbbb4",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_inference_003.py": "887dcec600804956b4ae64008dcffefa86daca17d06c155b8c568eb3610001c1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\training_002.py": "a98c97fb6a7c6ebc66a41b71ed481d0485c9b6d5c0d7745a7010e55f27b2e9a1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_002_runner.py": "1bf380f027da16d6b2fa4cb77674f182a6dad1399806566c0544624758afc5ff",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_003_runner.py": "e1d3b736083512866315b7a690ab58883854bec3c828d9e34e3ca251126e0479",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_pilot_profile_003.py": "73786e1ef951ecdb98f97ccb8479698ab8bade24d1d12350bb3c56789c6dbb00",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py": "9e72e07e301d6d8d4c826d52399b67162513a58d95db94407cb1407337194398",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\pilot_profile_002_v2.py": "4b93bfb97f9d50e952ccf65d1f2e02de0748b8dcecde55650a296b20581349e7",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b"
+  },
+  "scope": "Prospective resource accounting contract only; no formal bank/window artifact implementation or actual numerical result accepted",
+  "checks": [
+    "Test9float32+9bool=45bytes/frame; cal21float32+21bool=105bytes/frame.",
+    "Window base payload77/149bytes plus6/18B peak traces ofint64+uint16+int8=11bytes yields143/347bytes/window.",
+    "Shared query index3int64+bool=25bytes/query;3seeds*4target-logitpaths*float32=48bytes/targetbit;3seeds*2P1S0modes*float64=48bytes/query.",
+    "All qualified task-active queries/target bits including unavailable are planned, no compression/cleanup savings. NPY headers,7files/batch,96KiB per chunk state/tail/receipts and256MiB future reserve included."
+  ],
+  "future_writer_requirement": "Future formal writer/auditor must prove declared original-window source/support/winner/sentinel/tie policy. Current scoring003 frame_max diagnostic tie is physical-bit then original query; do not assume it implements FORMAT field/physical-bit window-trace order. Full query geometry permits later declared trace selection without changing max score.",
+  "actual_execution_approved": false,
+  "goal_complete": false
+}

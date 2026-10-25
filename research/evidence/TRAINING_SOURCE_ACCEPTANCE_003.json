@@ -1,0 +1,46 @@
+{
+  "schema": "can-training-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T08:38:03.372331+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_train_003_runner.py": "bee08fae87e05aa6b923df9b8e81efc9e0c29c6a79b2c77d3c5d6dc9635b53a4",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_002.py": "60e15f8ae38c865de62e101dfdc13d00527df5701c6f148ce7a9fff142effa3b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_resource_budget_003.py": "cc150b8365a2db5682bca1d3707f110883cb6d1563725dd1fe0ba5616d2aea92",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\training_002.py": "a98c97fb6a7c6ebc66a41b71ed481d0485c9b6d5c0d7745a7010e55f27b2e9a1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\qualify_learning_003.py": "8cd52d602e36d7fab82ff2ea923704f14c909ccc1c6f164044bb6cb95ef77215",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_002_runner.py": "1bf380f027da16d6b2fa4cb77674f182a6dad1399806566c0544624758afc5ff",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_network_002.py": "278a6880a83c7ece94e56cd3a45cc606a81bbcfb575f3da6de02627119a0a91f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_003_runner.py": "e1d3b736083512866315b7a690ab58883854bec3c828d9e34e3ca251126e0479",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11"
+  },
+  "scope": "Fresh-only P1-B pilot/formal trainer source; exact separate phase release and actual resource decisions required",
+  "verification": [
+    "Read actual trainer, tests, unchanged002 b_training_loss/cache binding and repaired fresh-only/device/review paths. All11 invented fast fixtures independently passed3.593seconds; fresh process import loads neither NumPy nor Torch.",
+    "Original formal resume allowed shallow history and unchecked optimizer replacement; all resume is now permanently rejected in this source before lease or checkpoint/config/model I/O. Unsafe helper/load path removed; forged20x1-update/lr9/dtype states remain untouched in negative fixtures. This acceptance does not certify resume.",
+    "Exact method/source acceptance, root003-pilot or003-train phase, immutable002 cache/fitting lineage and actual independent qualification audit passed/complete/scientific true plus exact c6edfe qualification/method identities must pass before real numerical work.",
+    "P1-B only uses unchanged002 native/query/row objective and packed global_row metadata parity. Same constructor/base+4*z/scale/seed initialization, properAdam.001wd1e-5,batch256,seed42/43/44. Fresh seed42pilot requires100successful updates, not attempted batches; formal fresh20epochs explicitly conserve all174602rows/683batches per epoch and persist permutation hashes.",
+    "Inherited finite module hooks catch hidden nonfinite activations; local parameter-identical subclass checks ALL64 final logits on direct forward_queries before masked BCE. Finite loss and gradients required beforestep; parameter finiteness afterstep. Mandatory unsupported/ineligible rows are not replaced with fabricated training loss.",
+    "SerialqueueNone pre/inside shared lease, canonical fixed paths, CPU/cuda0 explicit device without substitution, two-thread source environment, freeRAM/freeDisk/7200deadline and cumulative003 budget/reservations remain. Immutable reused cache<=1GiB is not copied; working minibatch plan<=2GiB.",
+    "Formal resource gate now requires passing independent reviews with exact method/cache/source/profile identity and matching device for pilotconfig/profile/review/release. Explicit failed review, CPUprofile/review forCUDA0 and conflicting evidence maps reject. Actual profiling source/result acceptance remains separate.",
+    "Fresh configuration/release/input/cache hashes are conserved at completion. Writable fsync atomic latest checkpoints and exclusive failure diagnostics preserve the last completed evidence; pilot weights are never loaded into formal fresh training."
+  ],
+  "limitations": [
+    "No actual ROAD cache/capture/checkpoint/model payload or pilot/formal training job was accessed/launched. Invented tensor/guard/temporary-file checks only.",
+    "Actual pilot, full source-to-score profiling/bank/format storage projections and independent resource decision are still required. This receipt is not numerical permission and cannot release formal ROAD training by itself.",
+    "Formal checkpoints are evidence-only in this version; --resume is unsupported and always rejected. Any recovery/resume requires new source review/version/release.",
+    "No detector gain, generalization, physical signal claim, threshold/calibration/test permission or goal completion follows."
+  ],
+  "actual_execution_approved": false,
+  "road_execution_approved": false,
+  "test_access_released": false,
+  "resume_supported": false,
+  "goal_complete": false
+}

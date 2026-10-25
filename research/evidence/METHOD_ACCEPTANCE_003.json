@@ -1,0 +1,54 @@
+{
+  "schema": "can-experiment003-independent-method-acceptance-v1",
+  "date": "2026-10-25",
+  "passed": true,
+  "independent_reviewer": "/root/signal_baseline_review",
+  "method_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\EXPERIMENT_BRIEF_003_EFFECTIVE.json",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "evidence_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\EXPERIMENT_BRIEF_003_EFFECTIVE.json": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\GOAL_CONTRACT.json": "2422d9ceebdeef062eab8f767e6c31d26eb8bd51bf86928b48de4c01d71cf1bd",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\METHOD_REVIEW_003.json": "beca727decd1415c0070b6e44c0267c3840f9a060f78214a7d586caba0fda8f0",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\METHOD_REVIEW_003_INDEPENDENT_HELD.json": "401f0c8713f524c3070a5a239340bce01edad83ea72f115f1bca55bddfe25fa5",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\PRIMITIVES_SOURCE_ACCEPTANCE_003.json": "e16545bfe341fe6d462444d484f3fa70da5196fd06c10e8ca0e7c554f1e16392",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_PRETEST_ACTUAL_ACCEPTANCE_002.json": "6915d5595c62b69cb40a17f1c95f7e95739ae348faa906cf417da576909ad4f1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\ACTUAL_MECHANISM_DECISION_002.json": "1341ba736a14ae643cae183cf5396a29b1cc1f5205a977680bc718d8a19b2d7e"
+  },
+  "scope": "Method acceptance for new source construction and the exact bounded synthetic qualification design only. Not a source release, numerical execution permission, ROAD phase release or detector acceptance.",
+  "acceptance_basis": [
+    "The002 completed independent artifact audit passed while its scientific feasibility gate failed. All103 binary Bfull tasks per seed have no mixed outcome-cap crossings at the frozen operating point. The proposed minimal same-parameter base+4*z replacement isolates removal of the demonstrated residual box; elementary per-bit contrast separately removes field-width mixture and fitted-MAD effects. Neither change is assumed to improve learned performance.",
+    "Exact P0/P1 initialization, architecture/buffers, scale4, optimizer, row order, full/meta schedule and ROAD20epoch batch256 rule stay fixed. Existing primitive source acceptance is acknowledged as separate evidence, not repeated numerical validation or trainer acceptance.",
+    "The exact synthetic manifest now defines two inverted routes, vocabulary/field IDs, target/current/history masks and absence, externalID3 context, DLCs, ages, payload/nuisance layout, capture and global ordinals, training-only counts and frozen float32 Jeffreys bases. Even/odd nuisance-popcount partition and1:63 C weighting are fixed prospectively. Missing history codes are0, consistent with actual002 feature construction.",
+    "Paired three-seed qualification uses zero-based epochs0..249, original PCG64 default_rng seed formula and original global-row/field/epoch metadata parity, complete4096-row populations, one-bit mean proper BCE, separate fresh optimizers and2000 updates per model. Heldout probability/BCE/contradiction/exclusion predicates apply to every seed/route/context, not an oracle or selected training example. CPU-only600second/32MiB failure-preserving bounds remain; runtime success is not presumed.",
+    "P0S0 is historical failed002 only; P0S1/P1S0 remain complete fitting/full-calibration diagnostic controls. P1S1 is the sole prospective test candidate, with same-weight metadata and unchanged A diagnostic. No best control/seed, cutoff reuse or pooled best metrics can substitute. A cutoff source is honestly the independently audited failed-pretest component, not nonexistent CALIBRATION_FROZEN.",
+    "ROAD fixed bank includes all original selected fitting contexts and qualified physical bits/outcomes. Competence requires full proper NLL lower than metadata over each complete task/outcome/capture population. Witness now requires both actual full-frame and query scores below arm cutoff, flipped full-query crossing, and complete counterfactual metadata frame below its separate cutoff with other query outputs fixed. A is outside this B-specific capability screen and remains in later full-cohort evaluation.",
+    "Both directions in at least2 captures and a nonempty common task intersection across all3 seeds are an explicit minimum capability screen. All failed/absent tasks remain reported; no final cohort or task is removed. Counterfactuals are query-local mathematical substitutions, not packet attacks or authenticated physical meanings.",
+    "Goal contract remains intact: original19 and full32 cohort/window/label/support denominators, six-family and sustained-target evidence, complete clean/attack-background burden, frozen operating points and independent result verification. Exposed external decoder track cannot alone complete the qualified-pipeline goal. No70percent milestone or industry-grade readiness is inferred from this method review."
+  ],
+  "resolved_review_findings": [
+    "Original0ccf52 effective draft lacked fully deterministic synthetic tensor/RNG detail and ambiguous query/frame witness language. Revised exact manifest and explicit both-query-and-frame/counterfactual metadata-frame conditions resolve those holds before outcomes.",
+    "Intermediate4ca47 draft retained nonzero absent history codes; final f2943d manifest uses route1[0,0,0] and route2[0,0,3] while preserving vocabulary-slot mapping. Prior drafts/review remain preserved."
+  ],
+  "qualification_execution_prerequisites": [
+    "Independent exact generator/trainer/runner source acceptance, tiny deterministic fixtures and source/config/input/count/mask/identity manifest hashes frozen before gradients. This method receipt alone cannot start training.",
+    "One free numerical lease, exact immutable qualification phase release binding this method/source acceptance, fresh owned attempt,2threads before imports, CPU tensors/models only,600second whole-phase deadline,<=2GiB working arrays,<=32MiB outputs and original freeRAM/freeDisk floors.",
+    "Fail nonfinite activations/logits/loss/gradients before optimizer/success; verify all6 final paired models complete250 epochs. Preserve any learned-capacity or resource failure without silent truncation/retry/tuning. Independently audit saved results before ROAD permission."
+  ],
+  "ROAD_phase_holds": [
+    "Exact bank/output schema, stable task/bit/outcome/source/capture/query identities, persisted precision, full/meta logits or sufficient independent reconstruction and counterfactual query-to-frame replacement proof must be separately source/auditor accepted before fitting/calibration evidence is used.",
+    "Fresh100-update fitting-only pilot, both-score source-to-score throughput measurement and complete cumulative artifact/runtime projection must pass before formal ROAD training.45bytes/frame is only a candidate/meta/A projection; bank/references/calibration/state/artifacts also count. No new expanded histories, full-test factorial arms, hidden passes/compression or overwritten failures.",
+    "All per-arm full valid benign calibration populations, strict higherq99.5 cutoffs, A forced/support parity and original62387 valid/89warning identities must reconstruct independently. Source scientific caps and empirical witness conditions must be audited using each exact scorer/normalizer and persisted precision; float tolerance never relaxes alarm flags.",
+    "Only all candidate gates passing plus independent source/parity/resume/resource/result releases can authorize soleP1S1 full32 tests. Source primitives or infinite loose cap do not release ROAD or establish useful prediction."
+  ],
+  "limitations": [
+    "This review read source/JSON evidence and hashes only. No actual arrays, checkpoints, trained-model inference, fitting, calibration or numerical jobs were loaded or run.",
+    "Bounded synthetic competence is functional qualification, not ROAD generalization. In-sample counterfactual witnesses are mechanism evidence, not attack accuracy or practical alert acceptance.",
+    "The marginal and conditional training measures remain different; no true-null likelihood ratio, e-process, joint probability, density validity, physical-cause or calibration guarantee is asserted.",
+    "Maximum elementary contrast loses weak-evidence accumulation and dependencies with unchanged bit marginals; unbounded logits increase confidence-error risk. Failed003 requires an explicit mechanism pivot, not after-result gate tuning."
+  ],
+  "actual_execution_approved": false,
+  "road_execution_approved": false,
+  "test_access_released": false,
+  "global_grade_issued": false,
+  "goal_complete": false
+}

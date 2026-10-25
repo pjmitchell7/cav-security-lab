@@ -1,0 +1,74 @@
+{
+  "schema": "independent-calibration-pretest-actual-acceptance-002-v1",
+  "date": "2026-10-25",
+  "passed": true,
+  "complete": true,
+  "scientific_pretest_passed": false,
+  "independent_reviewer": "/root/signal_baseline_review",
+  "audit_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\002-change-and-conditional-evidence\\calibration-pretest-audit-attempt-1\\AUDIT.json",
+  "audit_sha256": "dc95c47cc754b2de2a6e0a59b58ddaa9ca37f1d77308956bb47d3b4033ce940a",
+  "audit_frozen_sha256": "218a21c7942eb46be011b6bb1d99703e70be37a68a1f20f06ec3f215244336b7",
+  "root_release_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\CALIBRATION_PRETEST_AUDIT_RELEASE_002_v2.json",
+  "root_release_sha256": "ee7c10f2374aec4b095f300c6bfb7a217c4b297e9486232a9b80b36a3997b11f",
+  "source_acceptance_sha256": "469566a5f6912f38134ef3738eac7ae0675e5d274489ee84ddcaa2483e94d3a4",
+  "auditor_sha256": "56f596c657ad0a272506ebd2130acc6460df2b0fa6e675a1a602dd0ffdf30d81",
+  "fixture_sha256": "b916e0a06f428d55ff42722300cd54faa56ee9bb6426c5da1cb23d3568538b96",
+  "pretest_sha256": "cd91a5794ecebd089ef6f72a22791bf1082ce7a32a54f20e2018d6e878f10dd5",
+  "evaluation_frozen_sha256": "94d4c62546e098754c27c2321f60995fa6649795b064837f6c156b0e78fded79",
+  "queue_state_sha256": "2ee10f2bdace527a3be668a255755e2e179a2bcaf997af2cb0bf11a96390a618",
+  "terminal_status_sha256": "374af5a43bc31c7645b3ac6fd1b38d46106cbd607c21cc5b12cde1cf5249503a",
+  "capture_counts": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "full_windows": 33237,
+      "valid_windows": 33237,
+      "invalid_windows": 0
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "full_windows": 29150,
+      "valid_windows": 29150,
+      "invalid_windows": 0
+    }
+  ],
+  "Bfull_binary_capacity_summary": {
+    "42": {
+      "binary_Bfull_tasks": 103,
+      "tasks_with_any_mixed_outcome_crossing": 0,
+      "Bfull_cutoff": 67.15056610107422,
+      "maximum_mixed_excess_cap": 24.81275093098959,
+      "calibration_union_windows": 615,
+      "calibration_union_fraction": 0.00985782294388254
+    },
+    "43": {
+      "binary_Bfull_tasks": 103,
+      "tasks_with_any_mixed_outcome_crossing": 0,
+      "Bfull_cutoff": 72.81807708740234,
+      "maximum_mixed_excess_cap": 24.81275093098959,
+      "calibration_union_windows": 612,
+      "calibration_union_fraction": 0.009809736002692868
+    },
+    "44": {
+      "binary_Bfull_tasks": 103,
+      "tasks_with_any_mixed_outcome_crossing": 0,
+      "Bfull_cutoff": 73.45246887207031,
+      "maximum_mixed_excess_cap": 24.81275093098959,
+      "calibration_union_windows": 618,
+      "calibration_union_fraction": 0.009905909885072211
+    }
+  },
+  "verified_text_source_and_receipt_count": 149,
+  "verification_scope": [
+    "Exact accepted source/fixtures and immutable v2 root release bind the completed audit and its FROZEN receipt. All text source and JSON receipt bindings were rehashed; five chunk and two aggregation receipt hashes match audit and terminal queue lineage.",
+    "Artifact verification succeeded for all 62,387 original valid calibration windows. Scientific calibration cutoffs are finite, but all 103 binary Bfull tasks per seed fails the frozen strict-crossing feasibility predicate for both outcome suprema. Failed scientific gate remains enforced; no frozen calibration or test output directory/results is present.",
+    "Completed audit reports 189.812 seconds. Root reports shell 34303 exit 0 / actual worker 22752 dead; this review confirms ledger numerical owner null without running a new process probe."
+  ],
+  "limits": [
+    "JSON/source/hash receipt review only; no arrays, checkpoints, model inference, numerical audit rerun or test scoring was performed by this reviewer.",
+    "Binary array/checkpoint/DBC/backup byte hashes were conserved as audit/release evidence maps and were not reread here. Actual independent audit, rather than this receipt check, established their content identity and scientific reconstruction.",
+    "Cap non-crossing is a bounded-residual theoretical mechanism finding, not measured attack detection. Same-cutoff unmixed outcomes are descriptive and do not validate a new detector.",
+    "No detector gain, practical false-alert acceptance, industry certification, physical-cause claim or overall-goal completion follows."
+  ],
+  "test_access_released": false,
+  "goal_complete": false
+}

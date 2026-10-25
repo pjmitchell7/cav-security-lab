@@ -1,0 +1,60 @@
+{
+  "schema": "can-profile-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T08:43:00.770153+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_002.py": "94e6e2bc87d28bf73aeee0a8c5432f9be175be0ad37ab3be68f22dead74061ac",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_002.py": "60e15f8ae38c865de62e101dfdc13d00527df5701c6f148ce7a9fff142effa3b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\pilot_profile_003.py": "371d277aa462756ea3a26572d6e28d11230e75ef84d7bd4dafba65d9f24dbbb4",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_inference_003.py": "887dcec600804956b4ae64008dcffefa86daca17d06c155b8c568eb3610001c1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\training_002.py": "a98c97fb6a7c6ebc66a41b71ed481d0485c9b6d5c0d7745a7010e55f27b2e9a1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_002_runner.py": "1bf380f027da16d6b2fa4cb77674f182a6dad1399806566c0544624758afc5ff",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_003_runner.py": "e1d3b736083512866315b7a690ab58883854bec3c828d9e34e3ca251126e0479",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_pilot_profile_003.py": "73786e1ef951ecdb98f97ccb8479698ab8bade24d1d12350bb3c56789c6dbb00",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\inference_003.py": "9e72e07e301d6d8d4c826d52399b67162513a58d95db94407cb1407337194398",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\pilot_profile_002_v2.py": "4b93bfb97f9d50e952ccf65d1f2e02de0748b8dcecde55650a296b20581349e7",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b"
+  },
+  "format_sha256": "1e7886915d3a0c1e291789b8933c9472c6397a7a369bf5168e2982b313cca349",
+  "format_binding_receipt": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\PROFILE_FORMAT_SOURCE_BINDING_003.json",
+  "format_binding_sha256": "deefd449f228ed671cb7d0c33c801625e3143d0980455f7f8d23ee4daabf643b",
+  "scope": "Exact fitting-only profiler/dual-score adapter source and prospective storage format; no actual resource outcome or ROAD phase permission",
+  "independent_verification": [
+    "Read actual profiler, adapter and invented tests including repaired qualification/model provenance, generated evidence conservation and maximum query density. All14 fast synthetic fixtures independently passed0.223seconds.",
+    "Fresh process imported profiler/adapter with neither Torch nor NumPy loaded. Independently derived45/105frame,143/347window and25-query-index byte counts; exact FORMAT digest matches1e788691.",
+    "Adapter fixtures verify exact original S0 query arithmetic parity for P0/P1 both modes, one shared history encoding/query forward for bothS0/S1, empty/ineligible queries and nonfinite-all-bit rejection. No actual cache, capture, model/checkpoint payload, qualification output or worker was accessed; no numerical job launched."
+  ],
+  "accepted_source_behavior": [
+    "Fixed fresh003 profile path; exact root003-profile method/source/format acceptance and actual independent qualification audit schema/method/directory/c6edfe outcome binding required. SerialqueueNone before/inside shared lease, original pilot/model owners dead, explicit CPU/cuda0 device matching pilotconfig, two threads and7200seconds apply.",
+    "Exact100successful P1 pilot updates, method/cache/source/config/status/checkpoint/history and Adamstep evidence required; old A/P0 models must have final20epoch identity/history. Model-state keys/dtypes/shapes/CPU/finite tensors checked before load; exact full-fitting Jeffreys/count buffers remain.",
+    "One accepted target-excluded forward supplies original Torch S0 joint mixed-mass raw score and stable float64 elementaryS1; native target logits persisted float32, originalS0 float64 retained. Full/meta and P0/P1 support/query/offset geometry must match; all64 output logits must be finite.",
+    "Measure fixed8192 evenly selected fitting rows and all7fixed4096-row raw fitting prefixes with causal generation, A and all four P0/P1 full/meta dual paths. No cal/test arrays can be released/read; cal/test rows/windows derive from exact metadata only. SampleP1S0 normalizers are performance-only, missing references explicit; no formal normalization/cutoff fitting or accuracy claims.",
+    "Count full selected-fitting qualified-active query/target-bit totals from ID/DLC metadata. Runtime density bound now includes all layout IDs and legalDLC0..8, including unobserved selected pairs. All3seed future storage includes unavailable queries, allcal/solecandidate test arms, headers/state/receipts/checkpoints and existing/failed cumulative outputs.",
+    "Failed scalar storage/runtime plan is preserved as complete:true/planning_passed:false; it cannot release formal training. Guards enforce256MiB own output, cumulative2GiB additional/1GiB cache policy, freeRAM/freeDisk floors and<=2GiB conservative working-array plans.",
+    "Every persistent write reserves freshly and exclusively. Initial root release/FROZEN digest, generated FORMAT/sample-index/normalizer/bank artifacts and all bound source/input digests conserved; endPackedDataset verification rechecks packed cache artifact bytes. Sample-global-row receipt now retained."
+  ],
+  "resolved_findings": [
+    "Added exact actual qualification outcome/directory/schema provenance and stronger old model/pilot source/status/history/device validation.",
+    "Initial profile did not preserve/check own FROZEN/sample/index/bank evidence at completion; repaired generated-artifact inventory and initialFROZEN digest plus end packed-cache verification close that gap.",
+    "Initial runtime maximum query count used selected-fitting ID/DLC pairs only. Repaired layout-wideDLC0..8 maximum conservatively covers unseen active pair density without reading heldout arrays."
+  ],
+  "limitations": [
+    "Actual pilot/profile throughput, memory and cumulative-byte outcomes remain unverified. Source acceptance does not certify the schedule fits7200seconds or2GiB. Fitting-prefix density/headroom and pilot-to-formal timing are estimates, not runtime guarantees.",
+    "Format is a prospective resource contract. Formal bank/scoring/window/witness writers, exact trace winner/support/ties/sentinels, full saved-artifact audit and candidate phases remain separately held.",
+    "Original network/scoring/input helpers are reused; this is source/parity/resource review, not an independent physical decoder/model implementation or learned-competence result.",
+    "Only source and invented fixtures were used. No ROAD pilot/profile/training/calibration/test execution is authorized by this receipt alone; no detector gain or goal completion follows."
+  ],
+  "actual_execution_approved": false,
+  "road_execution_approved": false,
+  "test_access_released": false,
+  "goal_complete": false
+}

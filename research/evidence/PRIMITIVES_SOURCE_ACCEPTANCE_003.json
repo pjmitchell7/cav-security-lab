@@ -1,0 +1,31 @@
+{
+  "schema": "can-primitives-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T06:56:31.342674+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "scope": "Exact source primitives only; no method, learned-control, resource or numerical-execution acceptance",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_network_003.py": "27cae9eaac005def123a286f0823bb6d6e7dd7c09da6a41b05fab6296d6c3ffa",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_scoring_003.py": "8bbaf8e47564012bfcbe1261b218a0a875f1122f457a952b2fe7f6b31ca83002",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_network_002.py": "278a6880a83c7ece94e56cd3a45cc606a81bbcfb575f3da6de02627119a0a91f"
+  },
+  "verified_requirements": [
+    "P1 subclasses002 ConditionNetwork with inherited constructor, parameter/buffer shapes, seeded initialization, history encoder/direct forward and stale-cache guards. AST fixture verifies forward_queries differs solely by removal of tanh from4*tanh(head) to4*head. Base offset remains, A is the original ChangeNetwork alias.",
+    "Target/alias physical bits and entire own-ID history remain excluded; metadata payload mutation cannot change logits. Same seeded z and all support/attention outputs match002 in supplied fixtures, with only specified logit algebra differing.",
+    "Elementary score is positive observed-bit log Bernoulli marginal minus conditional in stable float64; max selected bit, then max eligible field/query per original source row. No mixture, field sum, width mean, normalizer, MAD, rank or score clipping is present.",
+    "Partial or empty targets and explicit false query support remain unavailable; raw unavailable entries are NaN, winners-1. Frame aggregate identity0 retains explicit no_evidence and eligible counts. Physical-bit then original query-index tie selection is deterministic.",
+    "All14 supplied invented fixtures passed independently in1.555seconds. Additional21 invented checks passed, including independent explicit sigmoid-probability/log arithmetic on7x64 logits, invalid boolean support/complex logits, nonfinite masked logits, masked nonbinary targets, row bounds/types, negative count/score, available NaN, unavailable raw zero, winner bounds, excluded-target NaN, weight/buffer version cache invalidation and output overflow.",
+    "P1 synthetic overflow propagates unclamped to infinite logits; elementary scorer rejects it, including masked positions. No actual data, fitting cache, checkpoint, calibration/test array, trained model or numerical job was read/launched. Existing002 source was not edited."
+  ],
+  "limitations": [
+    "Network primitive deliberately remains the one-line algebra change; it does not itself reject nonfinite head/logit output. Future owned trainer must fail on nonfinite activations/logits/loss/gradients before optimizer or success receipts; inference/scoring must reject nonfinite outputs. The tested scorer rejects nonfinite logits, but training enforcement is not implemented/reviewed here.",
+    "query_available is a caller-supplied support decision. The scorer checks dtype/shape/target completeness but cannot establish qualification, freshness, masks or target exclusion in an arbitrary caller. The future integration must bind/use the reviewed target-excluded forward path and immutable support policy.",
+    "This statistic is not a joint likelihood ratio, e-process, attack probability, decoder validation, trained relational competence, detector gain or industry-grade security evidence.",
+    "Actual003 method/2x2 design, learned toy competence, training/inference integration, fresh fitting references/calibration, resource projections and exact numerical releases remain separate pending gates. Source acceptance does not authorize actual jobs."
+  ],
+  "actual_execution_approved": false,
+  "goal_complete": false
+}

@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "pid": 19112,
+  "phase": "003-pilot",
+  "seed": 42,
+  "kind": "P1",
+  "formal_model": false,
+  "pilot_updates": 100,
+  "epoch": 1,
+  "optimizer_updates": 100,
+  "config_sha256": "35dd3576681823ac88c2914dccdffe4eb58fede6b46938b89a9cda7a65c5da69",
+  "checkpoint_sha256": "4545df58e9dec2f79d81e5b489d591d6c81d2afff9d98a08a40e9b0f14f7fc73",
+  "checkpoint": "checkpoint.pt",
+  "cache_manifest_sha256": "fdc12e9d6b5046a8340fafcc2851d2562b1abf248452b57bba2defb867e38884",
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_train_003_runner.py": "bee08fae87e05aa6b923df9b8e81efc9e0c29c6a79b2c77d3c5d6dc9635b53a4",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_002.py": "60e15f8ae38c865de62e101dfdc13d00527df5701c6f148ce7a9fff142effa3b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\features_002.py": "33ab00893666674a32b2eebaa17da5290cf9cc23facba35c25ae60aaeee00a3c",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\native_fields_002.py": "4e6c636bd6b23323b1fd3864a859004a8921ff223b1cb7ad28b003b36dbd8ad8",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_resource_budget_003.py": "cc150b8365a2db5682bca1d3707f110883cb6d1563725dd1fe0ba5616d2aea92",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\training_002.py": "a98c97fb6a7c6ebc66a41b71ed481d0485c9b6d5c0d7745a7010e55f27b2e9a1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\qualify_learning_003.py": "8cd52d602e36d7fab82ff2ea923704f14c909ccc1c6f164044bb6cb95ef77215",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_002_runner.py": "1bf380f027da16d6b2fa4cb77674f182a6dad1399806566c0544624758afc5ff",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_network_002.py": "278a6880a83c7ece94e56cd3a45cc606a81bbcfb575f3da6de02627119a0a91f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\decoder.py": "f6d127f378e64c5db362829a8ddc1b7550064b63eb9e861b79d0d24b34464d8b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\train_003_runner.py": "e1d3b736083512866315b7a690ab58883854bec3c828d9e34e3ca251126e0479",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11"
+  },
+  "wall_seconds": 25.937000000005355,
+  "resources": {
+    "resources": {
+      "free_ram_bytes": 3512864768,
+      "free_disk_bytes": 12666892288
+    },
+    "cumulative_budget": {
+      "schema": "can-cumulative-resource-budget-003-v1",
+      "passed": true,
+      "experiment_root": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence",
+      "packed_cache_bytes": 0,
+      "additional_output_bytes": 3519186,
+      "total_file_bytes": 3519186,
+      "packed_cache_files": 0,
+      "additional_output_files": 39,
+      "files": 39,
+      "directories": 6,
+      "planned_cache_extra_bytes": 0,
+      "planned_extra_bytes": 0,
+      "projected_packed_cache_bytes": 0,
+      "projected_additional_output_bytes": 3519186,
+      "packed_cache_limit_bytes": 1073741824,
+      "additional_output_limit_bytes": 2147483648,
+      "cache_remaining_bytes": 1073741824,
+      "additional_remaining_bytes": 2143964462,
+      "by_top_level": {
+        "qualification-audit-attempt-1": {
+          "packed_cache_bytes": 0,
+          "additional_output_bytes": 35934,
+          "files": 2
+        },
+        "qualification-attempt-1": {
+          "packed_cache_bytes": 0,
+          "additional_output_bytes": 2758169,
+          "files": 32
+        },
+        "pilot-v1": {
+          "packed_cache_bytes": 0,
+          "additional_output_bytes": 725083,
+          "files": 5
+        }
+      },
+      "policy": "Only recognized preparation/captures/** packed NPY filenames use separate1GiB cache; ALL remaining files including preparation metadata and preserved failed attempts share cumulative2GiB additional allocation; no deletion/inode discount/link traversal",
+      "availability_requirement": "Caller separately enforces freeRAM>=1.5GiB and freeDisk>=8GiB using resources() before allocation/growth"
+    }
+  },
+  "cuda": {
+    "peak_allocated_bytes": 170920960,
+    "peak_reserved_bytes": 192937984
+  },
+  "goal_complete": false
+}

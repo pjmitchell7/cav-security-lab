@@ -1,0 +1,57 @@
+{
+  "schema": "can-learning-qualification-source-acceptance-003-v1",
+  "created_utc": "2026-10-25T07:37:36.294499+00:00",
+  "passed": true,
+  "independent_reviewer": "/root/signal_round2_review",
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\qualify_learning_003.py": "8cd52d602e36d7fab82ff2ea923704f14c909ccc1c6f164044bb6cb95ef77215",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_qualify_learning_003.py": "a66cdf0cf39080850abe9fa4d3256b1ccec8beee8363cc47fe25cb14562b218b",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_002.py": "16f9c188d04119adc4bef4a644eaf3ac0ef43dff0e70ebb553d3469b73b48b11",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\network_003.py": "9c79601a7697d49b00b4cbf0553d9b1ad312c796676d610f57e08769c3d45b41",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\scoring_003.py": "ddb98dbd95c5288789a5995d1d5b5d54c36a368be0b61fceaa9f8ec5681c5e6e",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\training_002.py": "a98c97fb6a7c6ebc66a41b71ed481d0485c9b6d5c0d7745a7010e55f27b2e9a1",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\run_owned_audit.py": "2a49c5f0d582d78f23617117950d0256ec083608a3662e3f8514f47c290a095a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\resource_budget_003.py": "34ccb3510b700f210482c1de022ed59728833c6a399a4a7e2e8439d804100552",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_resource_budget_003.py": "cc150b8365a2db5682bca1d3707f110883cb6d1563725dd1fe0ba5616d2aea92",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_network_002.py": "278a6880a83c7ece94e56cd3a45cc606a81bbcfb575f3da6de02627119a0a91f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_network_003.py": "27cae9eaac005def123a286f0823bb6d6e7dd7c09da6a41b05fab6296d6c3ffa",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\test_scoring_003.py": "8bbaf8e47564012bfcbe1261b218a0a875f1122f457a952b2fe7f6b31ca83002"
+  },
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "method_acceptance_sha256": "0fef21e8f3e19cba97dc94d3060513feeeb0df056d4119da67c7e062fcaf2ad6",
+  "generator_sha256": "817645f90bc1747e2635c42b52bc10dfda5ec4c20aeef5dfe9bc9ef2b7a0f0bc",
+  "config_sha256": "7cc079fc874cf498df33260748d6c8765d710e7779c6f29f0ae9cd4b5f33c528",
+  "scope": "Exact generator, qualifier, storage guard source only; root numerical release still required",
+  "independent_verification": [
+    "Read full qualifier, tests, budget003/002, inherited ownership/resources helper, exact f2943d method and independent method acceptance. Confirmed current source hashes after repairs.",
+    "Independently reran17 fast invented qualifier/resource fixtures:16 passed,1 skipped solely because this Windows host cannot create a symlink without privileges. Explicit synthetic reparse-attribute rejection passed; cumulative sibling/failed-attempt accounting, reservations, relative/wrong-root/nonregular-path rejection passed.",
+    "A fresh stdlib-only process imported the qualifier with neither NumPy nor Torch loaded, checked exact generator/configuration manifest hashes and independently rejected a forged passed:true source receipt whose source hash map mismatched the qualifier.",
+    "No250epoch qualification, optimizer training job, actual ROAD array, fitting cache, checkpoint or learned model was executed/read. Source tests used only invented tensors/tiny temporary files. Existing002 source was not edited."
+  ],
+  "accepted_source_behavior": [
+    "Before numerical imports the fixed003 fresh attempt, prelease and insidelease serial_queue=None, shared numerical ownership, resource/deadline/storage checks, exact method/generator/config and root phase source/receipt bindings must pass. The fixed independent qualification source receipt must passed:true and bind every required source/test hash.",
+    "Generator exactly enumerates two inverted current/history teacher routes, even-popcount training and disjoint odd-popcount heldout nuisance contexts,1:63 outcome multiplicities, declared absence/masks/DLC/ages, identities and training-only Jeffreys counts. All generated input/identity/count/base hashes are published before any gradients.",
+    "Each seed42/43/44 trains paired P0/P1 from byte-identical initial state arrays, separate fresh Adam states, CPU tensors/models,2threads,250complete epochs of8batches512=2000steps/model, same PCG64 seed/epoch permutation and125presentations/mode. Proper one-bit BCE uses every prescribed row.",
+    "Forward hooks cover every module activation and returned floating tensor output, including hidden head infinity before old tanh saturation. Training checks availability/logits, finite loss and finite gradients before step, finite parameters after step. Nonfinite failures cannot produce successful qualification.",
+    "Full weighted heldout population is evaluated without dropping queries, for both routes/outcomes/all nuisance contexts. P1 uses strict legal probability>0.5 and fixed1e-6 separation from fitted marginal and same-weight metadata, route BCE advantage and fixed-input legal/flipped elementary-score separation. P0 checks its exact float32-base residual-box rare-outcome bound using the same stable logmass evaluation and strict probability<0.5.",
+    "Target/whole own-history and metadata payload invariances are exact; P1 permitted current/history companion sensitivity is required per route. Controlled masked-padding mutations test predictor exclusions, not a physical packet attack.",
+    "Accepted budget003 AST is identical to002 after only003 labels/schema/root substitution: all recognized packed-cache files including failures share1GiB; every other output/failed sibling shares2GiB; links/reparse paths rejected. Qualifier additionally enforces600seconds,32MiB attempt outputs and<=2GiB working-array planning, with resource checks on every callback and coalesced inventory5seconds.",
+    "Every JSON/checkpoint/heldout write reserves bytes freshly before persistent allocation; atomic replacement accounts for old/new overlap. Saved final checkpoints and heldout logits/identities/histories support later independent review. Deadline failure uses bounded emergency failure reporting only, never truncated success.",
+    "End-of-run revalidates all sources/receipts against the exact initial root release digest, exact original FROZEN file digest and regenerated hashes of all train/heldout inputs/identities/counts/base arrays. Failures preserve artifacts; shared lease cleanup retains uncertain ownership for reconciliation."
+  ],
+  "resolved_initial_findings": [
+    "Initial62fb3c source accepted any second receipt and omitted mandatory source-test pins; repaired source requires exact fixed independent passed source receipt and all required hash mappings.",
+    "Initial source lacked serial-queue guard and completion release/input conservation; repaired source checks serial owner before and after lease acquisition and exact initial release/FROZEN/all generated inputs at completion.",
+    "P1 probability0.5 predicate and stable P0 bound now follow root exactmethod interpretation without adding an extra0.5+1e-6 gate or relaxing alarm flags."
+  ],
+  "limitations": [
+    "No learned capability or runtime success is established. All six full250epoch actual models and saved evidence must pass independent actual qualification review before any ROAD phase.",
+    "600second/32MiB/CPU/working-array bounds are source-enforced limits, not evidence the full schedule fits them; failure must remain preserved without tuning/truncation/retry seed.",
+    "One actual symlink creation fixture was unavailable on this host; source logic is unchanged from reviewed002 and explicit reparse rejection was exercised.",
+    "This does not release ROAD fixed-bank, resource pilot, formal training, fitting references, calibration or test access; method and primitive source acceptance remain separate from learned/results acceptance."
+  ],
+  "actual_execution_approved": false,
+  "road_execution_approved": false,
+  "test_access_released": false,
+  "goal_complete": false
+}

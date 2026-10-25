@@ -1,0 +1,567 @@
+{
+  "schema": "independent-learning-qualification-003-audit-v1",
+  "passed": true,
+  "complete": true,
+  "scientific_qualification_passed": true,
+  "records": [
+    {
+      "seed": 42,
+      "kind": "P0",
+      "scientific_passed": true,
+      "gate": {
+        "passed": true,
+        "routes": [
+          {
+            "route": 1,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": true,
+            "all_context_probability_predicates": false,
+            "weighted_full_BCE": 0.012318147337599509,
+            "weighted_metadata_BCE": 0.08060296706753632,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 0.5935231588490745,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.7673894015956767,
+                "metadata_BCE": 4.0393905871351325,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.45638374276495763
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 0.00033288933350304794,
+                "metadata_BCE": 0.01776506833630467,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9996068698861921
+              }
+            ]
+          },
+          {
+            "route": 2,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": true,
+            "all_context_probability_predicates": false,
+            "weighted_full_BCE": 0.012402900783910015,
+            "weighted_metadata_BCE": 0.08048574479916985,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 0.5746868065776615,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.773980313719667,
+                "metadata_BCE": 4.148208132411036,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.44604694731277716
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 0.00031437041985038,
+                "metadata_BCE": 0.01591872277358469,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9996723497988657
+              }
+            ]
+          }
+        ]
+      },
+      "mutations": {
+        "target_and_whole_own_history_invariant": true,
+        "metadata_payload_invariant": true,
+        "permitted_companion_changes_prediction": true,
+        "permitted_companion_changed_rows": {
+          "1": 2048,
+          "2": 2048
+        },
+        "maximum_exclusion_difference": 0.0,
+        "maximum_metadata_mutation_difference": 0.0
+      },
+      "training": {
+        "epochs": 250,
+        "steps": 2000,
+        "permutation_digest": "df04946984aa32018e0848a5fe5ec3f7371558f4256e339c0d05841cf9fabbfc",
+        "parameters": 23600
+      },
+      "checkpoint_sha256": "1d7f9f5664015cc2fe96e196ef4ba0b91beeb0d9f4a1a4b7c8647f731b5f8985",
+      "heldout_sha256": "1553ba4430ff3353444a101586549fc1dae1f7c63d69ce57ee67e30db03338ac"
+    },
+    {
+      "seed": 42,
+      "kind": "P1",
+      "scientific_passed": true,
+      "gate": {
+        "passed": true,
+        "routes": [
+          {
+            "route": 1,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": false,
+            "all_context_probability_predicates": true,
+            "weighted_full_BCE": 4.5193605990050294e-05,
+            "weighted_metadata_BCE": 0.08069433089854963,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 5.01697430245237,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.001693461054410073,
+                "metadata_BCE": 4.000834537712362,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.9934805341688805
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 1.9030630618303903e-05,
+                "metadata_BCE": 0.01846988317134631,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9999518025833696
+              }
+            ]
+          },
+          {
+            "route": 2,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": false,
+            "all_context_probability_predicates": true,
+            "weighted_full_BCE": 8.485923217231776e-05,
+            "weighted_metadata_BCE": 0.08052613815655664,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 3.953435233475886,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.005288364931938506,
+                "metadata_BCE": 4.087629126816892,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.9811156882012029
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 2.2639036046004743e-06,
+                "metadata_BCE": 0.016921328812741783,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9999918349698623
+              }
+            ]
+          }
+        ]
+      },
+      "mutations": {
+        "target_and_whole_own_history_invariant": true,
+        "metadata_payload_invariant": true,
+        "permitted_companion_changes_prediction": true,
+        "permitted_companion_changed_rows": {
+          "1": 2048,
+          "2": 2048
+        },
+        "maximum_exclusion_difference": 0.0,
+        "maximum_metadata_mutation_difference": 0.0
+      },
+      "training": {
+        "epochs": 250,
+        "steps": 2000,
+        "permutation_digest": "df04946984aa32018e0848a5fe5ec3f7371558f4256e339c0d05841cf9fabbfc",
+        "parameters": 23600
+      },
+      "checkpoint_sha256": "9ab4fc82a94126f366e53e8d65374c79ff89e507986ace9de09f8cc7287f5ec8",
+      "heldout_sha256": "3078a62200747485613266a489b50ac1c4e0e0136e7495ab98c56647bfdff6da"
+    },
+    {
+      "seed": 43,
+      "kind": "P0",
+      "scientific_passed": true,
+      "gate": {
+        "passed": true,
+        "routes": [
+          {
+            "route": 1,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": true,
+            "all_context_probability_predicates": false,
+            "weighted_full_BCE": 0.012268153446235185,
+            "weighted_metadata_BCE": 0.08050642560004713,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 0.6059266120967807,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.7647845794004693,
+                "metadata_BCE": 4.107191752891536,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.46308481745225527
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 0.00032344827235845046,
+                "metadata_BCE": 0.016590785484309176,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9996359500152536
+              }
+            ]
+          },
+          {
+            "route": 2,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": true,
+            "all_context_probability_predicates": false,
+            "weighted_full_BCE": 0.012313369694616176,
+            "weighted_metadata_BCE": 0.08048734018846851,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 0.5841475437110087,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.7689144649344392,
+                "metadata_BCE": 4.141177847481216,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.4512630385885538
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 0.0003038285003332715,
+                "metadata_BCE": 0.016031935310805816,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9996914925588437
+              }
+            ]
+          }
+        ]
+      },
+      "mutations": {
+        "target_and_whole_own_history_invariant": true,
+        "metadata_payload_invariant": true,
+        "permitted_companion_changes_prediction": true,
+        "permitted_companion_changed_rows": {
+          "1": 2048,
+          "2": 2048
+        },
+        "maximum_exclusion_difference": 0.0,
+        "maximum_metadata_mutation_difference": 0.0
+      },
+      "training": {
+        "epochs": 250,
+        "steps": 2000,
+        "permutation_digest": "0f113ef1fae681d34196ed0789d222b7f0fa93889c65d08501f652836d5b0b23",
+        "parameters": 23600
+      },
+      "checkpoint_sha256": "6c50330ff98b28ddfcb59b801e9610d82b6a96b07b5f8d0113b76640b3c6683e",
+      "heldout_sha256": "539f1a931d5235f4fa7e4e8b7c457485b8f276946325ec03692fa61f285c14e7"
+    },
+    {
+      "seed": 43,
+      "kind": "P1",
+      "scientific_passed": true,
+      "gate": {
+        "passed": true,
+        "routes": [
+          {
+            "route": 1,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": false,
+            "all_context_probability_predicates": true,
+            "weighted_full_BCE": 7.376613221762935e-05,
+            "weighted_metadata_BCE": 0.08052214064961664,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 4.757770446830853,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.003457728670420055,
+                "metadata_BCE": 4.091123936859429,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.9915514375683717
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 2.005244113505118e-05,
+                "metadata_BCE": 0.01686179467803233,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9999413128349635
+              }
+            ]
+          },
+          {
+            "route": 2,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": false,
+            "all_context_probability_predicates": true,
+            "weighted_full_BCE": 8.454555087813925e-05,
+            "weighted_metadata_BCE": 0.08049876380796867,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 3.8715448881101056,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.00507434569126082,
+                "metadata_BCE": 4.117292800434784,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.9795041616302493
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 5.342374046668112e-06,
+                "metadata_BCE": 0.01642266798849543,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9999924734603889
+              }
+            ]
+          }
+        ]
+      },
+      "mutations": {
+        "target_and_whole_own_history_invariant": true,
+        "metadata_payload_invariant": true,
+        "permitted_companion_changes_prediction": true,
+        "permitted_companion_changed_rows": {
+          "1": 2048,
+          "2": 2048
+        },
+        "maximum_exclusion_difference": 0.0,
+        "maximum_metadata_mutation_difference": 0.0
+      },
+      "training": {
+        "epochs": 250,
+        "steps": 2000,
+        "permutation_digest": "0f113ef1fae681d34196ed0789d222b7f0fa93889c65d08501f652836d5b0b23",
+        "parameters": 23600
+      },
+      "checkpoint_sha256": "bd5ca7549fa85a2a237d156d984c469b7953ca076779bf61d934b7e3ac7a3f36",
+      "heldout_sha256": "07d36431432da70ae3eb504a3ef6640cdc7eb341687ec1e083e804d068ed9124"
+    },
+    {
+      "seed": 44,
+      "kind": "P0",
+      "scientific_passed": true,
+      "gate": {
+        "passed": true,
+        "routes": [
+          {
+            "route": 1,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": true,
+            "all_context_probability_predicates": false,
+            "weighted_full_BCE": 0.012409189475083248,
+            "weighted_metadata_BCE": 0.0805436785956976,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 0.5866389912849301,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.7731935162842978,
+                "metadata_BCE": 4.074035395278608,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.45262848628279767
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 0.0003332477796988893,
+                "metadata_BCE": 0.01715492118803236,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9996362549521391
+              }
+            ]
+          },
+          {
+            "route": 2,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": true,
+            "all_context_probability_predicates": false,
+            "weighted_full_BCE": 0.012539955199941099,
+            "weighted_metadata_BCE": 0.0804856945434283,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 0.5583112637544823,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.7830881873625464,
+                "metadata_BCE": 4.148508020060755,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.43690098470494176
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 0.0003090308798997442,
+                "metadata_BCE": 0.01591391159870884,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9996886209756243
+              }
+            ]
+          }
+        ]
+      },
+      "mutations": {
+        "target_and_whole_own_history_invariant": true,
+        "metadata_payload_invariant": true,
+        "permitted_companion_changes_prediction": true,
+        "permitted_companion_changed_rows": {
+          "1": 2048,
+          "2": 2048
+        },
+        "maximum_exclusion_difference": 0.0,
+        "maximum_metadata_mutation_difference": 0.0
+      },
+      "training": {
+        "epochs": 250,
+        "steps": 2000,
+        "permutation_digest": "cac44fe580c78c292d88e6e472ba4541968e5aedcd0bf22bb57cea9f5d738bf2",
+        "parameters": 23600
+      },
+      "checkpoint_sha256": "2cf29aa2d09ca639202a35aa99591aeae57e15d90b1a675932765d26d0c8de30",
+      "heldout_sha256": "0b29fdd70b971a4a5dfbd0dfab03cac7b79fbc1847c17be096a0ee09447a62e8"
+    },
+    {
+      "seed": 44,
+      "kind": "P1",
+      "scientific_passed": true,
+      "gate": {
+        "passed": true,
+        "routes": [
+          {
+            "route": 1,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": false,
+            "all_context_probability_predicates": true,
+            "weighted_full_BCE": 0.00013748344231767742,
+            "weighted_metadata_BCE": 0.08052075009406574,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 3.9625568925013197,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.006055721649306188,
+                "metadata_BCE": 4.0923842574244835,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.9812871612062748
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 4.354315331785982e-05,
+                "metadata_BCE": 0.01684037696183691,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.999903769659413
+              }
+            ]
+          },
+          {
+            "route": 2,
+            "passed": true,
+            "derived_rare_probability_bound": 0.4680738289308343,
+            "bounded_impossibility_respected": false,
+            "all_context_probability_predicates": true,
+            "weighted_full_BCE": 0.0001789202699161104,
+            "weighted_metadata_BCE": 0.08049020468764494,
+            "weighted_marginal_BCE": 0.080486635844935,
+            "weighted_BCE_advantage": true,
+            "all_fixed_input_flip_scores_separated": true,
+            "minimum_flip_minus_legal": 3.098317631702844,
+            "per_outcome": [
+              {
+                "c": 0,
+                "count": 32,
+                "full_BCE": 0.010824763148474624,
+                "metadata_BCE": 4.13299273252063,
+                "marginal_BCE": 4.143867197613944,
+                "minimum_legal_probability": 0.9555906907350932
+              },
+              {
+                "c": 1,
+                "count": 2016,
+                "full_BCE": 9.938636923118119e-06,
+                "metadata_BCE": 0.01616476773791497,
+                "marginal_BCE": 0.015988531689871376,
+                "minimum_legal_probability": 0.9999873191625313
+              }
+            ]
+          }
+        ]
+      },
+      "mutations": {
+        "target_and_whole_own_history_invariant": true,
+        "metadata_payload_invariant": true,
+        "permitted_companion_changes_prediction": true,
+        "permitted_companion_changed_rows": {
+          "1": 2048,
+          "2": 2048
+        },
+        "maximum_exclusion_difference": 0.0,
+        "maximum_metadata_mutation_difference": 0.0
+      },
+      "training": {
+        "epochs": 250,
+        "steps": 2000,
+        "permutation_digest": "cac44fe580c78c292d88e6e472ba4541968e5aedcd0bf22bb57cea9f5d738bf2",
+        "parameters": 23600
+      },
+      "checkpoint_sha256": "3bd881bf711eaa75d5270dc643a7970e703232937b9fd8bff951d33328b9456d",
+      "heldout_sha256": "8fcb3af5ee2a63fedfc54fd808377e5d87cd3af8f9ff1dce2bd9b12741c9f65c"
+    }
+  ],
+  "frozen_sha256": "2326798779a307d425d443419b2d91e744b6d071e9b7e10ad7ad4ced35f8aba5",
+  "goal_complete": false,
+  "method_sha256": "f2943d0868a18de0e78f13cff93c5f5a18f9778875e5ba6afd0ef4ec5d5e4490",
+  "qualification_directory": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\003-elementary-conditional-evidence\\qualification-attempt-1",
+  "qualification_sha256": "c6edfe153aa2c07e6fd458a79b6d7c92a18bffae35707677c1166dde25a15f52",
+  "limits": [
+    "Accepted002/003 network classes reused for CPU architecture replay; not a fresh network implementation. Independent teacher/count/type/order/CE/score/gate and mutation construction; no qualifier generator/gates or scoring003 arithmetic called.",
+    "No optimizer updates/retraining. Checkpoint Adam/history/order/step/source claims are conserved and independently checked; historical training BCE cannot be independently reconstructed without retraining.",
+    "Invented functional fixture only: no ROAD arrays, generalization, detector gain, qualified decoder pipeline or deployment acceptance."
+  ],
+  "auditor_sha256": "fcaaa4e54f87dc3450444bba05158446771879d53170f16223972fb8990c4668",
+  "root_release_sha256": "1bce2165404b886c697d92c1439ef2d281b006042f9ac0c0cd8c86caead491cb",
+  "wall_seconds": 11.031000000002678
+}

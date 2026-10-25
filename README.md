@@ -4,6 +4,12 @@ I study how message identity, timing, and temporal context affect benign-only CA
 
 The project follows **Evaluating the Effects of Message Identity, Timing, and Temporal Context in Benign-Only CAN Bus Intrusion Detection**. My [corrected class-project baseline](https://github.com/pjmitchell7/can-bus-ids) remains the historical reference; its evaluation protocol differs from the thesis protocol here.
 
+## Research checkpoint — October 25, 2026
+
+The latest detector engineering snapshot is in `research/autonomous_detector`, with review and execution receipts in `research/evidence`. Experiment 002 failed its calibration capability gate and was closed before test scoring. Experiment 003 changes conditional prediction capacity and tests elementary per-bit evidence. Its synthetic learning qualification and independent replay passed; a 100-update ROAD pilot completed. These checks establish implementation and learning behavior, not an improvement in ROAD detection accuracy. Resource profiling and formal evaluation remain pending.
+
+The snapshot manifest `research/evidence/source-update-20261025.json` records exact file hashes. Receipt paths refer to the original local execution workspace. Raw captures, model weights, caches, and unfinished output arrays are not included.
+
 ## Current work
 
 **October 23, 2026 update:** the latest work tests change-based and cross-signal representations after a completed nine-model ROAD study found that more context increased family recall but substantially worsened false alarms and F1. See the [current research checkpoint](docs/RESEARCH_PROGRESS_2026_10_23.md), [comparison figure](docs/figures/completed-detector-comparison.png), and [research source snapshot](research/autonomous_detector/). Six follow-up models are trained; calibration is incomplete and no follow-up accuracy improvement has been established. Autonomous work is paused at the researcher's request.

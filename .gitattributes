@@ -1,2 +1,2 @@
-research/autonomous_detector/** -text
-research/evidence/** -text
+research/autonomous_detector/** -text whitespace=cr-at-eol
+research/evidence/** -text whitespace=cr-at-eol

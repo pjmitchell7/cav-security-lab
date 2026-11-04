@@ -23,3 +23,7 @@ See the [selection integration checkpoint](../../../docs/DETECTOR_SELECTION_INTE
 ## Structural feasibility outcome
 
 The exact 010 support policy was [rejected before fitting](../../../docs/DETECTOR_STRUCTURAL_SCREEN_2026_11_04.md) by the full twelve-case necessary-condition screen. This closes the current policy; the earlier component checks remain valid software evidence and do not establish detector effectiveness.
+
+## Matched predictive transport diagnostic
+
+The subsequent [011 diagnostic checkpoint](../../../docs/DETECTOR_PREDICTIVE_TRANSPORT_2026_11_04.md) adds a matched numerical/bit/null comparison and resumable query checkpoints. Completed checks use synthetic inputs; actual-recording diagnostic results remain pending. These components do not establish detector efficacy.

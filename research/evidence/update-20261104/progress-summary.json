@@ -26,6 +26,10 @@
     "round012": {
       "filename": "FOCAL_CALIBRATION_012_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
       "sha256": "18572b26c1adb83d64d27f7bd06026b133b59f8ac34d3290cca0e177fa39276f"
+    },
+    "round012_evaluation": {
+      "filename": "FOCAL_EVALUATION_012_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+      "sha256": "c9a7bdc33c1a99c7c1ae055f391561ed041fffcd8cfd6c01abe0ec9f8b34152a"
     }
   },
   "method_limits": [
@@ -131,12 +135,195 @@
     "status": "All three fixed numeric encodings failed the predictive improvement gates across four benign held-outs; no attack recall/F1 was measured."
   },
   "round012": {
-    "status": "Benign calibration checked; attack evaluation pending.",
-    "calibration_frames": 1996476,
-    "matching_id_opportunities": 91793,
-    "saved_order_statistics_verified": true,
-    "complete_source_counts_verified": true,
-    "mask_joint_tails_verified": true,
-    "limits": "Saved order statistics/counts/masks and bound provenance, not raw-model prediction replay; no new detector accuracy result."
+    "status": "Completed focal diagnostic; exact candidate rejected. Useful reverse-field evidence, but no successful whole detector.",
+    "previous_calibration": {
+      "status": "Benign calibration checked; attack evaluation pending.",
+      "calibration_frames": 1996476,
+      "matching_id_opportunities": 91793,
+      "saved_order_statistics_verified": true,
+      "complete_source_counts_verified": true,
+      "mask_joint_tails_verified": true,
+      "limits": "Saved order statistics/counts/masks and bound provenance, not raw-model prediction replay; no new detector accuracy result."
+    },
+    "population": {
+      "captures": 32,
+      "original": 19,
+      "derived": 13,
+      "raw_frames": 13984650,
+      "matching_ID_opportunities": 661891,
+      "geometric_windows": 436971,
+      "valid_windows": 436949,
+      "original_primary_positive_reverse": 13508,
+      "original_primary_positive_coolant": 43
+    },
+    "target_field_family_recovery": {
+      "reverse_light_off": {
+        "positive": {
+          "n": 5476,
+          "full_cross": 5476,
+          "metadata_cross": 0,
+          "metadata_unresolved": 0,
+          "prior_cross": 0,
+          "prior_unresolved": 0,
+          "status": "PASS",
+          "passed": true,
+          "full_lower": "1",
+          "metadata_upper": "0",
+          "prior_upper": "0"
+        },
+        "sustained_positive": {
+          "n": 5174,
+          "full_cross": 5174,
+          "metadata_cross": 0,
+          "metadata_unresolved": 0,
+          "prior_cross": 0,
+          "prior_unresolved": 0,
+          "status": "PASS",
+          "passed": true,
+          "full_lower": "1",
+          "metadata_upper": "0",
+          "prior_upper": "0"
+        }
+      },
+      "reverse_light_on": {
+        "positive": {
+          "n": 8032,
+          "full_cross": 8032,
+          "metadata_cross": 931,
+          "metadata_unresolved": 0,
+          "prior_cross": 0,
+          "prior_unresolved": 0,
+          "status": "PASS",
+          "passed": true,
+          "full_lower": "1",
+          "metadata_upper": "931/8032",
+          "prior_upper": "0"
+        },
+        "sustained_positive": {
+          "n": 7731,
+          "full_cross": 7731,
+          "metadata_cross": 911,
+          "metadata_unresolved": 0,
+          "prior_cross": 0,
+          "prior_unresolved": 0,
+          "status": "PASS",
+          "passed": true,
+          "full_lower": "1",
+          "metadata_upper": "911/7731",
+          "prior_upper": "0"
+        }
+      },
+      "max_engine_coolant_temp": {
+        "positive": {
+          "n": 43,
+          "full_cross": 0,
+          "metadata_cross": 0,
+          "metadata_unresolved": 0,
+          "prior_cross": 0,
+          "prior_unresolved": 0,
+          "status": "FAIL",
+          "passed": false,
+          "full_lower": "0",
+          "metadata_upper": "0",
+          "prior_upper": "0"
+        },
+        "sustained_positive": {
+          "n": 33,
+          "full_cross": 0,
+          "metadata_cross": 0,
+          "metadata_unresolved": 0,
+          "prior_cross": 0,
+          "prior_unresolved": 0,
+          "status": "FAIL",
+          "passed": false,
+          "full_lower": "0",
+          "metadata_upper": "0",
+          "prior_upper": "0"
+        }
+      }
+    },
+    "clean_component_burden": {
+      "ambient_dyno_drive_benign_anomaly": {
+        "208": {
+          "n": 27612,
+          "full_cross": 9,
+          "full_unresolved": 0,
+          "status": "PASS",
+          "passed": true,
+          "lower": "1/3068",
+          "upper": "1/3068"
+        },
+        "1255": {
+          "n": 2762,
+          "full_cross": 0,
+          "full_unresolved": 0,
+          "status": "PASS",
+          "passed": true,
+          "lower": "0",
+          "upper": "0"
+        }
+      },
+      "ambient_highway_street_driving_diagnostics": {
+        "208": {
+          "n": 46995,
+          "full_cross": 3462,
+          "full_unresolved": 0,
+          "status": "FAIL",
+          "passed": false,
+          "lower": "1154/15665",
+          "upper": "1154/15665"
+        },
+        "1255": {
+          "n": 4699,
+          "full_cross": 72,
+          "full_unresolved": 0,
+          "status": "FAIL",
+          "passed": false,
+          "lower": "72/4699",
+          "upper": "72/4699"
+        }
+      },
+      "ambient_highway_street_driving_long": {
+        "208": {
+          "n": 368918,
+          "full_cross": 6763,
+          "full_unresolved": 0,
+          "status": "FAIL",
+          "passed": false,
+          "lower": "6763/368918",
+          "upper": "6763/368918"
+        },
+        "1255": {
+          "n": 36906,
+          "full_cross": 41,
+          "full_unresolved": 0,
+          "status": "PASS",
+          "passed": true,
+          "lower": "41/36906",
+          "upper": "41/36906"
+        }
+      }
+    },
+    "failed_clean_component_checks": 3,
+    "total_clean_component_checks": 6,
+    "diagnostic_passed": false,
+    "costs": {
+      "elapsed_wall_seconds": 824.4380000000092,
+      "process_cpu_seconds": 828.484375,
+      "peak_working_set_bytes": 466939904
+    },
+    "saved_audit_costs": {
+      "elapsed_wall_seconds": 72.73400000001129,
+      "process_cpu_seconds": 69.71875,
+      "peak_working_set_bytes": 107245568
+    },
+    "limits": [
+      "Rawsource labels/ordinalmembership/eventonsets/sustainedsubgroups/timestamps/gapvalidity/burden/episode/delays/predictions were NOT independently replayed. Source-reviewed producer provides them; saved checker verifies internal arithmetic only.",
+      "Originalpositive36B witness membership is internallyverified againstsavedmasks andsource counters, not freshrawsource labels.",
+      "Clean perstate exacttieassignment not independently predicted; sparsejoint counts/bounds andmaskderivedfields checked.",
+      "No originalraw/modelNPZ opened byreviewer; ownedchecker opaquehashed modelbytes forprovenance only, no coefficientdecoding/predictionreplay.",
+      "Previously development-exposed cal/full32: no untouchedconfirmation, F1 or causal claim; 012focalheads do not satisfy wholeframe unknown/mandatorywarning obligations as standalone IDS.",
+      "Historical21fittingnativeUNKNOWN remains unchanged."
+    ]
   }
 }

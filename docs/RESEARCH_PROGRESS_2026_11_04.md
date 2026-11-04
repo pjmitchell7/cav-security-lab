@@ -1,6 +1,6 @@
 # CAN detection research update - November 4, 2026
 
-The original study has 30 saved runs: five configurations, two separately fitted datasets and three seeds. Later engineering has not established a successful improved detector. The current field-specific scoring test has completed benign calibration; its attack evaluation is pending.
+The original study has 30 saved runs: five configurations, two separately fitted datasets and three seeds. Later engineering has not established a successful improved detector. The field-specific scoring test is complete. It recovered the tested reverse-light targets at the fixed point, but missed coolant targets and failed three clean-component checks; it was not adopted.
 
 ## Findings from the proposal comparison
 
@@ -29,11 +29,23 @@ Round 009 processed 13,984,650 source frames and 436,949 valid windows. It had z
 
 Rounds 002 and 003 failed their required capability checks before attack testing. The ensemble round 004 and raw-transition round 005 retain unfinished evaluation work; they are not completed detection results. Round 007 failed its whole-benign prediction generalization check, and round 008 failed its prediction/weak-state fitting checks. The [completed numeric diagnostic](DETECTOR_PREDICTIVE_TRANSPORT_2026_11_04.md) rejected all three tested Gaussian byte/word encodings on its four whole benign held-outs, without measuring attack recall or F1.
 
-## Current field-specific test
+## Completed field-specific test
 
 Round 012 reuses fixed predictors for the reverse-light field and coolant byte. It compares full context with metadata-only prediction, fitting priors and a causal previous-value control. Numerical cutoffs use only two complete benign calibration recordings: 1,996,476 frames, including 91,793 opportunities with the relevant CAN IDs.
 
-The saved calibration check reconstructed pooled order statistics, counts and mask/joint summaries. It did not independently replay raw-model predictions. Attack evaluation remains pending; no improvement or full-system target success is claimed.
+The calibration check reconstructed saved pooled order statistics, counts and mask/joint summaries. The full 32-capture replay then completed in 824.438 elapsed seconds. A separate saved-evidence check reconstructed mask/witness counts and strict decisions; source and acceptance records agree. These checks did not independently replay every raw-model prediction, event membership or timestamp-based episode/delay calculation.
+
+| Original attack family | Confirmed target crossings | Recovery at the fixed local point |
+|---|---:|---:|
+| Reverse light off | 5,476 / 5,476 | 100% |
+| Reverse light on | 8,032 / 8,032 | 100% |
+| Maximum coolant temperature | 0 / 43 | 0% |
+
+Sustained-positive counts were 5,174/5,174, 7,731/7,731 and 0/33, respectively. These are target-message opportunities, not whole-detector window recall or F1. Metadata/prior controls did not match the reverse-field recovery, but the exact diagnostic still failed.
+
+Clean component burden exceeded its frozen 1% research criterion in three cases: reverse ID208 at 3,462/46,995 (7.3667%) on the diagnostics capture and 6,763/368,918 (1.8332%) on the long drive, and coolant ID1255 at 72/4,699 (1.5322%) on diagnostics. The other three component/capture checks passed. There were no unresolved cases in these six checks. These denominators are matching-ID opportunities, not all CAN frames or clean windows.
+
+The result establishes useful conditional reverse-field evidence in this development test, while normal-condition portability and coolant detection remain unsolved. It does not prove that a global threshold alone caused earlier misses. The exact local-calibration branch is closed without threshold retuning or whole-detector promotion. The next decision is to identify a separating causal observation or a specific normal-state failure before choosing another architecture; adding current-message companions was already tried in earlier rounds and is not a new idea by itself.
 
 The diagnostic measures target-field recovery on attack-positive matching-ID opportunities and reports unresolved cases explicitly. Conservative clean focal burden counts crossings plus unresolved cases over all matching-ID opportunities in each clean capture. Its narrow research criteria do not substitute for full-population recall/F1 or a practical deployment alert budget.
 

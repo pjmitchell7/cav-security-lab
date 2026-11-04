@@ -4,7 +4,7 @@ I study how message identity, timing, and temporal context affect benign-only CA
 
 ## Research update - November 4, 2026
 
-The [current result index](docs/RESEARCH_PROGRESS_2026_11_04.md) connects the proposal findings, later negative detector experiments and the remaining field-specific scoring test. It includes [330 per-seed metric rows](research/evidence/update-20261104/proposal-per-seed-metrics.csv) and a [numeric summary with source hashes](research/evidence/update-20261104/progress-summary.json). The current test has completed benign calibration; attack evaluation is pending. No successful improved detector is claimed.
+The [current result index](docs/RESEARCH_PROGRESS_2026_11_04.md) connects the proposal findings, later negative detector experiments and the remaining field-specific scoring test. It includes [330 per-seed metric rows](research/evidence/update-20261104/proposal-per-seed-metrics.csv) and a [numeric summary with source hashes](research/evidence/update-20261104/progress-summary.json). The field-specific test is complete: reverse-light targets crossed at 100% here, coolant targets remained missed, and three of six clean-component checks failed. The candidate was rejected. These are focal diagnostic results, not whole-detector recall/F1 or a successful improved detector.
 
 The project follows **Evaluating the Effects of Message Identity, Timing, and Temporal Context in Benign-Only CAN Bus Intrusion Detection**. My [corrected class-project baseline](https://github.com/pjmitchell7/can-bus-ids) remains the historical reference; its evaluation protocol differs from the thesis protocol here.
 

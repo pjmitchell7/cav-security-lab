@@ -7,3 +7,7 @@ Current component modules are `joint_field_residual_010_v3.py`, `wire_coordinate
 The evidence snapshot is in `../../evidence/update-20261103/`. Its experiment brief defines capture-disjoint fitting, reference, cut and validation roles. Component fixtures passed, but actual-recording input qualification, model search, domain certification and the complete nested pipeline are not established by this snapshot. Do not treat fit_valid or a finite score as evidence qualification. Role provenance, raw-data authentication, bounded execution and all-population coverage remain owner obligations.
 
 All sibling Python imports are included. Run fixture functions only in an explicitly owned numerical process after checking their exact source pins. No raw data, weights, frozen numerical caches or pipeline launchers are distributed here. Original artifacts remain local or in separately verified archives; receipt paths refer to that workspace.
+
+## Numerical fitting and scoring checkpoint
+
+See the [technical checkpoint](../../../docs/DETECTOR_NUMERICS_CHECKPOINT_2026_11_03.md) and its source/check manifest. These additions do not establish a finished detector.

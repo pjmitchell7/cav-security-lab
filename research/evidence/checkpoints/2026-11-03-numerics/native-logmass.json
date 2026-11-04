@@ -1,0 +1,17 @@
+{
+  "schema": "can010-vector-native-logmass-invented-fixture-v1",
+  "passed": true,
+  "tests": [
+    "signed_unsigned_3bit_allcode_normalization_scalar_finite_parity_tail_extension",
+    "native_endpointtails_upperflip_scalar_shape_no_probability_clipping",
+    "bounded_candidate_row_broadcast_exact_input_preservation",
+    "invalid_nonfinite_cancelled_numerical_results_uncertain_hard_batch_bound"
+  ],
+  "finite_scalar_comparisons": 328,
+  "log_domain_scalar_underflow_extensions": 56,
+  "scope": "Invented PMF arithmetic only; no actual data/domain/route/search qualification",
+  "elapsed_wall_seconds": 0.015999999988707714,
+  "process_cpu_seconds": 0.015625,
+  "numpy_version": "2.3.0",
+  "scipy_version": "1.18.1"
+}

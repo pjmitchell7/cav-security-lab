@@ -1,0 +1,16 @@
+{
+  "schema": "can010-native-batch-invented-fixture-v2",
+  "passed": true,
+  "tests": [
+    "multiRHS_two_parent_known_affine_scalar_PMF_parity_no_mutation",
+    "fixed_canonical_group_replay_and_order_mask_rejections",
+    "rcond_sensitive_and_rank_invalid_exact_scalar_fallback",
+    "NULL_multiRHS_scalar_parity",
+    "invalid_types_alphabets_indices_nonfinite_rejected"
+  ],
+  "scope": "Invented numerical mechanism only; no data/population/source/domain or exhaustive score-selection parity certification",
+  "elapsed_wall_seconds": 0.0,
+  "process_cpu_seconds": 0.0,
+  "numpy_version": "2.3.0",
+  "invented_only": true
+}

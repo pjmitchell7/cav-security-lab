@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "invented_selected_rows": 288,
+  "paired_normalized_interpolation": true,
+  "shared_prior_on_all_uncertainty": true,
+  "strong32_each_capture": true,
+  "selected_hulls_raw_output_domains_distinct": true,
+  "normalization_and_gain_polarity": true,
+  "source_roles_and_copy_masks": true,
+  "fullrank_joint_domain": true,
+  "no_actual_data": true,
+  "no_ROUTE_search": true,
+  "no_operational_ROAD_claim": true,
+  "elapsed_wall_seconds": 0.1880000000091968,
+  "process_cpu_seconds": 0.1875,
+  "numpy_version": "2.3.0",
+  "invented_only": true
+}

@@ -2,7 +2,7 @@
 
 The complete structural screen rejected EXP010's strict output-range support policy before model fitting. The next experiment asks a narrower question: can a simple numerical relationship predict a held-out benign drive better than both an unconditional numerical model and a model of individual bits?
 
-This checkpoint contains implemented components and completed synthetic checks. It establishes no improvement in attack recall, precision, F1, or false alerts. Actual-recording diagnostic execution is underway separately; its outcome is pending.
+The completed comparison rejects the tested single-parent Gaussian numerical model across all three encodings. No encoding passed the predeclared advancement test. The complete saved-result audit and independent arithmetic review passed; attack recall, precision, F1 and false-alert performance were not evaluated by this diagnostic.
 
 ## Matched comparison
 
@@ -34,4 +34,24 @@ A separate stdlib-only checker reconstructs capture and representation summaries
 
 The checker also authenticates checkpoint payloads, the complete commit chain, input/source bindings, retained files and cumulative invocation accounting. Its mutation fixture passed with three invented query payloads, 12 capture reports and a two-invocation history. Corrupted gates, counts, commits, source/protocol bindings, native receipts and accounting were rejected; near-equality was not certified as improvement. The fixture performs no fitting or prediction and imports no numerical packages.
 
-This verifies the exercised synthetic mechanisms. The complete 106-ID/318-query actual audit remains pending until the diagnostic finishes. The checker does not independently replay raw membership, refit models or reproduce every likelihood. [Exact sources and fixture scope](../research/evidence/update-20261104/saved-audit-source-manifest.json) are preserved separately from detector efficacy.
+The complete 106-ID/318-query actual audit has now finished. It checked all 651 producer artifacts, cumulative execution accounting, complete capture totals and strict advancement gates. A separate head export retains all 20,352 full/range rows, including zero-opportunity heads. The checker does not independently replay raw membership, refit models or reproduce every likelihood. The earlier [software-only fixture checkpoint](../research/evidence/update-20261104/saved-audit-source-manifest.json) remains preserved separately from the [completed diagnostic evidence](../research/evidence/update-20261104/predictive-transport-result.json).
+
+
+## Completed comparison
+
+The population contains 6,228,935 raw frames per representation across all four predeclared benign held-outs. The table shows negative log likelihood in nats per active physical bit, averaged equally over captures; lower is better. The range stratum contains every opportunity rejected only by the previous numerical-range support condition. It is diagnostic bookkeeping, not a healthy/attack label.
+
+| Encoding | Population | Unconditional numerical | Context numerical | Same-parent bits |
+|---|---|---:|---:|---:|
+| BYTE | Full | 12.0280 | 19.6553 | 0.279145 |
+| BYTE | Range stratum | 81.5771 | 148.1064 | 1.27626 |
+| WORD_LE | Full | 119331 | 127440 | 0.306984 |
+| WORD_LE | Range stratum | 737829 | 786238 | 0.912042 |
+| WORD_BE | Full | 170586 | 207114 | 2.03069 |
+| WORD_BE | Range stratum | 889882 | 1064400 | 0.991462 |
+
+All three context-numerical arms failed strict improvement against both controls on the full and range means, and failed the per-capture concentration guard. All four captures had the required available-prediction witnesses. The independent arithmetic check found no numerical ambiguity that could change these failures. Exact stored values and every gate are in the machine-readable result linked above.
+
+This closes the tested Gaussian-native prediction branch. It does not establish that numerical relationships are absent, that the bit control is an effective detector, or that changing a threshold would repair the model. A future mechanism requires separate evidence and a prospective detector evaluation with the original populations and benign-only calibration.
+
+The [head-export source manifest](../research/evidence/update-20261104/head-contributions-source-manifest.json) records the exact component bytes. Data, fitted models, local runtime/launch authority and private working notes remain excluded from this repository.

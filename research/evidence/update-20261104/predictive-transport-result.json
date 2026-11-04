@@ -1,0 +1,130 @@
+{
+  "schema": "predictive-transport-completed-diagnostic-v1",
+  "date": "2026-11-04",
+  "population": "All four predeclared whole benign held-out captures, paired fit on the other three; all three fixed encodings and all supported/unknown/unavailable exposure retained.",
+  "raw_frames_per_representation": 6228935,
+  "queries": 318,
+  "known_head_capture_records": 10176,
+  "full_and_range_head_table_rows": 20352,
+  "classes": [
+    {
+      "partition": "BYTE",
+      "independent_decision": {
+        "partition": "BYTE",
+        "full_equal_capture_nll": {
+          "null_native": 12.02804460012258,
+          "context_native": 19.655327204443104,
+          "context_bits": 0.279145308005598
+        },
+        "range_equal_nonempty_capture_nll": {
+          "null_native": 81.57708388702608,
+          "context_native": 148.1063875847336,
+          "context_bits": 1.2762556443632112
+        },
+        "range_nonempty_captures": [
+          "ambient_dyno_drive_winter",
+          "ambient_dyno_exercise_all_bits",
+          "ambient_dyno_idle_radio_infotainment",
+          "ambient_dyno_reverse"
+        ],
+        "witness_captures": [
+          "ambient_dyno_drive_winter",
+          "ambient_dyno_exercise_all_bits",
+          "ambient_dyno_idle_radio_infotainment",
+          "ambient_dyno_reverse"
+        ],
+        "improves_full": false,
+        "improves_entire_range_stratum": false,
+        "concentration_guard_passed": false,
+        "supports_next_hypothesis_only": false,
+        "operational_evidence_certified": false,
+        "detector_target_verified": false
+      },
+      "numerically_verified_advancement": false,
+      "numerical_ambiguity": false
+    },
+    {
+      "partition": "WORD_LE",
+      "independent_decision": {
+        "partition": "WORD_LE",
+        "full_equal_capture_nll": {
+          "null_native": 119331.01635460251,
+          "context_native": 127440.1555473287,
+          "context_bits": 0.30698431053332614
+        },
+        "range_equal_nonempty_capture_nll": {
+          "null_native": 737829.2460599989,
+          "context_native": 786237.8779122238,
+          "context_bits": 0.9120424723482679
+        },
+        "range_nonempty_captures": [
+          "ambient_dyno_drive_winter",
+          "ambient_dyno_exercise_all_bits",
+          "ambient_dyno_idle_radio_infotainment",
+          "ambient_dyno_reverse"
+        ],
+        "witness_captures": [
+          "ambient_dyno_drive_winter",
+          "ambient_dyno_exercise_all_bits",
+          "ambient_dyno_idle_radio_infotainment",
+          "ambient_dyno_reverse"
+        ],
+        "improves_full": false,
+        "improves_entire_range_stratum": false,
+        "concentration_guard_passed": false,
+        "supports_next_hypothesis_only": false,
+        "operational_evidence_certified": false,
+        "detector_target_verified": false
+      },
+      "numerically_verified_advancement": false,
+      "numerical_ambiguity": false
+    },
+    {
+      "partition": "WORD_BE",
+      "independent_decision": {
+        "partition": "WORD_BE",
+        "full_equal_capture_nll": {
+          "null_native": 170586.16313102527,
+          "context_native": 207114.4194781568,
+          "context_bits": 2.030692435510765
+        },
+        "range_equal_nonempty_capture_nll": {
+          "null_native": 889881.8299401513,
+          "context_native": 1064399.7073561088,
+          "context_bits": 0.9914623845279609
+        },
+        "range_nonempty_captures": [
+          "ambient_dyno_drive_winter",
+          "ambient_dyno_exercise_all_bits",
+          "ambient_dyno_idle_radio_infotainment",
+          "ambient_dyno_reverse"
+        ],
+        "witness_captures": [
+          "ambient_dyno_drive_winter",
+          "ambient_dyno_exercise_all_bits",
+          "ambient_dyno_idle_radio_infotainment",
+          "ambient_dyno_reverse"
+        ],
+        "improves_full": false,
+        "improves_entire_range_stratum": false,
+        "concentration_guard_passed": false,
+        "supports_next_hypothesis_only": false,
+        "operational_evidence_certified": false,
+        "detector_target_verified": false
+      },
+      "numerically_verified_advancement": false,
+      "numerical_ambiguity": false
+    }
+  ],
+  "source_evidence": {
+    "complete_producer_result_sha256": "af62a3a662e67bd03badb829a19ef1c481ee8a1f7ced6ebd47e3ce889a9efe6f",
+    "saved_audit_sha256": "a9cb4a365324dcc7605a2801b8fd248f4cdf7ad2fbb721aafd34778c5847fcba",
+    "full_head_table_sha256": "98e176ce7528ffb89a2b9af5c61328412bec44e740b3873a60933f2c686537d2",
+    "independent_actual_acceptance_sha256": "7f3878293ba06a1f9d0d7af5b473fab0488c7fe398c1eea70e6822ccd8fbfa53"
+  },
+  "verification": "Independent saved-artifact chain, provenance, denominator, prior and aggregate arithmetic checks; all 318 queries, 651 producer files and 20352 table rows. No independent raw membership, fitted coefficient or every-likelihood replay.",
+  "attack_detection_evaluated": false,
+  "new_recall_or_f1_established": false,
+  "operational_qualification": false,
+  "goal_target_verified": false
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "predictive-transport-head-export-checkpoint-v1",
+  "source_hashes": {
+    "research/autonomous_detector/exp010/predictive_transport_head_table_011.py": "512ccf60bc262b824695656da5025553478a36aa90fc7e5d75df6dc15a32fd7c",
+    "research/autonomous_detector/exp010/fixture_predictive_transport_head_table_011.py": "2b93747c2cac1e7ac9ada42caa7ce2480920f11259e979e70af643a0ca95ff79"
+  },
+  "scope": "Complete saved-head full/range export, explicit physical coordinate intervals and exact finite-F64 roundtrips. Pure stdlib component and invented format fixture; no data/model/launch authority.",
+  "actual_table_rows": 20352,
+  "actual_table_sha256": "98e176ce7528ffb89a2b9af5c61328412bec44e740b3873a60933f2c686537d2"
+}

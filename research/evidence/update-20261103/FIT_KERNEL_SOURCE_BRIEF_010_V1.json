@@ -1,0 +1,25 @@
+{
+  "schema": "can010-fit-kernel-source-only-brief-v1",
+  "source_hashes": {
+    "work/autonomous_detector/fit_coordinate_density_010.py": "66d65c7fe4d80d49a01c31cfc70042a4f956b393eef20b0a91036dfdf2e952e1",
+    "work/autonomous_detector/fixture_fit_coordinate_density_010.py": "b97059a37e93b8ed8897a18afae30fb1c468f41caab3095347c4ec8b142e1d6a",
+    "work/autonomous_detector/joint_field_residual_010_v3.py": "f23f68a89d408d0a9e577f4a53795d388d4782a7f412b00088f341f0b973fe7a",
+    "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/EXPERIMENT_BRIEF_010_V3.json": "8e5078073c4400af7b5ea30f7cad73ed3696e937b0c29543243b164c264792df"
+  },
+  "interfaces": [
+    "fit_affine(np,parents,targets,width)",
+    "fit_bits(np,parents,targets,width)",
+    "fit_marginal_bits(np,targets,width)",
+    "fit_uniform(np,targets,width)",
+    "fit_categorical(np,targets,width)",
+    "fit_constant(np,targets,width)",
+    "fixture.run(np)"
+  ],
+  "dependencies": "Caller injects NumPy. Kernel imports stdlib math only. Invented fixture imports kernel and separately reviewed MathV3; no dataI/O/main execution. Parent coordinates already normalized by external qualified owner.",
+  "fit_not_evidence": "Every valid fit explicitly evidence_certified=false. Kernel cannot certify roles, masking, causal context, domain/capture support, headreference/cut, partition/parent search or wholepopulation metrics.",
+  "parameter_disclosure": "Native affine d+2estimated scalars including sigma vs bitcontrol width*(d+1). Different proper outputfamilies, not exact capacitymatch. Uniform2endpoints; categorical observedcounts<=16plusfixed prior; constant1code.",
+  "verification": "Stdlib AST parse only by builder; no module numerical import, NumPy, fittedarray, rawdata or fixture execution. Independent source review requested from resume_nov2_independent. Actual invented numerical test requires root ownership.",
+  "source_status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "numerical_execution_permission": false,
+  "performance_claim": null
+}

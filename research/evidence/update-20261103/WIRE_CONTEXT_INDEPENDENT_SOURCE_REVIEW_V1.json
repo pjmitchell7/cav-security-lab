@@ -1,0 +1,26 @@
+{
+  "schema": "can010-wire-context-independent-source-review-v1",
+  "passed": true,
+  "source_only": true,
+  "source_hashes": {
+    "work/autonomous_detector/wire_coordinate_context_010.py": "e8d9e0a901c1244945d5de032255e82f99778cd3cb9602a1ae65bace365cbd2f",
+    "work/autonomous_detector/fixture_wire_coordinate_context_010.py": "ac46fc8f56a31a4b6432cf35e66a9eaa88da95278adbd9a8c9fd79f3fd129e84"
+  },
+  "math_dependency_sha256": "f23f68a89d408d0a9e577f4a53795d388d4782a7f412b00088f341f0b973fe7a",
+  "inspection": "Read full source pair and accepted trajectory_cache_008 extraction/schema source; independently hashed pair. No imports, fixtures or data executed.",
+  "findings": [
+    "BYTE/WORD_LE/WORD_BE significance lists correctly decode unsigned native coordinates; odd DLC final byte has distinct8bit identity. Full partition covers all64bits, inactive fragments uncertain, active extraction does not inspect padding as evidence.",
+    "Raw capture processing requires contiguous source ordinals, matching capture and nondecreasing timestamps; snapshots are copied before current insertion and omit whole own-query history. Bus gaps greater than1second reset history; same timestamp earlier ordinal remains causal.",
+    "Target/alias bit masks are checked before required-parent extraction. Same-message parents use current frame; other-ID parents use strict earlier rows with same capture/nonfuture time/age<=1. Missing or different-DLC coordinate is incomplete, not padded evidence.",
+    "Selected-cache adapter matches accepted2750B schema,106vocabulary/105external-ID ordering, source/capture identity, latestslot0 and precise same-capture timestamp references. Slot1/ownlags/labels are not predictors. Future owner still authenticates actual files and converts typed scalars losslessly.",
+    "Fixture scalar codec expectations are independent of implementation significance lists and span all256byte values/DLCs/classes. Chunking, source gaps/ties, unknowns, snapshot immutability, target/alias poisoning and invented cache/raw interface checks are substantive mechanics witnesses."
+  ],
+  "limits": [
+    "Snapshot dataclass is not a security boundary; accepted construction path is raw/cache adapter. Caller authenticates files, actual capture/schema/row identities and complete input populations.",
+    "Raw and accepted cache can differ in inactive padding bytes; semantic comparisons must use active coordinates/context, not assert complete WireFrame payload equality as a real-data invariant. Invented cache records are built from invented raw payloads and do not independently prove actual cache parity.",
+    "No real-data applicability, domain certificate, model fitting, class selection, actual fixture pass or resource admission follows. All unknowns must remain warned by the complete owner; encoded values for an unknown wireID do not create model authority."
+  ],
+  "execution_performed": false,
+  "scientific_acceptance": false,
+  "goal_complete": false
+}

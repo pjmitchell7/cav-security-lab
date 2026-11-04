@@ -4,6 +4,12 @@ I study how message identity, timing, and temporal context affect benign-only CA
 
 The project follows **Evaluating the Effects of Message Identity, Timing, and Temporal Context in Benign-Only CAN Bus Intrusion Detection**. My [corrected class-project baseline](https://github.com/pjmitchell7/can-bus-ids) remains the historical reference; its evaluation protocol differs from the thesis protocol here.
 
+## Research checkpoint — November 3, 2026
+
+The [latest technical checkpoint](docs/RESEARCH_PROGRESS_2026_11_03.md) records completed negative detector results and the next bounded experiment. Experiment 009 achieved high attack-window recall while falsely alarming on 91.42% of clean windows; its candidate failed. Full-fitting state counts rejected a sampler-only repair. No operational detector improvement is claimed.
+
+Experiment 010 is testing fixed wire-coordinate density against matched bit prediction. Its first discovery draft was withdrawn; the current protocol and invented component tests are preserved in a [bounded experimental source snapshot](research/autonomous_detector/exp010/README.md). Actual-recording qualification and the complete nested pipeline remain unfinished. The [journey index](research/evidence/update-20261103/ENGINEERING_JOURNEY.md) preserves unsuccessful branches and archive recovery pointers.
+
 ## Research checkpoint — October 25, 2026
 
 The latest detector engineering snapshot is in `research/autonomous_detector`, with review and execution receipts in `research/evidence`. Experiment 002 failed its calibration capability gate and was closed before test scoring. Experiment 003 changes conditional prediction capacity and tests elementary per-bit evidence. All three formal models (seeds 42, 43, 44) completed 20 epochs. The complete fitting bank and reference statistics passed independent artifact review.

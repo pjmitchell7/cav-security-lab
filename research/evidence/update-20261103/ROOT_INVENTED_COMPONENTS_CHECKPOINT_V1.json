@@ -1,0 +1,27 @@
+{
+  "schema": "can010-root-invented-components-checkpoint-v1",
+  "recorded_at": "2026-11-04T00:24:56.7891163Z",
+  "receipts": {
+    "WIRE_CONTEXT_ROOT_ACTUAL_FIXTURE_V1.json": {
+      "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\WIRE_CONTEXT_ROOT_ACTUAL_FIXTURE_V1.json",
+      "sha256": "559bf02ad2a395963808f6dbfbdc5949569abbf3486e693591cbf24b37366d17",
+      "native_exit_code": 0,
+      "final_chunk_id": "e457ba"
+    },
+    "FIT_KERNEL_ROOT_ACTUAL_FIXTURE_V1.json": {
+      "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\FIT_KERNEL_ROOT_ACTUAL_FIXTURE_V1.json",
+      "sha256": "facaa81258cc2c0355c72b0c8a5d64499bd95ae5eb2c2b94c685ed39ff73e3d1",
+      "native_exit_code": 0,
+      "final_chunk_id": "92f408"
+    },
+    "PARTITION_SELECTION_ROOT_ACTUAL_FIXTURE_V1.json": {
+      "path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\PARTITION_SELECTION_ROOT_ACTUAL_FIXTURE_V1.json",
+      "sha256": "76c3106690d6b713f2cddb9d8f57bf87a40b36f1214e09b820167aaa33ebcd39",
+      "native_exit_code": 0,
+      "final_chunk_id": "30fd30"
+    }
+  },
+  "scope": "Invented source/algorithm tests only. Coordinate6912checks on1091inventedrows; native/logisticfit analytic optimizer checks NumPy2.3.0; all7roleplans/84innercomparisons with leakage/coverage rejection. No actual CAN training/scoring, discovery or performance evidence.",
+  "next_action": "Finish exact-reference module and source-reviewed actual fitting raw/cacheprefix4096 inputqualification; then complete first nested benign fold pipeline.",
+  "goal_complete": false
+}

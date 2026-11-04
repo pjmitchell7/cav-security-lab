@@ -1,0 +1,14 @@
+{
+  "schema": "can010-root-mechanics-fixture-native-v1",
+  "exit_code": 0,
+  "final_chunk_id": "bf45ca",
+  "invocation": "Qualified isolated-B-I CPython explicit sourcepath fixture_joint_field_residual_010_v3.run()",
+  "actual_fixture_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\JOINT_FIELD_MECHANICS_ROOT_ACTUAL_FIXTURE_V1.json",
+  "actual_fixture_sha256": "b9bdda8bbd502715f73bbf9313a188024fa0911891ab95ae7877d564f47e9795",
+  "independent_source_review_sha256": "19b6d9fb1684ec71e71cc7f8c4cb2cc1d0b33a275596e247ec2a5481ef92658e",
+  "parameter_only": true,
+  "actual_data_reads": false,
+  "discovery_tested": false,
+  "ROAD_performance_claim": false,
+  "observed_at": "2026-11-04T00:04:33.7553385Z"
+}

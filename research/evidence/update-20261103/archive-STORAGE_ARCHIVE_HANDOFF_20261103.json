@@ -1,0 +1,18 @@
+{
+  "schema": "can-project-archive-location-v1",
+  "status": "Cloud backup and full restore verified; local originals retained after policy-blocked deletion",
+  "drive_folder": "https://drive.google.com/drive/folders/1XCSyDRIWITCVbzdDOkM0KsIIN3YeMIYX",
+  "manifest": "storage-archive-20261103/MANIFEST.json",
+  "parts": "storage-archive-20261103/PARTS.json",
+  "restore_handoff": "storage-archive-20261103/RESTORE.md",
+  "restore_script": "storage-archive-20261103/RESTORE.py",
+  "manual_removal_script": "storage-archive-20261103/MANUAL_REMOVAL.ps1",
+  "source_paths": [
+    "outputs/detector-engineering/autonomous/experiments/004-fixed-probability-ensemble",
+    "outputs/road-id-feasibility/diagnosis"
+  ],
+  "verified_files": 2185,
+  "source_logical_bytes": 1184919432,
+  "bytes_actually_recovered": 0,
+  "active_project_and_cav_security_lab_preserved": true
+}

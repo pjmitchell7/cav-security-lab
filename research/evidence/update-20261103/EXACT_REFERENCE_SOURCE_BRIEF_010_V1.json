@@ -1,0 +1,21 @@
+{
+  "schema": "can010-exact-reference-source-only-v1",
+  "pins": {
+    "work/autonomous_detector/exact_benign_reference_010.py": "aecf0d2f3167d374b8d8ecd0eb07fa4a6ca3ddc597656a4631a9420ddf7bcd93",
+    "work/autonomous_detector/fixture_exact_benign_reference_010.py": "80d1eb188cd5c88fe2d83a4ca6fc34e6f5003393b994037759c2b08e105907aa"
+  },
+  "interfaces": [
+    "SortedF64(immutable_little_endian_bytes)",
+    "build_sorted(np,F64_values,bool_qualified_mask)",
+    "score(reference,Python_F64_nll,qualified=bool,stale=bool)",
+    "q99_higher(SortedF64_valid_window_scores)",
+    "reference_memory_plan()",
+    "fixture.run(np)"
+  ],
+  "rules": "Exact ALLqualified finite NLL values; caller must bind population/roles/head/arm. Sorted bytes validated finite and ordered, SHA256bound. refs<64 =>uncertainty. ref>=current ties included; q99integerhigher. Unsupported isNone, neverhealthy0.",
+  "memory": "Per-head immutable little-endianF64segments; no wholecohortPythonfloat tuples. Onearm4,419,422frames*8heads*8B=282,843,008B. Owner must streamheadconstruction and account sourcearray/booleanindex/selectedheadcopy/bytes and only retain allowablearms; arithmetic not actualresourceadmission.",
+  "limits": "Scalar exact scoring API; actual throughput not measured. No windowreimplementation. No source/data role verification, headcoverage, domaincertificate or population completeness claim. Owner explicitly converts scalar currentNLL toPythonfloat; non-F64 reference inputs rejected.",
+  "verification": "Stdlib AST parse only; no NumPy import, arrays, fixture execution or actualdata. Independent source review requested.",
+  "numerical_execution_permission": false,
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW"
+}

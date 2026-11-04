@@ -1,0 +1,21 @@
+{
+  "schema": "can-user-manual-archive-removal-confirmed-v1",
+  "confirmed_removed_paths": [
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\004-fixed-probability-ensemble",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\road-id-feasibility\\diagnosis",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\storage-archive-20261103\\stage\\initial-stdin-eof.part0001"
+  ],
+  "removal_performed_by": "User",
+  "source_files_removed": 2185,
+  "source_logical_bytes_removed": 1184919432,
+  "verified_staging_bytes_removed": 33554432,
+  "total_logical_bytes_removed": 1218473864,
+  "free_disk_bytes_observed": 8885989376,
+  "free_disk_GiB_observed": 8.28,
+  "net_free_space_change_not_attributed_due_concurrent_workloads": true,
+  "cloud_backup_previously_full_restore_verified": true,
+  "drive_folder_url": "https://drive.google.com/drive/folders/1XCSyDRIWITCVbzdDOkM0KsIIN3YeMIYX",
+  "restore_manifest_present": true,
+  "current_detector_experiment008_present": true,
+  "unfinished005_present": true
+}

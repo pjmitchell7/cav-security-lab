@@ -1,0 +1,29 @@
+{
+  "schema": "can010-joint-field-mechanics-independent-source-review-v1",
+  "passed": true,
+  "source_only": true,
+  "accepted_scope": "Supplied-parameter pure-stdlib mechanics and invented fixture source; suitable for root's separately authorized invented fixture execution only.",
+  "source_hashes": {
+    "work/autonomous_detector/joint_field_residual_010_v3.py": "f23f68a89d408d0a9e577f4a53795d388d4782a7f412b00088f341f0b973fe7a",
+    "work/autonomous_detector/fixture_joint_field_residual_010_v3.py": "81c7069e99dcc0e25f1b9549226246577acf003f24ae17c831ad8603b5932f3c"
+  },
+  "brief_sha256": "6b2e9faba6685518cf8b97430b63bba4be6f8fb407184cf7bc6ea5b044ee169a",
+  "inspection": "Read complete V1 core/fixture and exact preserved V2/V3 diffs; independently hashed current V3 pair/brief. No imports, numerical execution or data reads.",
+  "findings": [
+    "Physical-bit significance extraction uses exact Python integers including signed two's complement; partition requires every64bit exactly once, partial current-DLC fields remain uncertain.",
+    "Numeric likelihood integrates Gaussian integer cells and assigns infinite tails to native endpoints. Factorized Bernoulli control is normalized over the same native codewords, with identical target/context/domain eligibility. Underflow/unrepresentable floating geometry explicitly yields uncertainty rather than clipped healthy loss.",
+    "Target/declared alias bits and overlapping parents rejected. Same-query companions must match CURRENT row/time; external context strictly earlier row, same capture, nonfuture time and within frozen age. Negative/noninteger observation rows rejected.",
+    "Joint convex support handles intervals, segments and ordered convex polygons, not independent-coordinate bounding boxes. Externally qualified metadata are mandatory; capture counts conserve total/mask. V3 additionally rejects impossible distinct-target counts and domain vertices outside parent alphabets.",
+    "Categorical unseen states retain finite proper smoothed probability but remain uncertain; constants qualify only observed value with required capture support. Frame completeness cannot be obtained by one qualified field while other active fields are unresolved.",
+    "Invented fixture source covers small-alphabet mass normalization, signed carry/extraction, explicit endpoint tails and numerical failures, causal/alias poisoning, joint off-manifold rejection, whole-frame uncertainty, persistent versus coherent substitutions and separate impossible-certificate bounds. These tests are meaningful mechanics witnesses, not real-data applicability evidence."
+  ],
+  "limits": [
+    "No supplied relation, field grouping, affine parameters or certificate is learned or independently validated by this module. externally_qualified and relation_qualified are caller provenance obligations; source acceptance does not authenticate those assertions.",
+    "Categorical primitive only verifies marginal/state support; caller must additionally enforce required contextual domain eligibility. No complete pipeline or calibration is implemented here.",
+    "127/129-to128 toy assumes externally supplied8bit structure and does not exercise field discovery. CAN-D singleton-constant discovery remains rejected as the raw-bit-novel recovery route.",
+    "No actual fixture pass, ROAD support, score gain, runtime admission or full32 execution is claimed. Fixed-coordinate candidate V2 needs its own frozen contract/source review."
+  ],
+  "execution_performed": false,
+  "scientific_acceptance": false,
+  "goal_complete": false
+}

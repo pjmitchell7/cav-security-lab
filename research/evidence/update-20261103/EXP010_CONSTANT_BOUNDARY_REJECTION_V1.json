@@ -1,0 +1,28 @@
+{
+  "schema": "can010-independent-constant-boundary-contract-review-v1",
+  "date": "2026-11-03",
+  "reviewed_brief": "EXPERIMENT_BRIEF_010_V1.json",
+  "reviewed_brief_hash_prefix_reported_by_coordinator": "38aa92c4",
+  "decision": "REJECT expensive discovery/fold execution of the frozen V1 as a remedy for the established absent-raw-state warning mechanism. Math mechanics may remain useful independently. No performance acceptance or worker authorization.",
+  "source": {
+    "url": "https://arxiv.org/html/2006.05993",
+    "version_date": "2021-06-23 v2",
+    "inspected": "I-B2/I-B3; III-A; III-B1/III-B2, full HTML.",
+    "observation": "A0 assumes observed constant bits unused. The challenges section explicitly notes that insufficient excitation can make a true signal MSB appear constant and misplace its boundary. The tokenization treats constants as one-bit signals, with mandatory cuts adjacent to them. Thus CAN-D does not establish reliable inclusion of an observed constant bit inside a varying field under this algorithm.",
+    "limit": "This is an assumption/identifiability limit of the specified discovery method, not proof that actual vehicle fields never contain temporarily constant bits."
+  },
+  "logical_blocker": [
+    "For any bit whose opposite value is absent in the four discovery/model-fit captures, V1 makes that bit an exact-value singleton. Its opposite value therefore warns regardless of all numeric relation quality. No field-level interpolation can absorb it.",
+    "In particular, every raw state absent in all seven existing fit captures is absent in every four-capture model-fit subset. The accepted fullfit census's965333 clean zero-capture bit-opportunities therefore remain outside this mechanism's coverage. These are bit-opportunities, not unique frames/windows: do not turn that count into an unmeasured5% window failure claim.",
+    "The127/129-to128 illustrative scalar interpolation does not survive discovery when127/129 are the only training target values: their LSB is always1, becomes a singleton, and128 changes it to0. If grouped as an8-bit field by fiat the math can interpolate, but that is not evidence the frozen discovery can recover this field.",
+    "The frozen requirement to demonstrate raw-bit-state-novel numeric opportunities qualified through interpolation is structurally incompatible with singleton treatment of every model-fit-constant bit. Raw-bit novelty necessarily changes at least one such bit. Other unseen codeword combinations with both states observed may be interpolated, but are a different, weaker novelty claim."
+  ],
+  "possible_routes_not_accepted_here": [
+    "A predeclared fixed-byte or bounded boundary-hypothesis representation can retain temporarily constant bits, but adds a different structural assumption; byte boundaries may split true fields or merge unrelated categorical/counter content. It needs independent positive validation and complete-field uncertainty, not CAN-D provenance as a substitute.",
+    "A fit-only merge procedure could compare boundary hypotheses using varying evidence and disjoint benign captures. Where every fitting capture leaves the bit constant, the bit's later meaning is not identified by that evidence alone. A small residual under a convenient merge cannot establish that an unsupported flip is legitimate.",
+    "Independent trusted decoder specifications or compatible additional benign excitation could identify boundaries/semantics without borrowing the heldout ROAD DBC. Availability is currently unresolved/limited, not logically impossible."
+  ],
+  "recommendation": "Stop V1 before expensive sevenfold fitting. First require a source-level discovery/coverage contract that can actually represent its intended novelty witness without unsupported healthy defaults. Preserve V1 and its rejected assumption; do not silently merge constants or weaken warnings to force its screen to pass. This does not close the overall engineering goal.",
+  "numerical_execution": false,
+  "goal_complete": false
+}

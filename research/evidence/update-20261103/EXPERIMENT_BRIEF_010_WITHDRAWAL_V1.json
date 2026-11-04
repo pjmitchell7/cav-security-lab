@@ -1,0 +1,30 @@
+{
+  "schema": "can010-discovery-blocker-adjudication-v1",
+  "date": "2026-11-03",
+  "supersedes_execution_recommendation": "EXPERIMENT_BRIEF_010_V1.json",
+  "brief_sha256": "38aa92c4275102998d544200d9ca0fb6e78234b7abaecc547a6d5bb00dc5abc0",
+  "verdict": "WITHDRAW current CAN-D-discovered-field candidate as a remedy for known full-fit absent-bit-state warning burden. No discovery/fit pipeline or full32 run justified by this brief. Preserve source artifacts.",
+  "source": {
+    "url": "https://arxiv.org/html/2006.05993",
+    "inspected": "III-A1 lines236-238; III-B1 line302 in accessible full primary text",
+    "fact": "Published algorithm treats observed constant bits as boundaries and singleton fields. This is an algorithm assumption, not just the brief additional conservatism."
+  },
+  "contradiction": "The127/129oddLSB toy logically demonstrates that raw-state absence need not imply relational absence. However the proposed discovery makes that constantLSB a separate singleton, preventing the scalar interpolation relation from qualifying it. Thus the toy does not witness the actual proposed pipeline.",
+  "known_failure": "Bits absent in all7 fitting captures remain constants under every fold and final discovery. Their opposite states necessarily warn. A fitting-only fold pass cannot establish removal of this known original-clean failure floor. Dominant full-fit deficit exposure therefore survives structurally.",
+  "unsafe_repairs_rejected": [
+    "Joining constant bits to nearby varying fields based only on desired recovery would invent typed boundaries.",
+    "Declaring unseen singleton states healthy because another field relation holds would omit active evidence.",
+    "Using official DBC while calling discovery7fit-only would import heldout ambient structure.",
+    "Relaxing raw support or dropping constants would hide the actual failure rather than establish relational evidence."
+  ],
+  "what_remains_possible": {
+    "logical": "A prospectively fixed raw byte/multibyte observational coordinate system can include constants and test relational interpolation, but its metric/packing assumption is not justified physical field discovery. It is a distinct hypothesis requiring explicit contract and controls, not an automatic repair of V1.",
+    "typed_route": "An independently established target-field grouping/significance map obtained without these heldout recordings would allow meaningful native-value interpolation to be tested. Such structural information can be additional evidence even without more normal driving rows. No such independent map has been verified in this research.",
+    "released_DBC": "Could only be an explicitly external/transductive diagnostic contrast under separate authorization; cannot support the frozen train-only claim. No diagnostic result would certify strict generalization.",
+    "data_route": "Compatible benign recordings that vary these bits could establish boundaries/support; resources lane found no verified unused public samevehicle asset. Requesting such data may be necessary, but no universal impossibility theorem has been established."
+  },
+  "stop": "Do not spend a full decoded-fit cycle merely because a seven-fit-capture gate can pass. Resolve independent geometry or explicitly authorize and falsify a different observation-space hypothesis first.",
+  "coordination": "Root and mechanics builder notified immediately; generic probability/codec fixtures may remain source-only primitives, not candidate acceptance.",
+  "execution_authorized": false,
+  "goal_complete": false
+}

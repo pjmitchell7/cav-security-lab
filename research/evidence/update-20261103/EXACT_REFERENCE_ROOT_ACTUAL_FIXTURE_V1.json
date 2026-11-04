@@ -1,0 +1,16 @@
+{
+  "schema": "can010-exact-reference-invented-fixture-v1",
+  "passed": true,
+  "tests": [
+    "63reject_64pass_exact_ties_below_above",
+    "nonfinite_stale_unqualified_never_healthy_zero",
+    "exact_integer_q99_higher_boundary_ranks",
+    "qualified_only_exact_copy_no_mutation_no_arm_sharing",
+    "compact_immutable_segment_memory_arithmetic"
+  ],
+  "scope": "Invented exact scoring only; no reference population completeness/roles/domain/window certification",
+  "elapsed_wall_seconds": 0.0,
+  "process_cpu_seconds": 0.0,
+  "numpy_version": "2.3.0",
+  "invented_only": true
+}

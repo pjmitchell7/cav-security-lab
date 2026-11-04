@@ -1,0 +1,23 @@
+{
+  "schema": "can-project-cold-storage-status-v1",
+  "scope": "Inactive experiment004 and historical ROAD diagnosis only",
+  "drive_folder_url": "https://drive.google.com/drive/folders/1XCSyDRIWITCVbzdDOkM0KsIIN3YeMIYX",
+  "source_bytes": 1184919432,
+  "source_files": 2185,
+  "compressed_parts": 28,
+  "compressed_bytes": 915798665,
+  "all_cloud_parts_download_hash_verified": true,
+  "full_cloud_tar_recovery_all_file_hashes_verified": true,
+  "physical_restore_sample_verified": true,
+  "restore_script_fixture_verified": true,
+  "handoff_uploaded_and_download_verified": true,
+  "original_local_removal_status": "Blocked by automatic execution policy; no retry/bypass attempted",
+  "bytes_actually_recovered": 0,
+  "manual_script": "MANUAL_REMOVAL.ps1",
+  "restoration_handoff": "RESTORE.md",
+  "source_manifest": "MANIFEST.json",
+  "part_manifest": "PARTS.json",
+  "goal_models_inputs_environment_preserved": true,
+  "no_other_projects_or_shared_caches_touched": true,
+  "no_current_jobs_interrupted": true
+}

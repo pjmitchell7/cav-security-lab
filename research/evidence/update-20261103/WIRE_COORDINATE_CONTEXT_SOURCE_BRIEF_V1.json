@@ -1,0 +1,41 @@
+{
+  "schema": "can010-fixed-wire-context-source-brief-v1",
+  "source_only": true,
+  "numerical_execution": false,
+  "execution_authority": false,
+  "passed": false,
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\wire_coordinate_context_010.py": "e8d9e0a901c1244945d5de032255e82f99778cd3cb9602a1ae65bace365cbd2f",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_wire_coordinate_context_010.py": "ac46fc8f56a31a4b6432cf35e66a9eaa88da95278adbd9a8c9fd79f3fd129e84",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\joint_field_residual_010_v3.py": "f23f68a89d408d0a9e577f4a53795d388d4782a7f412b00088f341f0b973fe7a"
+  },
+  "scope": "Fixed observational unsigned coordinates and source/context adapters ONLY; no physical decoder, discovery, model fit, route search, reference CDF, scoring owner, raw data/file access or numerical package imports.",
+  "partition_contract": "BYTE:8 independent8bit bytes. WORD_LE/WORD_BE:4 aligned pair coordinates, properbyte significance. Odd final DLC byte is its own8bit coordinate with distinct stableheadname. All64physicalbits partitioned with inactive fragments explicitlyuncertain; onlyactualDLCactivecoordinates yieldvalues, no padding observation.",
+  "raw_interface": "WireFrame exactPythonintegerID/DLC/sourceordinal/immutable8bytes+finite source time+capture. CaptureContext.observe consumesEVERYrawrow contiguously; emitsbeforecurrentinsert, resetsallhistory on sourcebusgap>1s, tie timestamps preservepriorordinal. Snapshot.latest readonly copy physically excludesentireownqueryhistory. Unknown IDs andDLC0retaincurrentrow/allactivebits withwarning.",
+  "model_context": "Snapshot.parent_context(partition,target,aliases).observations(tuple<=2parentFieldSpecs,max_age<=1) is lazy. Target+declaredalias physicalbitmasks are checked BEFOREparent extraction. Currentnonoverlap same-messageparent exactcurrentrow/time; externalparent strictpriorordinal, timestamp<=current,samecapture,age<=1. Parent mustmatchcurrentorhistoricalfixedcoordinateincludingDLC-specificwidth; absent/stale/unknown yields explicitreason, no zerofallback.",
+  "cache_interface": "snapshot_from_cache accepts Pythonview of hash-authenticated0082750B selectedrecord with106vocab/order/code,105externalIDs,2slots; onlylatestslot0used. Precise timevector is SAMEcaptureF64source convertedwithoutvaluechange; currentrow/capturecode/strictref/time validated. Extraownlag/labelandunusedslot1 are ignored. Thisfunctiondoesnotauthenticate actualfiles/selection identities\u2014futureowner MUSTbindacceptedcacheCOMPLETE/all21hashes/semanticacceptance andoriginal7sourceprovenance.",
+  "fixtures": [
+    "Independent scalarBYTE/LE/BE reference overall256firstbytes/allDLC0..8=6912coordinatechecks; carry/byteorder/oddDLC/allactivephysicalbits",
+    "CurrentcompanionvsstrictpriorotherID; targetpoison/aliasoverlap/oldownhistory/labels/lag extras cannotenterparentvalues",
+    "Equal timestamps, exact1s eligibility, >1s globalgapreset, independentlystaleID withdensebus",
+    "ImmutablepastSnapshot remainsunchangedafterlaterrawobservations",
+    "1091inventedrows including3unknownIDs/DLC0/duplicate times/gap; chunkplans1/127/511/512+empty preserveallSnapshots",
+    "Eightinventedselectedcacheviews matchfullrawSnapshots inallthreepartitions; previousslot/absentpayloadpoison ignored; wrongcapturecode/futureref rejected",
+    "InvalidDLC/nonfiniteclock/wrongcapture/noncontiguoussource/oversizedparentset rejected"
+  ],
+  "math_reuse": "Imports only acceptedjoint_field_residual_010_v3 FieldSpec/Observation/error/partitionhelpers; mathematicalcore unchanged afterrootactual540nativecellqualification. No physicalmeaningattachedtoFieldSpeckind continuous: it denotesunsignedcoordinate availableforlaterroute selection.",
+  "interpretation": "Encoding correctness is not discovery/geometry/route qualification, healthy unseenstate proof, benign burden or attackperformance. OriginalCAN-DV1 withdrawn; awaiting independentlatestfixed-coordinateprotocolreview. Existing001/003/006/007/008/009artifacts untouched.",
+  "future_exact_reference_forecast": {
+    "status": "SOURCE_ONLY_SCOPING_NOT_ADMISSION_OR_IMPLEMENTATION",
+    "largest_original_fit_capture_rows": 4419422,
+    "max_BYTE_head_observations_per_arm": 35355376,
+    "F64_one_arm_bytes": 282843008,
+    "F64_two_arms_bytes": 565686016,
+    "largest_raw_mapping_bytes": 132582660,
+    "one_arm_reference_plus_mapping_bytes": 415425668,
+    "proposal": "Aftermodel-fitclosecachemaps, buildonearm exact groupedF64lossarray byfullreference replay/countprefix segments, in-place sorteachhead; retainfullF64tailranks/replay hashes. Completecut+validation forthatarm thenreleasearray and rebuildseparatelyforbitarm. No persistentreferencecache/approxECDF/lossrounding/sampling. Exactexecution/arrayallocation/sortworkspace/sourcepasses/runtimebudget independentlyforecast beforeengineering.",
+    "limits": "Bounds onlybasearrays, excludesmodelsearch/workspace/interpreter/output/runtimeproofs. Notguaranteed1GiBfit or throughput. Parentsearch nestedroles maydominateCPU; no fabricatedmeasurement."
+  },
+  "next": "Independent exactsourcepair review; rootownedinventedfixture onlyafteracceptance. No actualraw/cachearrayreadsbybuilder.",
+  "goal_complete": false
+}

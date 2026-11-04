@@ -1,0 +1,9 @@
+# Experimental EXP010 component snapshot
+
+These are research components, not a standalone detector or production package. The fixed BYTE/WORD_LE/WORD_BE coordinates are unsigned wire encodings, not decoded physical signals.
+
+Current component modules are `joint_field_residual_010_v3.py`, `wire_coordinate_context_010.py`, `wire_partition_selection_010_v2.py`, `fit_coordinate_density_010.py`, and `exact_benign_reference_010.py`; their correspondingly named fixtures use invented inputs. Earlier math/selection revisions are retained as history. NumPy is an explicit injected dependency for numerical fitting/reference fixtures. Root execution receipts record NumPy2.3.0.
+
+The evidence snapshot is in `../../evidence/update-20261103/`. Its experiment brief defines capture-disjoint fitting, reference, cut and validation roles. Component fixtures passed, but actual-recording input qualification, model search, domain certification and the complete nested pipeline are not established by this snapshot. Do not treat fit_valid or a finite score as evidence qualification. Role provenance, raw-data authentication, bounded execution and all-population coverage remain owner obligations.
+
+All sibling Python imports are included. Run fixture functions only in an explicitly owned numerical process after checking their exact source pins. No raw data, weights, frozen numerical caches or pipeline launchers are distributed here. Original artifacts remain local or in separately verified archives; receipt paths refer to that workspace.

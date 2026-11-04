@@ -1,0 +1,96 @@
+{
+  "schema": "can010-wire-coordinate-density-qualification-v2",
+  "date": "2026-11-03",
+  "status": "FROZEN SOURCE EXPERIMENT; V1 withdrawn and preserved; source/resource review precedes any data job",
+  "execution_authority": false,
+  "hypothesis": "A predeclared smooth density on raw wire-code coordinates can generalize some legitimate unseen bit patterns through native-value interpolation. These coordinates are NOT decoded physical signals. Positive probability is never sufficient support. No CAN-D or official DBC is used.",
+  "partitions": {
+    "classes": [
+      "BYTE:8 nonoverlapping8bit wirebytes unsigned",
+      "WORD_LE:4 nonoverlapping16bit pairs(0,1),(2,3),(4,5),(6,7),little-endian unsigned",
+      "WORD_BE:same4pairs,big-endian unsigned"
+    ],
+    "choice": "Exactly one global partition class per outer fold, selected only inside its four fitting captures. No per-ID/test/time coarse-view fallback. Native and bit arms use identical partition. Final global class later selected by identical procedure inside all7fit, not outer validation outcomes.",
+    "coverage": "Every present DLC bit belongs to exactly one block. Odd final DLC byte in a word partition is an8bit block. Short DLC, absent ID or incomplete required parent produce explicit uncertainty where applicable; no fabricated padding observations. All active blocks/frames/geometric windows remain counted.",
+    "no_physics": "Native means unsigned integer code for this fixed coordinate, not vehicle engineering unit, signed physical field or discovered semantics. Byte/word metric is the declared inductive assumption."
+  },
+  "capture_roles": {
+    "outer": "Original immutable seven-fit inventory order. k=0..6: validation=k, joint-cut=(k+1)%7, head-reference=(k+2)%7, fitting=remaining4. Never access original2cal,3clean-test or attacks.",
+    "inner": "Within outer4fit rotate3model-fit/1heldout. Select class/routes/parents/complexity using only these inner proper losses and domain/novelty evidence. No inner FPR claim: four captures cannot supply >=2fit plus separate reference/cut/validation. Outer disjoint reference/cut/validation provide the full benign screen and can only reject, never select.",
+    "training_rows": "Use the existing immutable fitting-row selection identities, filtered by fitting roles, equally for both arms. Full fitting-role raw rows may establish domain/range/count summaries only. Never choose training rows from heldout labels or novel failure identities. Full heldout streams are scored, no subsampling their burden.",
+    "early_stop": "First outer validation is mechanically k=0 in immutable inventory order. Run its complete fit/reference/cut/validation and frozen mechanical fixtures first. Any screen failure stops before remaining6. Passing it selects nothing; all7 must pass before original32 consideration."
+  },
+  "models": {
+    "context": "Before extraction mask entire target block plus any alias bit views. Current same-message nonoverlapping blocks and strictly earlier latest blocks of other IDs are permitted. No own target/block lags. Both arms identical parents, rows, normalization, leaf partition and support. External reference age<=1source-second; no future interpolation.",
+    "budget": "At most2parents, at most4axis-aligned leaves, tree depth<=2. Parent candidates with variation in>=2fitting captures; normalize by fitting median/IQR, zeroIQR ineligible. Eligible parent list is independent of heldout outcomes.",
+    "search": "Inside model-fitting role only, rank single-parent candidates by capture-heldout native loss improvement, take best8 (tieID/blockorder); enumerate empty/singles/pairs. Candidate splits are distinct fitting25/50/75percentiles, greedy strictly positive native loss gain, deterministic lexicographic ties; every leaf >=32rows in each of>=2fitcaptures. Search rows and compute bounds require separate resource proposal, not assumed cheap.",
+    "numeric_native": "Within each leaf, affine Gaussian mean(intercept+<=2parents); least squares coefficients; sigma=sqrt(mean residual squared),floor.5nativeunit. PMF integrates cells[y-.5,y+.5] with representable endpoint tails. Stable log-CDF difference; exact positive normalized integer mass, no arbitrary underflow clipping.",
+    "NULL_numeric": "A no-parent native route may be Gaussian as above or discrete uniform over fitting pooled[min,max] inclusive. Uniform outside this interval has0mass and uncertainty, not logloss clipping. Selection of these2families uses inner-heldout proper loss only. This is an explicit smooth/marginal density hypothesis for unpredictable counters, not assumed relational prediction.",
+    "bit_control": "Same route/context/leaf/domain but independent logistic affine Bernoulli per target bit, L2coefficient penalty1, unpenalized intercept; marginal route uses Bernoulli intercept counts withJeffreys1/2smoothing. Sum bit logmass is normalized over exactly same unsigned codewords. Optimization tolerances need independent source freeze before execution; no more fit parameters chosen from outer outcomes.",
+    "shared_categorical": "An empirical categorical route is a third alternative for any block with<=16distinct fitting codes. Both arms use identical leaf code counts withDirichlet1/2prior across all2^widthcodes. Code must have>=32rows in>=2fitcaptures to be supported; positive prior does not qualify unseen category. Unknown category warns. No interpolation claim for this route.",
+    "constant": "If whole block constant in fitting roles, both arms exact observed-code evidence only with>=32rows in>=2captures. Opposite code is uncertainty, regardless of another block health.",
+    "matching_limit": "Native and bit distributions have different parameterization: this is an explicit output-geometry/model-family contrast, not a claim exact parameter-count equality. Current-companion restoration, regularization and calibration are shared controls, not sole novelty."
+  },
+  "support": {
+    "numeric_output": "Current observed target code lies inside value intervals observed in at least2separate fitting captures (>=32rows each). An unseen bit pattern/code inside these ranges can be supported under the declared smooth-coordinate hypothesis; it need not have raw-state32/2support. Outside support is uncertainty even when Gaussian PMFpositive.",
+    "conditional_context": "Required parent vector lies in convex hulls of corresponding leaf fitting vectors from>=2captures (interval1D,polygon2D). Leaf/design full rank; constants cannot identify coefficients. Missing/stale/outside context warns.",
+    "NULL_context": "NULL needs no predictive companion. It still requires cross-capture variable output-domain/distribution evidence and heldout competency; dropping the companion requirement does not authorize absent values or missing blocks.",
+    "inner_competence": "For a route to be eligible, each inner-heldout capture with>=64target opportunities must show>=95%output/context domain coverage and finite positive probabilities on qualified rows. Its mean native NLL per active bit must be <=mean fitting NLL per bit+ln(4) in each such capture. Less-than2independent qualifying heldout captures means unqualified. This fixed transport safeguard is research-specific, not a theorem of future calibration. Shared categorical/constant routes use their explicit count predicates; all failures remain visible.",
+    "uncertainty": "All active blocks need a qualified selected route or uncertainty. One edge/block cannot clear any other. No generic healthy unsupported/default0route. Marginal support is domain/distribution support, not semantic attack detection.",
+    "scope": "The747164knowncleanzero-stateopportunities in varying bytes motivate testing only. Exact states absentALL7 have no direct heldout witness; analogous LOCO interpolation is empirical support for the inductive assumption, never demonstrated recovery of those known test opportunities."
+  },
+  "selection": {
+    "per_class": "Use identical inner folds and eligible rows. For every block choose native route/parents/leaf complexity with minimum equal-capture mean native NLL (tie fewerparents,fewerleaves,NULL,lexicographic); factorized control copies its context/partition/support. Report every route and control loss. No per-head native superiority prerequisite.",
+    "global_class": "For each of3classes pool inner native-minus-bit proper loss differences per present bit, average equally across inner captures. Compare only within identical blocks first, then gains per active bit; do NOT rank raw conditional NLL across different partitions. Choose class with greatest pooled native improvement among classes satisfying inner competence; tie BYTE,WORD_LE,WORD_BE. If none qualifies, stop.",
+    "interpretation": "Per-block PMFs are proper. Their frame max/conditional score composite is NOT a normalized whole-message joint probability. Inner selection is allowed to prefer native-family context; no claim unbiased matched-context selection advantage."
+  },
+  "scoring": {
+    "reference": "Whole disjoint head-reference capture supplies each head empirical upper-tail ranks of qualified native NLL; smooth(1+count reference>=current)/(n+1),score=-log(tail). Require>=64qualified head references, elseuncertainty. Do the same separately for bit arm, never share observed losses or cut acrossarms.",
+    "aggregation": "Frame=max active supported head score; no supported head implies explicit uncertainty. Window original64rows/hop32/gap-reset geometry. Keep all geometric F64scores, valid/no-evidence/warning flags. Joint-cut capture q99higher on all valid geometric window scores including warned. Alert=strictscore>cut ORwarning; retain score-only/warning-only/combined.",
+    "burden": "Uncertainty counts as warning for every screen; no dropped head/frame/window. Original burden/time-occupancy algorithm and source pins must be reused, independently sourcechecked."
+  },
+  "research_gates": {
+    "mechanical": "Frozen invented fixtures test normalized PMF/endpoints, signedness-independent unsigned code order, target alias poisoning, complete partitions/oddDLC, constant/unknown category, NULLrange, convex hull, staleness, shared controls and fixed quantile. These validate mechanics, not ROAD recall.",
+    "benign": "EACH of7complete outer validationcaptures: combined valid-windowFPR<=5% AND combined timeoccupancy<=5%, all uncertainty alarms included. Conservative research admission, not user operational standard/industrycert. k0failure earlyrejects; never replace with successfulfold.",
+    "paired": "Across all7outercaptures require pooled equal-capture native per-bit proper loss improvement over matched bitcontrol on common qualified rows. Report per-capture/per-head/all-route losses and fullpopulation uncertainty, including head regressions. No strict dominance each head. Also report a fullpopulation censored loss: unqualified opportunity is assigned the fixed cap64*nativeblockbits nats, qualified loss capped at same bound; require pooled candidate no worse thancontrol. This is a coverage-penalized reporting/admission loss, not claimed proper likelihood.",
+    "novelty": "At least2outercaptures must contain raw-state-novel native numeric code opportunities absent all4fitrawcaptures yet qualified by interpolation. On pooled predeclared novelty stratum require native proper loss better than matched bitcontrol; report counts/all heads/captures and unresolved cases. Wholeconstant or categorical novel states do not qualify. If nonexistent, generalization untested: stop before32.",
+    "stop": "Any benign screen, paired pooled criterion, novelty prerequisite or source/runtime/resource requirement fails: STOP before32. No cutoff sweeps, alternateviewfallback, target-IDselection, relaxedunknownlaw or repeatedarchitecturerescue.",
+    "postgate": "Independent actual review required. Full32 not automatically authorized; final model/calibration contract must separately freeze. Original exposed32 remain development evidence, not new blind confirmation."
+  },
+  "prior_failures": [
+    {
+      "experiment": "001",
+      "already_tried": "Decoded standardized scalar MSE with shared MLP; query predicted before receipt from own prior/external history.",
+      "difference": "Current companions and sparse invariant/domain qualification were absent. Decoding/MSE alone is not new; external DBC provenance remains a limitation."
+    },
+    {
+      "experiment": "003",
+      "already_tried": "Target/alias-masked current companions, external context, unbounded conditional Bernoulli likelihood and conditional-versus-marginal evidence.",
+      "difference": "Current companions and proper conditional evidence are controls, not novelty. Candidate needs demonstrable scalar relation geometry and cross-capture domain reliability."
+    },
+    {
+      "experiment": "004",
+      "already_tried": "Probability ensembles/normalization aimed at overconfidence.",
+      "difference": "Averaging does not supply an invariant or missing observations; no specialist OR proposal."
+    },
+    {
+      "experiment": "006",
+      "already_tried": "Own-informed categorical joint-byte XOR transition prediction.",
+      "difference": "Not target-excluded current-field relational geometry. Own history may track persistent spoofing; byte dependence alone is not novelty."
+    },
+    {
+      "experiment": "007",
+      "already_tried": "Absolute bit logistic prediction from external snapshot, whole query excluded.",
+      "difference": "Changing learner capacity alone is insufficient; scalar interpolation and current within-message relation differ, subject to003 control."
+    },
+    {
+      "experiment": "008/009",
+      "already_tried": "External two-observation signed deltas/latest snapshot; forests and raw-bit state qualification.009 removes whole own-query slot.",
+      "difference": "No whole-query companions or own lags in009. More lag length or a new forest is not proposed. New relation must remove a stated nuisance without destroying attack-relevant evidence."
+    }
+  ],
+  "distinction": "001decodedMSE is not this fixed-coordinate proper native density;003alreadyhadcurrentcompanions and conditionalbitloss;004ensembling not newgeometry;006own-informedXORcategorical bytes not absolute smooth targetblockmass;007linearbits and008externaldeltas did not establish native-code interpolation. None proves this works. V1CAN-Dconstant-singletonfailure is not hidden: no discovery here, and constantWHOLEblocks remain unsupportedoutsideobservedcode.",
+  "open_source_freeze_items": "Exact existing training-row cache/interface provenance, logistic optimizer/tolerance, fixture source closure and resource owner require independent review before execution. No decoder/source pipeline is presumed accepted.",
+  "resources": "Performance unknown. Prototype is finite but nested parent search may be costly; execute only after source+resource review under original caps/floors or explicit prospective amendment. No numerical work by research agent.",
+  "goal_complete": false
+}

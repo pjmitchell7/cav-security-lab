@@ -1,0 +1,24 @@
+{
+  "schema": "can010-independent-protocol-acceptance-v1",
+  "passed": true,
+  "source_only": true,
+  "brief": "EXPERIMENT_BRIEF_010_V3.json",
+  "brief_sha256": "8e5078073c4400af7b5ea30f7cad73ed3696e937b0c29543243b164c264792df",
+  "accepted_scope": "Bounded prospective fixed-coordinate research protocol; no implementation, resource, execution, discovery or scientific-performance acceptance.",
+  "prior_review": "EXP010_V2_INDEPENDENT_PROTOCOL_REVIEW_V1.json",
+  "closures": [
+    "Novelty explicitly requires a current physical-bit state absent from complete raw rows of all four outer-fitting captures. Unseen codeword combinations are separate and cannot substitute. At least two whole outer captures need qualified examples; all-stratum losses/counts retain unresolved cases.",
+    "Global class eligibility is deterministic: each inner-heldout capture independently requires at least95percent active-bit coverage and95percent fully-covered frames. Missing heads cannot be omitted from those denominators; no class qualifying means stop.",
+    "Every active block enters the diagnostic proper-loss comparison. Unqualified cases use identical model-fitting-only Jeffreys bit-product PMF in both arms, contributing zero difference while retaining operational warning. Arbitrary capped loss is removed. This is a diagnostic fallback distribution, not evidence that unsupported frames are healthy.",
+    "Prior/parameter/domain fitting excludes heldout captures at each hierarchy; selected model-row identities remain matched. Outer reference, cut and validation have separate roles and cannot select the candidate. Numerical failure/nonconvergence makes the route unqualified rather than preserving an invalid model."
+  ],
+  "interpretation_limits": [
+    "Shared-prior zero difference does not mathematically erase every selection preference for easier contexts. Fullpopulation loss plus explicit per-capture coverage prevents silent subset deletion; native-selected contexts and residual selection bias remain disclosed. No unbiased causal or parameter-matched superiority claim follows.",
+    "Coverage/domain predicates test a declared coordinate inductive bias, not decoded physical semantics or known original32 recovery. Supported marginal density is legitimate under this protocol but does not establish semantic attack sensitivity.",
+    "Source must implement complete masks/oddDLC, raw novelty inventories, exact role provenance, proper stable PMFs/optimizer, and both-arm uncertainty consistently. Cost/owner/source closure require separate review. Existing math fixture does not implement or qualify the entire protocol.",
+    "Fivepercent per-capture benign window/occupancy screen is research-specific. Passing it is not goal completion or permission for a full32 run; exposed32 remain development evidence."
+  ],
+  "numerical_execution": false,
+  "actual_execution_authorized": false,
+  "goal_complete": false
+}

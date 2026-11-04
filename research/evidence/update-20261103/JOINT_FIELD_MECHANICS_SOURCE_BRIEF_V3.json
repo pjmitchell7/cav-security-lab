@@ -1,0 +1,50 @@
+{
+  "schema": "can010-pure-joint-field-mechanics-source-brief-v1",
+  "source_only": true,
+  "numerical_execution": false,
+  "passed": false,
+  "source_hashes": {
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\joint_field_residual_010_v3.py": "f23f68a89d408d0a9e577f4a53795d388d4782a7f412b00088f341f0b973fe7a",
+    "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_joint_field_residual_010_v3.py": "81c7069e99dcc0e25f1b9549226246577acf003f24ae17c831ad8603b5932f3c"
+  },
+  "apis": [
+    "FieldSpec(query,name,bits_LSB_to_MSB,signed,kind).extract(payload8,dlc)->exactPythonint",
+    "validate_partition(query,fields)/active_partition(query,dlc,fields)",
+    "Domain(explicit_integer_hull_vertices,externally_qualified).contains(parent_tuple)",
+    "Region(domain,affineGaussian,external_support_counts,matched_bit_affine_parameters)",
+    "AffineModel(target,parents<=2,regions<=4,aliases,max_age)",
+    "evaluate(model,contexts,current_payload,current_dlc,row,time,capture)->pairednative-logp/evidence/reasons",
+    "categorical_log_mass/categorical_evaluate shared Dirichlet-half oncomplete nativealphabet; <=16observedstates, novelstateuncertain",
+    "constant_evaluate exact observedpoint domain only,32rows EACH>=2captures",
+    "frame_coverage allactivefields resolved or uncertain; oneedge neverclearsremainingbits"
+  ],
+  "probability_contract": "Gaussian cell [integer-.5,integer+.5], native lower/upper bins include infinite outside tails. Stable erfc-side differences; no epsilon clipping or zero-loss fallback. Underflow/cancellation/unrepresentable F64bin geometry explicitly uncertain. Affine sigma>=.5. Bitcontrol logistic affine per identicalsignificancebit, summedlogp normalized over SAME signed/unsigned codeword alphabet. Categorical arms share identical smoothedmass; constants are qualified point-domain, no oppositevalueprediction.",
+  "domain_contract": "Joint integer convex hull supplied as externallyqualified parameter, including diagonal-segment support for2parents. Per-axisbbox not used. Caller must establish repeated-capture hull intersection/stability; mechanics does NOTlearn/validate empirical certificate. Exactlyone region must match. Shared evidence requires32rows each>=2captures and>16distincttargetvalues, varyingparentdomain andexternalrelationqualified flag; constants handled separately.",
+  "information_contract": "Parent masks exclude target and explicitaliases before extraction. Externalcontext strictlyearlier, samecapture,<=maxage. Current nonoverlap companion samequery/samerow/sametime allowed by explicitmodelparameters. Missing/stale/crosscapture/unsupportedjointdomain/partialDLC/numericalfail remainuncertain. Currenttargetextraction happens afterconditioning; parentpayload targetbits ignored.",
+  "fixtures": [
+    "Exact carry255->256; signedtwo-complement and shuffledLSBsignificance;64bit extraction aboveF64exactinteger range",
+    "Allsmall signed/unsigned native-domain Gaussian and factorizedcontrol masses sum1; endpointtails; underflow/unrepresentablegeometry explicitrejection",
+    "Supplied8bit scalarrelation interpolation127/129 vicinity->128 coherent vsone-sided; persistentone-sided remainslossy; coherentcommon-mode shift preservesresidual",
+    "Matcheduniformbitcontrol cannotdifferentiate coherentinteger carry; no claim alloptimizedbitmodelsfail",
+    "Missing/stale/future/crosscapture contexts;offdiagonal2parentjointdomain rejected; insufficientpercapturesupport rejected",
+    "Target+aliascopy rejected; currentnonoverlapcompanion prediction unchanged bytargetpoisoning",
+    "Categoricalunseenstate positiveprobability butuncertain; booleancontinuousmodel forbidden; constantchanges warn; constant-constant notvariableevidence",
+    "Completepartitionwithuncertainfragments; onequalifiededgecannotblessother56bits; DLCpartialfield/zeroDLC/unknownquery retained"
+  ],
+  "explicit_nonclaims": [
+    "NoCAN-Ddiscovery/reimplementation, learnedparameters, datareads, forest/torch/NumPy imports, worker/owner/cal/test/scoringcut.",
+    "OfficialDBC/physicalsemanticsnotused. Continuousgeometry supplied byinventedfixture is not justified merely byrawbit positions.",
+    "PublishedCAN-Dconstant-singletondiscovery contradiction remainsblocked; no permissiontojoinconstantbits byguess orstartfullpipeline.",
+    "Fixture127/129 assumes externallyqualified8bit field with declaredvariabledata support; not a discoveredROADfield or proof ofstatistical qualification.",
+    "Categorical_evaluate is marginal/state-count mechanical primitive; futureconditionalcaller mustalsoenforceparentdomain/context; no relationclaim here.",
+    "No70%improvement/attackefficacy claim."
+  ],
+  "bounds": "Small pure functions, <=64fieldbits,<=2parents,<=4regions,<=8hullvertices. No batch/data or allocation/owner implementation. Only root separatelyqualified inventedfixture execution after independentSOURCEreview.",
+  "prospective_discovery_brief_status": "EXPERIMENT_BRIEF_010_V1.json discovery rejected/blocked dueconstant-singleton contradiction; referenced for math grammar ONLY, not accepted data protocol.",
+  "root_fused_decision_sha256": "e65741ca0237d0a288cc81ec05b4327e917318e3e9d4cd587c55e78511f12ed6",
+  "next": "Independent source review ofexactpair, thenrootownedinventedfixture only. Awaitresolved/withdrawndiscoverycontract beforeanydataengineering.",
+  "goal_complete": false,
+  "preserved_source_brief_v1_sha256": "b2628aac0be33b639a536010547a77ed5f108d702bac4e6bdf5a00b793a72f9a",
+  "source_delta": "V1 preserved. V2 same-query companion requires exact CURRENT row/time, otherquerycontext strictlyearlier; observationrow exactnonnegativeint; parentfields pairwise disjoint. Fixtures reject oldsamequery/negative/fractionalcontextrow/overlappingparents. Probability/coregeometry unchanged. V3 only rejects impossible distincttargetcount>min(rows,nativealphabet) or domainvertices outsideparentnativealphabet; invented rejection cases added. Allpriorversions preserved.",
+  "preserved_source_brief_v2_sha256": "b86376371ec6a8da45a27c629074602542579aa66d5362da9822ce25f143754d"
+}

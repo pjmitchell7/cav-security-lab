@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "coordinate_checks": 6912,
+  "invented_raw_rows": 1091,
+  "partitions": [
+    "BYTE",
+    "WORD_LE",
+    "WORD_BE"
+  ],
+  "DLCs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "chunk_plans": [
+    1,
+    127,
+    511,
+    512
+  ],
+  "cache_selected_rows": 8,
+  "no_actual_sources": true,
+  "no_fit": true,
+  "no_physical_decoding": true,
+  "elapsed_wall_seconds": 4.01600000000326,
+  "process_cpu_seconds": 4.015625
+}

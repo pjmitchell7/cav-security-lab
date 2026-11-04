@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "outer_folds": 7,
+  "complete_inner_comparisons": 84,
+  "actual_stream_provenance_tested": false,
+  "elapsed_wall_seconds": 0.01600000000325963,
+  "process_cpu_seconds": 0.015625
+}

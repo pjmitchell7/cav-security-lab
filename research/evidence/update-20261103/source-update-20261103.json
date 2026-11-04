@@ -1,0 +1,332 @@
+{
+  "schema": "can-research-source-update-20261103-v1",
+  "base_commit": "fd51acc",
+  "copied_files": [
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\exact_benign_reference_010.py",
+      "published": "research/autonomous_detector/exp010/exact_benign_reference_010.py",
+      "bytes": 5283,
+      "sha256": "aecf0d2f3167d374b8d8ecd0eb07fa4a6ca3ddc597656a4631a9420ddf7bcd93"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fit_coordinate_density_010.py",
+      "published": "research/autonomous_detector/exp010/fit_coordinate_density_010.py",
+      "bytes": 10295,
+      "sha256": "66d65c7fe4d80d49a01c31cfc70042a4f956b393eef20b0a91036dfdf2e952e1"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_exact_benign_reference_010.py",
+      "published": "research/autonomous_detector/exp010/fixture_exact_benign_reference_010.py",
+      "bytes": 4092,
+      "sha256": "80d1eb188cd5c88fe2d83a4ca6fc34e6f5003393b994037759c2b08e105907aa"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_fit_coordinate_density_010.py",
+      "published": "research/autonomous_detector/exp010/fixture_fit_coordinate_density_010.py",
+      "bytes": 6157,
+      "sha256": "b97059a37e93b8ed8897a18afae30fb1c468f41caab3095347c4ec8b142e1d6a"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_joint_field_residual_010.py",
+      "published": "research/autonomous_detector/exp010/fixture_joint_field_residual_010.py",
+      "bytes": 7515,
+      "sha256": "010dcc3507375cb6d49d78f17c875cd8a72669bee32422a70fce7fdf23e43565"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_joint_field_residual_010_v2.py",
+      "published": "research/autonomous_detector/exp010/fixture_joint_field_residual_010_v2.py",
+      "bytes": 8127,
+      "sha256": "30147a737eedc49ffdfc0ecf73d4f2bc0df928799633554e6268de56121df6af"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_joint_field_residual_010_v3.py",
+      "published": "research/autonomous_detector/exp010/fixture_joint_field_residual_010_v3.py",
+      "bytes": 8456,
+      "sha256": "81c7069e99dcc0e25f1b9549226246577acf003f24ae17c831ad8603b5932f3c"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_wire_coordinate_context_010.py",
+      "published": "research/autonomous_detector/exp010/fixture_wire_coordinate_context_010.py",
+      "bytes": 8483,
+      "sha256": "ac46fc8f56a31a4b6432cf35e66a9eaa88da95278adbd9a8c9fd79f3fd129e84"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_wire_partition_selection_010.py",
+      "published": "research/autonomous_detector/exp010/fixture_wire_partition_selection_010.py",
+      "bytes": 2331,
+      "sha256": "76c2a8c7b2ecb27aa41d11e6f1a93888423314339d90b7206a13a893403e6992"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\fixture_wire_partition_selection_010_v2.py",
+      "published": "research/autonomous_detector/exp010/fixture_wire_partition_selection_010_v2.py",
+      "bytes": 2676,
+      "sha256": "b26894fb3663c82532c57039a1ce7caf175a1b103335c8e2d03153eca8d1ae86"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\joint_field_residual_010.py",
+      "published": "research/autonomous_detector/exp010/joint_field_residual_010.py",
+      "bytes": 13711,
+      "sha256": "9b4bce461f4533485092eb3215683dfb0d5bf65bd346a80572ca019717238b3c"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\joint_field_residual_010_v2.py",
+      "published": "research/autonomous_detector/exp010/joint_field_residual_010_v2.py",
+      "bytes": 14118,
+      "sha256": "41172e0d36e6baec43c08f08678e0f9790181b66d0597938a2ac963700465468"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\joint_field_residual_010_v3.py",
+      "published": "research/autonomous_detector/exp010/joint_field_residual_010_v3.py",
+      "bytes": 14373,
+      "sha256": "f23f68a89d408d0a9e577f4a53795d388d4782a7f412b00088f341f0b973fe7a"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\wire_coordinate_context_010.py",
+      "published": "research/autonomous_detector/exp010/wire_coordinate_context_010.py",
+      "bytes": 9933,
+      "sha256": "e8d9e0a901c1244945d5de032255e82f99778cd3cb9602a1ae65bace365cbd2f"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\wire_partition_selection_010.py",
+      "published": "research/autonomous_detector/exp010/wire_partition_selection_010.py",
+      "bytes": 5607,
+      "sha256": "444dd453591675739453542a88cc4260edc85a34ab93fe904c380db1827ef074"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\work\\autonomous_detector\\wire_partition_selection_010_v2.py",
+      "published": "research/autonomous_detector/exp010/wire_partition_selection_010_v2.py",
+      "bytes": 5932,
+      "sha256": "382daf3c2585aa8ceafeed749b0cf438b9bc0e1b89f33f58eba40c48169aa0fc"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXPERIMENT_BRIEF_010_V1.json",
+      "published": "research/evidence/update-20261103/EXPERIMENT_BRIEF_010_V1.json",
+      "bytes": 13298,
+      "sha256": "38aa92c4275102998d544200d9ca0fb6e78234b7abaecc547a6d5bb00dc5abc0"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXPERIMENT_BRIEF_010_V2.json",
+      "published": "research/evidence/update-20261103/EXPERIMENT_BRIEF_010_V2.json",
+      "bytes": 15167,
+      "sha256": "246158d6a9cfca7cbc758d1e08b7bef10700561e398ea1d72684ea5f2002e5a8"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXPERIMENT_BRIEF_010_V3.json",
+      "published": "research/evidence/update-20261103/EXPERIMENT_BRIEF_010_V3.json",
+      "bytes": 19489,
+      "sha256": "8e5078073c4400af7b5ea30f7cad73ed3696e937b0c29543243b164c264792df"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXPERIMENT_BRIEF_010_WITHDRAWAL_V1.json",
+      "published": "research/evidence/update-20261103/EXPERIMENT_BRIEF_010_WITHDRAWAL_V1.json",
+      "bytes": 3600,
+      "sha256": "5882bc3fcf61b6f8d7776ce78dcc899e142f036e022939d0469bdff2aa60824d"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXP010_CONSTANT_BOUNDARY_REJECTION_V1.json",
+      "published": "research/evidence/update-20261103/EXP010_CONSTANT_BOUNDARY_REJECTION_V1.json",
+      "bytes": 4033,
+      "sha256": "2676500f2286861fa23a74685b5fb1d23a31233eb4a61132f5ca9702008b071b"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXP010_V3_INDEPENDENT_PROTOCOL_ACCEPTANCE_V1.json",
+      "published": "research/evidence/update-20261103/EXP010_V3_INDEPENDENT_PROTOCOL_ACCEPTANCE_V1.json",
+      "bytes": 2931,
+      "sha256": "6b957e8af9f66bffd394eb4f85741ebc80060df7df780cf295a609cf77103ab0"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\FUSED_DECISION_V2.json",
+      "published": "research/evidence/update-20261103/FUSED_DECISION_V2.json",
+      "bytes": 2348,
+      "sha256": "4a888b21cfd2e8cd9b8144ece67a1bcbaa5d8bb6a566e380b7ee3aaacab85731"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\ROOT_INVENTED_COMPONENTS_CHECKPOINT_V1.json",
+      "published": "research/evidence/update-20261103/ROOT_INVENTED_COMPONENTS_CHECKPOINT_V1.json",
+      "bytes": 1874,
+      "sha256": "fb437a9dbba73929865656be029f6f7142095301a217d8c466b593100f16a78e"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\JOINT_FIELD_MECHANICS_SOURCE_BRIEF_V3.json",
+      "published": "research/evidence/update-20261103/JOINT_FIELD_MECHANICS_SOURCE_BRIEF_V3.json",
+      "bytes": 6222,
+      "sha256": "6b2e9faba6685518cf8b97430b63bba4be6f8fb407184cf7bc6ea5b044ee169a"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\JOINT_FIELD_MECHANICS_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "published": "research/evidence/update-20261103/JOINT_FIELD_MECHANICS_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "bytes": 3583,
+      "sha256": "19b6d9fb1684ec71e71cc7f8c4cb2cc1d0b33a275596e247ec2a5481ef92658e"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\JOINT_FIELD_MECHANICS_ROOT_ACTUAL_FIXTURE_V1.json",
+      "published": "research/evidence/update-20261103/JOINT_FIELD_MECHANICS_ROOT_ACTUAL_FIXTURE_V1.json",
+      "bytes": 325,
+      "sha256": "b9bdda8bbd502715f73bbf9313a188024fa0911891ab95ae7877d564f47e9795"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\JOINT_FIELD_MECHANICS_ROOT_NATIVE_RECEIPT_V1.json",
+      "published": "research/evidence/update-20261103/JOINT_FIELD_MECHANICS_ROOT_NATIVE_RECEIPT_V1.json",
+      "bytes": 826,
+      "sha256": "8f0088c5d05cd7a4a8878829813d184079ecf0c6eaffa16f1b11bca582080630"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\FIT_KERNEL_SOURCE_BRIEF_010_V1.json",
+      "published": "research/evidence/update-20261103/FIT_KERNEL_SOURCE_BRIEF_010_V1.json",
+      "bytes": 2067,
+      "sha256": "129d8199a1f33bd4d9537e4fe8d33a004ff34d9bc69ac844cddb391e1dcce081"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\FIT_KERNEL_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "published": "research/evidence/update-20261103/FIT_KERNEL_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "bytes": 3159,
+      "sha256": "7c81cd1ec91ebda8489b186b63d825c9f9b0204c034fa97a0540a0a70f0f4194"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\FIT_KERNEL_ROOT_ACTUAL_FIXTURE_V1.json",
+      "published": "research/evidence/update-20261103/FIT_KERNEL_ROOT_ACTUAL_FIXTURE_V1.json",
+      "bytes": 904,
+      "sha256": "facaa81258cc2c0355c72b0c8a5d64499bd95ae5eb2c2b94c685ed39ff73e3d1"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXACT_REFERENCE_SOURCE_BRIEF_010_V1.json",
+      "published": "research/evidence/update-20261103/EXACT_REFERENCE_SOURCE_BRIEF_010_V1.json",
+      "bytes": 1745,
+      "sha256": "cc93d3324012583544f55127a87b52906b1c99b669f42009e113c9c734c2ee62"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXACT_REFERENCE_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "published": "research/evidence/update-20261103/EXACT_REFERENCE_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "bytes": 2300,
+      "sha256": "2cf04cc51cb7168d6d55bcbd1a936b05dca6f686761a9c6492bc330c170d799b"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\EXACT_REFERENCE_ROOT_ACTUAL_FIXTURE_V1.json",
+      "published": "research/evidence/update-20261103/EXACT_REFERENCE_ROOT_ACTUAL_FIXTURE_V1.json",
+      "bytes": 598,
+      "sha256": "a17845266b532fcf7af9c1b5af5f3e15ed23cb8f2c72b9e4f72f91f4bbd2365f"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\WIRE_COORDINATE_CONTEXT_SOURCE_BRIEF_V1.json",
+      "published": "research/evidence/update-20261103/WIRE_COORDINATE_CONTEXT_SOURCE_BRIEF_V1.json",
+      "bytes": 5456,
+      "sha256": "3d561d91f891ce76fe638582ba0dfd3baa42c50c1256391d144c6a302d447637"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\WIRE_CONTEXT_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "published": "research/evidence/update-20261103/WIRE_CONTEXT_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "bytes": 2986,
+      "sha256": "4d693634bb429e905805444506509be0389b4fbc9e6d8ff426c06a1370d58318"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\WIRE_CONTEXT_ROOT_ACTUAL_FIXTURE_V1.json",
+      "published": "research/evidence/update-20261103/WIRE_CONTEXT_ROOT_ACTUAL_FIXTURE_V1.json",
+      "bytes": 498,
+      "sha256": "559bf02ad2a395963808f6dbfbdc5949569abbf3486e693591cbf24b37366d17"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\PARTITION_SELECTION_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "published": "research/evidence/update-20261103/PARTITION_SELECTION_INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "bytes": 2564,
+      "sha256": "11b5face48f327fe28bb00341cc42cad10d841398c4798f37afcfa46faa1355d"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-generalization-20261103\\PARTITION_SELECTION_ROOT_ACTUAL_FIXTURE_V1.json",
+      "published": "research/evidence/update-20261103/PARTITION_SELECTION_ROOT_ACTUAL_FIXTURE_V1.json",
+      "bytes": 237,
+      "sha256": "76c3106690d6b713f2cddb9d8f57bf87a40b36f1214e09b820167aaa33ebcd39"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-engineering\\EXP009_FULL32_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+      "published": "research/evidence/update-20261103/EXP009_FULL32_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+      "bytes": 50368,
+      "sha256": "c4291c45b7e3b033347988506ab95f20c5b19af794801a979598a13f983b7266"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-engineering\\EXP009_FULLFIT_COUNT_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+      "published": "research/evidence/update-20261103/EXP009_FULLFIT_COUNT_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+      "bytes": 24888,
+      "sha256": "4d35ff108e56a9d2e71adc4453740efb21f237947c05c48518bb1ccd3bbe3bac"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-engineering\\EXP009_FULLFIT_COUNT_WEIGHTED_DECISION_TABLE_V1.json",
+      "published": "research/evidence/update-20261103/EXP009_FULLFIT_COUNT_WEIGHTED_DECISION_TABLE_V1.json",
+      "bytes": 854994,
+      "sha256": "321ccaf610315ead87ef79819efaef9b621da2ce931beffab322a742cafcf433"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-engineering\\EXP009_FULL32_EVALUATION_ATTEMPT4_NATIVE_RECEIPT.json",
+      "published": "research/evidence/update-20261103/EXP009_FULL32_EVALUATION_ATTEMPT4_NATIVE_RECEIPT.json",
+      "bytes": 817,
+      "sha256": "c2401a7c7267e7d98398c329b9f4d5219f25626e73b2034c1d87ec7c2a09e838"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-engineering\\EXP009_FINAL_AUDIT_ATTEMPT2_NATIVE_RECEIPT.json",
+      "published": "research/evidence/update-20261103/EXP009_FINAL_AUDIT_ATTEMPT2_NATIVE_RECEIPT.json",
+      "bytes": 832,
+      "sha256": "e47d89d6c5ca04b2fa14318c0dfd5b71ee4c9bf4b4303bf0dc36a72f27664ff3"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\ENGINEERING_JOURNEY.md",
+      "published": "research/evidence/update-20261103/ENGINEERING_JOURNEY.md",
+      "bytes": 4114,
+      "sha256": "d31781742e6d956cabd41b936b7c6165eec4ef0b0d240156b8df6dd0aa1c0e77"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\STORAGE_ARCHIVE_HANDOFF_20261103.json",
+      "published": "research/evidence/update-20261103/archive-STORAGE_ARCHIVE_HANDOFF_20261103.json",
+      "bytes": 884,
+      "sha256": "72d9c2cd4b4409bb5986d903db049494677332fd5415fb0aeb7393bb52d6ce12"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\storage-archive-20261103\\RESTORE.md",
+      "published": "research/evidence/update-20261103/archive-RESTORE.md",
+      "bytes": 2736,
+      "sha256": "12d7602cdd47bddf2b3022d921eb0df7ee59fa6cf267bd012d22b46ee54ce152"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\storage-archive-20261103\\PROJECT_ARCHIVE_STATUS.json",
+      "published": "research/evidence/update-20261103/archive-PROJECT_ARCHIVE_STATUS.json",
+      "bytes": 1038,
+      "sha256": "d6038e95b6b0ae56db1a5371fa32133e64d89ed348891737912330d9a9cc1b68"
+    },
+    {
+      "source": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\storage-archive-20261103\\USER_REMOVAL_CONFIRMED.json",
+      "published": "research/evidence/update-20261103/archive-USER_REMOVAL_CONFIRMED.json",
+      "bytes": 1163,
+      "sha256": "a85744338750de5b41c8ec9320ff27443098ab48aafbda82c2cf961237905b87"
+    }
+  ],
+  "authored_files": [
+    {
+      "published": "research/autonomous_detector/exp010/README.md",
+      "bytes": 1542,
+      "sha256": "afc1695aafc79affe3a56a5287c85ce807fde8193922c1225174e627bf47a9e1",
+      "source": "authored technical summary"
+    },
+    {
+      "published": "docs/RESEARCH_PROGRESS_2026_11_03.md",
+      "bytes": 4731,
+      "sha256": "65481ad47e0de3a9d4ad02bfc12b6f264a8ee17e1298445a3fcff3a0a1c56d4d",
+      "source": "authored technical summary"
+    },
+    {
+      "published": "README.md",
+      "bytes": 26246,
+      "sha256": "d83ac250364a085277c4e0fd64567d0b9705f7f8429f4cca913c0ad64b727cde",
+      "source": "authored technical summary"
+    }
+  ],
+  "scope": "Selected exact-byte experimental components/receipts; not standalone end-to-end detector or complete raw artifact archive.",
+  "excluded": [
+    "actualrawcaptures",
+    "weights",
+    "NPY/NPZ numericalcaches",
+    "virtualenvs",
+    "credentials",
+    "privatechats",
+    "unreviewed inputqualificationowner/policylauncher"
+  ],
+  "verification": "Every copied byte compared by SHA256; AST/static imports only by updatebuilder; no numerical test rerun. Existing invented actual receipts retain their own scope.",
+  "no_commit_or_push": true
+}

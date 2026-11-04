@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "native_mass_cell_checks": 540,
+  "parameter_only": true,
+  "discovery_tested": false,
+  "ROAD_evidence": false,
+  "gaussian_endpoint_tails": true,
+  "matched_control_normalized": true,
+  "all_active_uncertainty_retained": true,
+  "elapsed_wall_seconds": 0.0,
+  "process_cpu_seconds": 0.0
+}

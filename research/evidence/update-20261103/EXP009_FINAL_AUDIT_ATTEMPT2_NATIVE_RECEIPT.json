@@ -1,0 +1,13 @@
+{
+  "schema": "can009-root-observed-native-v1",
+  "phase": "009-snapshot-full32-final-independent-audit",
+  "managed_session": 87655,
+  "pid": 19568,
+  "exit_code": 0,
+  "normal_terminal_verified": true,
+  "final_chunk_id": "82fc9a",
+  "observed_at": "2026-11-03T22:41:51.8658334Z",
+  "output_directory": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\experiments\\008-protected-byte-trajectory-support-feasibility\\009-full32-final-audit-attempt-2",
+  "release_path": "C:\\Users\\mitch\\Documents\\Codex\\2026-10-20\\can-security-central\\outputs\\detector-engineering\\autonomous\\piccolo-engineering\\ROOT_EXP009_FINAL_FULL32_AUDIT_RELEASE_20261103_002.json",
+  "release_sha256": "ce70e7cf66588d8ec5c26d6fa9ed6ea96e6528645f056b2e6cd8969da6a59cd0"
+}

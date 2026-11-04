@@ -1,0 +1,28 @@
+{
+  "schema": "can010-fit-kernel-independent-source-review-v1",
+  "passed": true,
+  "source_only": true,
+  "source_hashes": {
+    "work/autonomous_detector/fit_coordinate_density_010.py": "66d65c7fe4d80d49a01c31cfc70042a4f956b393eef20b0a91036dfdf2e952e1",
+    "work/autonomous_detector/fixture_fit_coordinate_density_010.py": "b97059a37e93b8ed8897a18afae30fb1c468f41caab3095347c4ec8b142e1d6a"
+  },
+  "protocol_sha256": "8e5078073c4400af7b5ea30f7cad73ed3696e937b0c29543243b164c264792df",
+  "inspection": "Complete source pair read and current files independently hashed. No imports, NumPy execution, fixture execution or data reads.",
+  "accepted_scope": "Parameter fitting mechanics and invented fixture source; no domain/evidence certification or complete prototype acceptance.",
+  "findings": [
+    "Input validation retains exact bounded unsigned1..16bit targets and at most two finite normalized parents. Inputs copied before fitting. OLS uses rcond1e-12 rank check and residual RMS sigma with0.5floor; singular/nonfinite fits explicitly reject.",
+    "Logistic objective is SUM Bernoulli NLL plus0.5squared slope norm plus half-success/half-failure intercept pseudodata. Gradient adds slopes and sigmoid(intercept)-0.5; Hessian adds identity on slopes and intercept Bernoulli curvature. These derivatives match the frozen objective.",
+    "Zero-initialized deterministic Newton performs at most100updates, checks infinity-norm gradient1e-8, solves Hessian, rejects invalid directions and uses Armijo1e-4 with at most40candidate steps. Nonconvergence never returns fit_valid. Extreme floating-point curvature failures reject rather than certify evidence.",
+    "Every target bit gets a fitted logistic control; direct marginal Jeffreys counts, uniform integer range, categorical Dirichlet-half and exact constant parameter routes match the supplied-parameter PMF primitives. All returned fit_valid results explicitly deny evidence certification.",
+    "Fixture includes independently known OLS slope/noise, marginal normalization, closed-form constant-bit Jeffreys optimum, separable penalized stationary condition, input nonmutation and explicit rank/type/nonfinite/route failures. These are substantive invented mechanics checks, not ROAD applicability tests."
+  ],
+  "limits": [
+    "Caller must provide normalized inputs from correct roles and apply masks, selected-row identities, actual domains/support, parent/region search and head/cut rules. Kernel does not enforce these absent pipeline responsibilities.",
+    "Categorical/constant parameter counts do not establish two-capture support. Uniform parameters do not authorize outside-range evaluation. No raw-state novelty or causal masking is tested here.",
+    "Fit fixture relies on previously reviewed mathV3 for final PMF compatibility; independent analytic optimizer witnesses remain distinct. Exact runtime/package closure and owned bounded fixture execution require root action.",
+    "No actual fixture pass, resource admission, original32 execution or performance acceptance is asserted."
+  ],
+  "execution_performed": false,
+  "scientific_acceptance": false,
+  "goal_complete": false
+}

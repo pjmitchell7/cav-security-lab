@@ -1,0 +1,25 @@
+{
+  "schema": "can010-exact-reference-independent-source-review-v1",
+  "passed": true,
+  "source_only": true,
+  "source_hashes": {
+    "work/autonomous_detector/exact_benign_reference_010.py": "aecf0d2f3167d374b8d8ecd0eb07fa4a6ca3ddc597656a4631a9420ddf7bcd93",
+    "work/autonomous_detector/fixture_exact_benign_reference_010.py": "80d1eb188cd5c88fe2d83a4ca6fc34e6f5003393b994037759c2b08e105907aa"
+  },
+  "inspection": "Complete pair read and current hashes checked; no imports, NumPy/fixture execution or data reads.",
+  "findings": [
+    "SortedF64 validates immutable whole little-endianF64 bytes, finite nondecreasing values, exact count and payload hash. One-head construction copies explicit qualified F64 values, rejects qualified nonfinite values and preserves inputs.",
+    "Binary lower bound correctly counts all references >=current including ties. Minimum64 and smoothed tail(1+count)/(n+1) produce frozen -log score; missing/unqualified/stale/nonfinite input remains explicit no-score uncertainty.",
+    "q99 higher uses exact integer ceil99(n-1)/100, with nonempty population, exact F64 cut/hex and strict-score-OR-warning rule metadata. Fixture independently covers boundary populations/ties.",
+    "Separate immutable arm construction has no mutable aliasing; source mutations cannot alter references. Memory payload arithmetic4419422*8heads*8bytes=282843008perarm is correct, not a whole-process peak bound.",
+    "Fixture source covers63/64threshold, all boundary tail cases, malformed/sorted/nonfinite rejection, quantile ranks, qualified-mask types, input mutation and arm independence."
+  ],
+  "limits": [
+    "Role/head identity, complete qualified reference population, qualification/staleness assertions and all-valid-window inclusion remain authenticated caller obligations. This helper cannot certify those facts.",
+    "Owner must independently bound resident arms plus head construction/selection arrays and all model/source buffers. Exact bytes are compact, but constructor scans every F64 and sorting/copy work remains real time/memory cost.",
+    "No actual inventedfixture pass, real-data calibration, source owner/resource acceptance or detector performance follows."
+  ],
+  "execution_performed": false,
+  "scientific_acceptance": false,
+  "goal_complete": false
+}

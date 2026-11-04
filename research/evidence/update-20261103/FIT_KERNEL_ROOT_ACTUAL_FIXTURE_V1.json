@@ -1,0 +1,20 @@
+{
+  "schema": "can010-invented-fit-kernel-fixture-v1",
+  "passed": true,
+  "checks": [
+    "known_affine_mean_and_noise_no_input_mutation",
+    "exact_affine_sigma_floor",
+    "fitted_native_cell_mass_normalized",
+    "constant_bit_finite_Jeffreys_Newton_solution",
+    "separable_bit_finite_penalized_stationary_solution",
+    "matched_complete_codeword_control_and_count_prior",
+    "NULL_categorical_constant_parameters_not_domain_certificates",
+    "rank_nonfinite_dimension_type_and_route_failures_explicit"
+  ],
+  "qualification": "Invented mechanics only; no data/source-role/domain/masking or detector performance certification",
+  "elapsed_wall_seconds": 0.030999999988125637,
+  "process_cpu_seconds": 0.03125,
+  "numpy_version": "2.3.0",
+  "numpy_origin": "C:\\Users\\mitch\\AppData\\Roaming\\Python\\Python312\\site-packages\\numpy\\__init__.py",
+  "invented_only": true
+}

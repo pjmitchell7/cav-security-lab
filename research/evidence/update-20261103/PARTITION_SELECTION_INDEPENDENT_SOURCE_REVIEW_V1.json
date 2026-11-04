@@ -1,0 +1,27 @@
+{
+  "schema": "can010-partition-selection-independent-source-review-v1",
+  "passed": true,
+  "source_only": true,
+  "source_hashes": {
+    "work/autonomous_detector/wire_partition_selection_010_v2.py": "382daf3c2585aa8ceafeed749b0cf438b9bc0e1b89f33f58eba40c48169aa0fc",
+    "work/autonomous_detector/fixture_wire_partition_selection_010_v2.py": "b26894fb3663c82532c57039a1ce7caf175a1b103335c8e2d03153eca8d1ae86"
+  },
+  "protocol_sha256": "8e5078073c4400af7b5ea30f7cad73ed3696e937b0c29543243b164c264792df",
+  "inspection": "Full V1 selector/fixture source read, concrete population findings raised; exact preserved V2 diff and hashes independently verified. V1 is not accepted.",
+  "findings": [
+    "Cyclic seven-fold roles match frozen4fit/1reference/1cut/1validation. Each inner heldout belongs to outer fitting roles; parameter and parent-search role tuples must be exactly the other three fitting captures.",
+    "Requires all3classes by4heldout results, no duplicates or omissions. V2 enforces identical frame and active-bit populations across classes for each heldout capture.",
+    "Coverage thresholds use exact integer95percent comparisons separately for every inner capture and both bit/frame populations. Empty populations cannot qualify. No eligible class returns selectedNone.",
+    "Gain is equal-capture mean of all-active-bit native-minus-bit loss improvement, winner maximum with deterministic BYTE/LE/BE ties. A positive inner gain is not added as an unrequested gate; outer pooled gate remains separate.",
+    "Typed finite totals enforce identical prior contributions, subtotal bounds and byte/word geometry. V2 closes word uncovered-bit conservation with8..16bits per prior block, preventing unqualified bits with zero prior outcomes.",
+    "Fixture source covers all7folds, ties, coverage rejection, improved eligible class, allclassfailure, missing/duplicate records, holdout/parentrole poisoning, unequal populations and missing word priors."
+  ],
+  "limits": [
+    "Supplied counts/losses/roles require authenticated producer verification. Selector cannot certify that actual underlying source streams, model parameters or priors used those roles or were complete.",
+    "Aggregate population bounds are necessary consistency checks, not a reconstruction of per-frame DLC or per-block membership.",
+    "No imports or fixture/data execution performed; no actual class choice, prototype source/resource acceptance or performance is claimed."
+  ],
+  "execution_performed": false,
+  "scientific_acceptance": false,
+  "goal_complete": false
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "can010-fit-only-field-relative-qualification-brief-v1",
+  "date": "2026-11-03",
+  "status": "FROZEN SOURCE PROPOSAL; independent review/resource admission required before data execution",
+  "execution_authority": false,
+  "question": "Does train-only learned native-field residual geometry improve capture-held-out legitimate novelty and proper conditional prediction over a same-context factorized-bit control without hiding uncertainty?",
+  "population": {
+    "allowed": "Only seven original immutable fitting captures, all IDs/all active DLC bits. No original calibration, test, attack, official DBC or released translated signal input.",
+    "folds": "Use immutable original fit inventory ordering. For k=0..6, validation=k, joint-cut=(k+1)%7, head-reference=(k+2)%7, model-fit=remaining four. Discovery, model selection, normalizers and context domains use only these four. Each complete validation capture is evaluated once.",
+    "partition": "Each present physical bit maps exactly once to a typed field, constant singleton or uncertain fragment. Absent DLC bits are not present opportunities. Unknown ID/DLC/context and uncertain present bits cause warning; no filtered frame/window denominator."
+  },
+  "discovery": {
+    "algorithm": "Reimplement CAN-D unsupervised boundary Algorithm1, valid-tokenization cost optimizer SectionIII-B, and signedness Algorithm2 from primary full text. No pretrained supervised boundary classifier, DBC, physical labels or OBD data.",
+    "primary": "https://arxiv.org/html/2006.05993",
+    "sections": "III-A3 Algorithm1; III-B Definitions1-4/Theorem1; III-C Algorithm2. Older2021 necessary algorithm anchor.",
+    "parameters": "Use publication constants alpha1=.01,alpha2=.5,beta=.6,gamma=.2; do not tune them on these captures. Transitions are within capture/ID only. Undefined conditional flip probability forces uncertainty at that boundary, not invented zero.",
+    "stability": "Compute discovery on pooled four fitting captures and separately each fitting capture where ID present. A varying field is reliable only when physical-bit list, significance order and signedness agree in at least two separately discovered captures and no other capture with varying involved bits contradicts them. Otherwise its pooled covered bits are uncertain fragments. Constant bits remain singleton exact-value fields; never joined by guessed scalar geometry.",
+    "source_access": "Official ORNL software record https://impact.ornl.gov/en/publications/can-d-controller-area-network-decoder-codebase/ points to https://www.osti.gov/biblio/1822873; latter502 on2026-11-03. No author implementation inspected/pinned. Algorithm reimplementation therefore needs independent source/fixture parity against published definitions, not a false author-code provenance claim. Full methods accessible; no algorithm access blocker.",
+    "nonclaim": "Decoded fields are inferred integer coordinates, not certified physical meanings. Original ROAD DBC is explicitly excluded because it used heldout ambient recordings."
+  },
+  "context": {
+    "parents": "Current nonoverlapping reliable companion fields in same message plus latest reliable fields of other IDs from strictly prior rows. Entire target bitmask/aliases and all own target lags excluded before feature selection. No mutation before prediction.",
+    "staleness": "External parent age must be at most1second; missing/stale parent warns. Timestamps are immutable source times. No interpolation using future rows.",
+    "normalization": "Affine scale using only fitting-role median and IQR; zero IQR parent ineligible. Retain exact integer target values for likelihood.",
+    "eligible": "Parents and target must each vary in at least two fitting captures. Constants never serve as explanatory parents. Categorical target may use variable scalar or categorical parents."
+  },
+  "model_grammar": {
+    "candidate": "Each reliable nonconstant field with >16 distinct pooled fitting values is integer-valued numeric. Otherwise categorical, including every boolean. No target-dependent type override.",
+    "parent_search": "For each target, rank all eligible parents by four-capture inner leave-one-capture-out single-parent proper native NLL improvement over marginal. Select best8, tie by ID/bit list; enumerate empty, each singleton and all pairs among these8. Fit each permitted model and choose minimum mean-per-capture inner NLL; tie fewer parents, fewer leaves, lexicographic bits. Candidate and bit-control receive the SAME selected parents and partition chosen by native candidate; this is a geometry/objective contrast, not unequal context search.",
+    "regions": "At most4 leaves in depth<=2 axis-aligned tree. Split candidates are fitting empirical parent quartiles only (distinct25/50/75% quantiles), categorical parent equalities only for <=16 categories. Greedy split largest inner-capture native NLL reduction, strictly positive only; deterministic ties. Every leaf requires32 target rows in each of >=2 fitting captures and affine design full column rank with nonconstant parents. No fallback healthy prediction for unsupported leaf.",
+    "numeric": "Affine mean intercept+at most2 parent terms per leaf, ordinary least squares; residual Gaussian sigma=sqrt(mean squared residual), floored at .5 native integer unit. Probability is Gaussian mass over integer cell [y-.5,y+.5], with tails assigned to native representable endpoints. This defines a normalized proper discrete native-value likelihood. Stable log-CDF difference required; no zero-clipping except explicit numerical error fail.",
+    "factorized_control": "Same field, parents, leaves, support, row allocation and reference/cut roles. Independent logistic affine Bernoulli per physical target bit, L2 coefficient penalty1 on normalized predictors, intercept unpenalized; exact optimization tolerance/source must freeze before run. Sum bit log losses gives a normalized joint distribution over the same field codewords, including signed reinterpretation. No target bits enter features.",
+    "categorical_shared": "For <=16 observed values, both arms use identical leaf categorical counts with Dirichlet1/2 prior over complete native code alphabet (implicit count0 codes allowed). No invented interpolation or different categorical model by arm. Representation/capture support remains separate from probability; probability alone cannot qualify an unseen categorical state.",
+    "constant_shared": "Exact observed constant value can be evidence only with32 rows in each of >=2 fitting captures. A new value warns; no relation is inferred from two constants."
+  },
+  "domain": {
+    "numeric": "For selected parent set, require present/stable type and leaf support. Query lies within intersection of convex hulls of leaf parent vectors from at least two fitting captures (interval for1parent, polygon for2). This supports interpolation only. Target scalar may have a novel codeword without a raw-bit32/2 gate.",
+    "categorical": "Observed target category requires32 rows across>=2 fitting captures, plus parent-domain support; unknown category warns. This intentionally does not claim categorical reverse rescue without a learned supported category relation.",
+    "no_parent": "Marginal models are controls, not qualified relational recovery for novel numeric states. No-parent numeric novelty warns; observed native value needs32 rows across>=2 fitting captures.",
+    "coverage": "Support computed before reading observed target except explicit target-category/constant support. Observed target used only for likelihood/declared support check. Every unqualified active field produces uncertainty; one supported field cannot clear another."
+  },
+  "scoring": {
+    "native_loss": "Record summed native-field negative log mass and opportunity count, also mean per field/capture; numeric and factorized joints are directly comparable over identical native codewords. Shared categorical losses cancel but remain reported. No raw numeric MSE presented as probability.",
+    "head_reference": "Whole disjoint head-reference capture supplies empirical upper-tail ranks of each qualified field NLL, smoothed (1+number reference NLL>=current)/(n+1). Field score=-log(tail). No head reference rows available means warning. Freeze rank ties.",
+    "window": "Original64-row/hop32/gap reset geometry; frame score=max active qualified field score, window score=max frame score. All geometric windows retained. Any field uncertainty in window warns. Joint cut is q99 higher of all valid geometric joint-cut windows, including warned windows; combined alert=score>cut OR warning. Warning-only and score-only also retained.",
+    "calibration_limit": "This prospective fold protocol is not009 threshold reuse. Reference and joint-cut roles are disjoint, preventing same-point residual-reference/cut fitting."
+  },
+  "qualification": {
+    "screen": "Each complete heldout validation capture must have combined valid-window FPR<=5% AND combined time occupancy<=5%, all uncertainty counted as warnings. This is a conservative research admission screen, not user operational budget or industry certification; it is frozen before data.",
+    "paired": "On identical fields/opportunities and all seven validation captures, numeric candidate proper NLL must be no worse than bit-control in each capture and strictly better in pooled equal-capture mean. Report common qualified subset AND all-field uncertainty denominators; neither can replace other.",
+    "novelty": "Report every field and raw-bit-state-novel opportunity absent from four fitting captures. At least two separate validation captures must contain nonconstant numeric novel-state opportunities qualified through supported parent interpolation; aggregate count and per-field loss/control contrast required. If no such opportunities exist, generalization claim is untested and no full32 admission.",
+    "sensitivity": "Invented frozen common-mode and one-sided substitutions test declared nuisance invariance and relation breaking; target-copy poisoning, categorical unknown, constant changes, stale context, persistent and coherent substitutions mandatory. These are mechanical witnesses, not attack recall.",
+    "stop": "Any capture exceeds screen, dominant uncertainty is not resolved, native loss fails paired criterion, discovery/domain fails, or novelty prerequisite absent: STOP before full32. Do not add models, loosen coverage, sweep cutoff or drop fields. Record failure and return to explicit identifiability/data decision.",
+    "after_pass": "Independent actual review first. Only then fit final package from fitting-only roles under a separately frozen prospective calibration contract. No automatic original32 run; exposed32 cannot provide blind confirmation."
+  },
+  "prior_comparison": [
+    {
+      "experiment": "001",
+      "already_tried": "Decoded standardized scalar MSE with shared MLP; query predicted before receipt from own prior/external history.",
+      "difference": "Current companions and sparse invariant/domain qualification were absent. Decoding/MSE alone is not new; external DBC provenance remains a limitation."
+    },
+    {
+      "experiment": "003",
+      "already_tried": "Target/alias-masked current companions, external context, unbounded conditional Bernoulli likelihood and conditional-versus-marginal evidence.",
+      "difference": "Current companions and proper conditional evidence are controls, not novelty. Candidate needs demonstrable scalar relation geometry and cross-capture domain reliability."
+    },
+    {
+      "experiment": "004",
+      "already_tried": "Probability ensembles/normalization aimed at overconfidence.",
+      "difference": "Averaging does not supply an invariant or missing observations; no specialist OR proposal."
+    },
+    {
+      "experiment": "006",
+      "already_tried": "Own-informed categorical joint-byte XOR transition prediction.",
+      "difference": "Not target-excluded current-field relational geometry. Own history may track persistent spoofing; byte dependence alone is not novelty."
+    },
+    {
+      "experiment": "007",
+      "already_tried": "Absolute bit logistic prediction from external snapshot, whole query excluded.",
+      "difference": "Changing learner capacity alone is insufficient; scalar interpolation and current within-message relation differ, subject to003 control."
+    },
+    {
+      "experiment": "008/009",
+      "already_tried": "External two-observation signed deltas/latest snapshot; forests and raw-bit state qualification.009 removes whole own-query slot.",
+      "difference": "No whole-query companions or own lags in009. More lag length or a new forest is not proposed. New relation must remove a stated nuisance without destroying attack-relevant evidence."
+    }
+  ],
+  "resources": "No timing or memory empirical guarantee. Source builder implements math/fixtures only; owned discovery/fit execution requires independent source review and fresh bounded resource proposal. Existing failed outputs/caps and accepted sources preserved.",
+  "goal": "Detector engineering remains active; passing mechanics or benign gate is not achieved attack detection."
+}

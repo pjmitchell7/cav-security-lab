@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "raw_prefix_rows": 4096,
+  "selected_rows": 105,
+  "external_latest_records": 5460,
+  "external_slots_compared": 11025,
+  "eligible_latest_records": 5460,
+  "partitions": {
+    "BYTE": {
+      "current_coordinates": 840,
+      "external_coordinates": 43680
+    },
+    "WORD_LE": {
+      "current_coordinates": 420,
+      "external_coordinates": 21840
+    },
+    "WORD_BE": {
+      "current_coordinates": 420,
+      "external_coordinates": 21840
+    }
+  },
+  "active_coordinate_digest": "b0f91654d69e7bba4ce1b59ee8425957f4ca6f23ddbb1411bd6985fc38e0da57",
+  "decoded_cache_slot": 0,
+  "previous_slot_used": false,
+  "raw_labels_used": false,
+  "scope": "Only first4096rawrows and matching immutable selected rows; NO fullcache/model/wholecapture semantic acceptance or efficacyclaim.",
+  "capture": "ambient_dyno_drive_basic_long",
+  "original_result_sha256": "7ea7dfa3d8baf6bdaeb4e4a6715c8a967c46e632e5162605734aa8eee11fb636",
+  "model_training": false,
+  "accuracy_improvement_demonstrated": false
+}

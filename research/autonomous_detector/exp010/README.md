@@ -11,3 +11,7 @@ All sibling Python imports are included. Run fixture functions only in an explic
 ## Numerical fitting and scoring checkpoint
 
 See the [technical checkpoint](../../../docs/DETECTOR_NUMERICS_CHECKPOINT_2026_11_03.md) and its source/check manifest. These additions do not establish a finished detector.
+
+## Causal inputs and complete-capture streaming checkpoint
+
+See the [technical checkpoint](../../../docs/DETECTOR_PIPELINE_CHECKPOINT_2026_11_03.md) and its source/check manifest. These additions do not establish a finished detector.

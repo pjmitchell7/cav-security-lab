@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "selected_rows": 1,
+  "external_latest_slots": 105,
+  "rejection_cases": 6,
+  "scope": "Invented files only; no real cache hash/provenance or model training certification",
+  "elapsed_wall_seconds": 0.125,
+  "process_cpu_seconds": 0.03125
+}

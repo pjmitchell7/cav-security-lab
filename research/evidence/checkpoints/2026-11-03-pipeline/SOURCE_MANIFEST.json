@@ -1,0 +1,166 @@
+{
+  "schema": "can-source-checkpoint-v1",
+  "stage": "pipeline",
+  "files": [
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_training_inputs_010.py",
+      "bytes": 5866,
+      "sha256": "839eeb67745dfd43c74ad66c5d00fcf5e4d344ea0c353db3a61e719bedd741c0",
+      "source_snapshot": "work/autonomous_detector/coordinate_training_inputs_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_training_inputs_010.py",
+      "bytes": 2833,
+      "sha256": "f850568dbfa53a276c03624505fca303b506faf8b79aeeef5f96d94a398b8d2f",
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_training_inputs_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_cache_rows_010.py",
+      "bytes": 5493,
+      "sha256": "2307d407b79440b7a034a6d6de9c28573407964fc13544dfd4f82ae65ab040a4",
+      "source_snapshot": "work/autonomous_detector/coordinate_cache_rows_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_cache_rows_010.py",
+      "bytes": 2922,
+      "sha256": "1b35cd1769808e17724be572ecaccc0ec7635226ba77cf73a4d6e83261432f34",
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_cache_rows_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_raw_stream_010.py",
+      "bytes": 2040,
+      "sha256": "859f5ed7230324a99c9c79664e1a2dfc435c1277f402a707bc84b81e41ffaf76",
+      "source_snapshot": "work/autonomous_detector/coordinate_raw_stream_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_raw_stream_010.py",
+      "bytes": 2164,
+      "sha256": "da51ba6d9a2bc6b1de0848906f3438d5b8efaab0b26a216d824a023a6f6114ef",
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_raw_stream_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_causal_index_010.py",
+      "bytes": 5261,
+      "sha256": "6ea549ae501250624992815d6378e5797f3736e57d8bf917d521f4ca818e4c5d",
+      "source_snapshot": "work/autonomous_detector/coordinate_causal_index_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_causal_index_010.py",
+      "bytes": 3753,
+      "sha256": "f3262aa503cadf28669aef4d41ff72e9c1cf3356371781d9468304ed760c6680",
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_causal_index_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_causal_index_010_v2.py",
+      "bytes": 1458,
+      "sha256": "4eb7c61c97d822f7156cd38a7bc0a2a9e2c134b41d489991c7ceed473e3e8b89",
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_causal_index_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/exact_observation_counts_010.py",
+      "bytes": 3574,
+      "sha256": "9d10a461c494e29247b03c27dd4635fc6901c16d7d12b39685d45ce36fd7cb7f",
+      "source_snapshot": "work/autonomous_detector/exact_observation_counts_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_exact_observation_counts_010.py",
+      "bytes": 2412,
+      "sha256": "8edc3a3ed17355a2c76f6a25c41cfa26c8c70d7f427fdee4bd29ac1601eed46d",
+      "source_snapshot": "work/autonomous_detector/fixture_exact_observation_counts_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/exact_reference_batch_010.py",
+      "bytes": 2049,
+      "sha256": "c5965bc02ed373eb74e5bd6136e7af89354afb13ed593af45621e021cd52856d",
+      "source_snapshot": "work/autonomous_detector/exact_reference_batch_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_exact_reference_batch_010.py",
+      "bytes": 2339,
+      "sha256": "31a18045138d6129047ca44df462882dbd6b64bdbe742bd6ba4bd9b9937b34fc",
+      "source_snapshot": "work/autonomous_detector/fixture_exact_reference_batch_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_fold_stream_010.py",
+      "bytes": 17604,
+      "sha256": "cb58bf24b11c198052661f9de5cedeb9f280b6379ec909860475aed6bf70d843",
+      "source_snapshot": "work/autonomous_detector/coordinate_fold_stream_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_fold_stream_010.py",
+      "bytes": 8346,
+      "sha256": "11dbf205de2f03d800d71ae3ccb30e56fa3963de678b9d0700d5be54c284b77d",
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_fold_stream_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/window_snapshot_009.py",
+      "bytes": 3237,
+      "sha256": "253d365080d1a754aaddb14a85a306ad3172ff0aaa28b98fffb50e6ceff77bfb",
+      "source_snapshot": "work/autonomous_detector/window_snapshot_009.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/window_absolute_007.py",
+      "bytes": 4196,
+      "sha256": "7e5453432af3ca772ee6553c62c6998b0faebb99c0a0e7fbfcb4c63cc4026046",
+      "source_snapshot": "work/autonomous_detector/window_absolute_007.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/audit_events.py",
+      "bytes": 23377,
+      "sha256": "2dcc23d2ea367e72d4f9598b38bd6f727d61ecad60242704f898b0face3d2935",
+      "source_snapshot": "work/autonomous_detector/audit_events.py"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/selected-query-input.json",
+      "bytes": 322,
+      "sha256": "90ef0ceddea68616e3d0ca0cd13e9af3fb1b8aa3b8e3e2429083f9148098eba6",
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/QUERY_INPUT_ROOT_ACTUAL_FIXTURE_V1.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/cache-input.json",
+      "bytes": 296,
+      "sha256": "93d2647bbfeced834b18fa1e3afa9b2c3b701c18827b9cc15e123e046a32300f",
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/CACHE_ROWS_ROOT_ACTUAL_FIXTURE_V1.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/raw-stream.json",
+      "bytes": 361,
+      "sha256": "2cd7a336cb827665fe2abc90f970c1d79f9d1c2812c3b96c78ef910b596cc70d",
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/RAW_STREAM_ROOT_ACTUAL_FIXTURE_V2.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/causal-index-boundaries.json",
+      "bytes": 671,
+      "sha256": "c799efe1a8058253e9c19571bafd4dd837dbf9b1a1652332a51e5850a2c9bff5",
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/CAUSAL_INDEX_BOUNDARY_ROOT_ACTUAL_FIXTURE_V2.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/exact-counts.json",
+      "bytes": 310,
+      "sha256": "cb0eb2c7777b6fd6092936bc83855da13372b5b5f980c18a0d561f905f07af78",
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/EXACT_COUNTS_ROOT_ACTUAL_FIXTURE_V1.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/exact-reference-batch.json",
+      "bytes": 385,
+      "sha256": "90bf4f685480f2ef159e9ecb555b0fab9c65c39725497070fd3647e95a0285bf",
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/EXACT_REFERENCE_BATCH_ROOT_ACTUAL_FIXTURE_V1.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/fold-stream.json",
+      "bytes": 712,
+      "sha256": "aa3bb5280109eab5c1654b989eda6c1542ae2ade3fad9cfa6a737bda5cd9412a",
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/FOLD_STREAM_ROOT_ACTUAL_FIXTURE_V1.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-pipeline/bounded-real-input-check.json",
+      "bytes": 1053,
+      "sha256": "9db8a9be661a23ca70e56a06ccda90ab60280fb79136be6648fef01304360bd4",
+      "derived_from_result_sha256": "7ea7dfa3d8baf6bdaeb4e4a6715c8a967c46e632e5162605734aa8eee11fb636"
+    }
+  ],
+  "source_syntax_checked": true,
+  "saved_checks_passed": true,
+  "checks_rerun_for_publication": false,
+  "scope": "Exact copies of already executed component checks; no actual-model quality or complete runtime admission claim"
+}

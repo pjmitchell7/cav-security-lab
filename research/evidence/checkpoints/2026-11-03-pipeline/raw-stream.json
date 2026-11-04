@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "rows": 6,
+  "batch_plans": 4,
+  "label_poison_variants": 2,
+  "scope": "Invented raw files only; no real capture throughput or full CAN provenance certification",
+  "elapsed_wall_seconds": 0.03199999999196734,
+  "process_cpu_seconds": 0.015625,
+  "numpy_version": "2.3.0",
+  "scipy_version": "1.18.1"
+}

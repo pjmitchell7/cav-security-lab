@@ -1,0 +1,16 @@
+{
+  "schema": "can010-fold-stream-invented-fixture-v1",
+  "passed": true,
+  "tests": [
+    "separate_compact_exact_reference_arms_all_qualified_examples",
+    "complete_rows_unknown_pairfail_empty_gap_warning_chunk_parity_no_frame_archive",
+    "canonical_interval_union_and_gap_continuity_burden_reuse",
+    "sequential_arms_min64_noop_model_and_reference_layout_mismatch_warning",
+    "population_filtering_allocation_incompletebits_wrongarm_cutoff_rejected"
+  ],
+  "scope": "Invented fullcapture stream mechanics only; no actual CAN roles/model qualification or performance",
+  "elapsed_wall_seconds": 0.125,
+  "process_cpu_seconds": 0.125,
+  "numpy_version": "2.3.0",
+  "invented_only": true
+}

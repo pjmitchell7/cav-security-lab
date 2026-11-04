@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "partitions": 3,
+  "query_rows": 6,
+  "target_views": 6,
+  "rejection_cases": 6,
+  "scope": "Supplied selected codec snapshots only; not raw/cache authentication or actual training",
+  "elapsed_wall_seconds": 0.09399999999732245,
+  "process_cpu_seconds": 0.078125
+}

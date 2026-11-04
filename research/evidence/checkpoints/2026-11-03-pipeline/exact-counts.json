@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "rows": 7,
+  "exact_keys": 5,
+  "rejections": 5,
+  "scope": "Additive loss conservation only; no source completeness, route quality or temporal/window acceptance",
+  "elapsed_wall_seconds": 0.0,
+  "process_cpu_seconds": 0.0,
+  "numpy_version": "2.3.0"
+}

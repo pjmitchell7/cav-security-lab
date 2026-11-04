@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "scalar_tail_count_matches": 6,
+  "tie_boundary_counts": [
+    63,
+    64
+  ],
+  "rejections": 3,
+  "scope": "Exact empirical count arithmetic; not source completeness, model quality or scalar-log bitwise equivalence",
+  "elapsed_wall_seconds": 0.016000000000076398,
+  "process_cpu_seconds": 0.0,
+  "numpy_version": "2.3.0"
+}

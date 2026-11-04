@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "small_differential": {
+    "passed": true,
+    "invented_only": true,
+    "rows": 203,
+    "differential_coordinate_checks": 14616,
+    "partitions": 3,
+    "rejections": 5,
+    "label_delta_poison_ignored": true,
+    "scope": "Invented scalar-codec differential only; no real input/model/throughput or role certification"
+  },
+  "boundary_source_rows": 262150,
+  "target_checks": 5,
+  "scope": "Synthetic epoch chunk-boundary and exact1s/stale-only regression, not actual capture performance",
+  "elapsed_wall_seconds": 1.3130000000001019,
+  "process_cpu_seconds": 1.328125,
+  "numpy_version": "2.3.0"
+}

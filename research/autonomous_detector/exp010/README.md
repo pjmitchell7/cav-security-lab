@@ -27,3 +27,5 @@ The exact 010 support policy was [rejected before fitting](../../../docs/DETECTO
 ## Matched predictive transport diagnostic
 
 The subsequent [011 diagnostic checkpoint](../../../docs/DETECTOR_PREDICTIVE_TRANSPORT_2026_11_04.md) adds a matched numerical/bit/null comparison and resumable query checkpoints. Completed checks use synthetic inputs; actual-recording diagnostic results remain pending. These components do not establish detector efficacy.
+
+Its saved-result arithmetic/chain checker and mutation fixture are included in the same snapshot. The latter is a stdlib-only temporary-file validation with no model fitting or scoring, and can run as an ordinary isolated check. Numerical fitting/scoring fixtures retain the ownership and resource requirements above. Full actual-result acceptance is still pending.

@@ -1,0 +1,26 @@
+{
+  "schema": "saved-audit-component-checkpoint-v2",
+  "source_hashes": {
+    "research/autonomous_detector/exp010/audit_predictive_transport_math_011_v2.py": "6ff47bb8a1d4770a45872e9303d98702183d7244315788eab1458a5178ce7571",
+    "research/autonomous_detector/exp010/audit_predictive_transport_saved_011_v2.py": "ee950cfb3228c5e8409acda200e0fa8b71e1ececc04f8193d1d256a272fbd6a8",
+    "research/autonomous_detector/exp010/fixture_audit_predictive_transport_011_v2.py": "baa24daaa69b74b3b4b470f0ab9409de2662ebe464bdd5be0d6a3dcb9225138f"
+  },
+  "synthetic_fixture": {
+    "passed": true,
+    "stdlib_only": true,
+    "no_fit_prediction_or_NUM_packages": true,
+    "queries": 3,
+    "independent_capture_reports": 12,
+    "classes": 3,
+    "canonical_payload_chain": true,
+    "genuine_two_invocation_native_chain": true,
+    "missing_END_fullslice_enforced": true,
+    "gate_count_commit_source_protocol_native_usage_mutations_rejected": true,
+    "exact_fraction_sum_and_lower_RHS": true,
+    "near_equality_not_verified": true,
+    "empty_range_None_preserved": true,
+    "no_actual_outputs_read": true
+  },
+  "actual_318_query_audit_performed": false,
+  "actual_CAN_efficacy_established": false
+}

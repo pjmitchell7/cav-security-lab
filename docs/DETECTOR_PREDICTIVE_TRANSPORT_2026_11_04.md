@@ -27,3 +27,11 @@ The latest journal fixture completed normally with 12 capture reports across thr
 Checkpointing preserves completed queries while keeping interrupted work charged to cumulative execution limits. It does not automatically retry an unfinished job. The public snapshot contains components and synthetic fixtures; local launch authority, runtime profiles, data, models, private notes and numerical caches are excluded.
 
 Exact source hashes are in [the component manifest](../research/evidence/update-20261104/predictive-transport-source-manifest.json). Sibling component imports are included under [the research snapshot](../research/autonomous_detector/exp010/README.md).
+
+## Saved-result verification
+
+A separate stdlib-only checker reconstructs capture and representation summaries from saved head statistics. It uses exact rational sums of stored floating-point inputs and outward rounding for uncertainty bounds. Strict improvement is certified only when the relevant bounds separate; numerical tolerance cannot convert a tie into a pass.
+
+The checker also authenticates checkpoint payloads, the complete commit chain, input/source bindings, retained files and cumulative invocation accounting. Its mutation fixture passed with three invented query payloads, 12 capture reports and a two-invocation history. Corrupted gates, counts, commits, source/protocol bindings, native receipts and accounting were rejected; near-equality was not certified as improvement. The fixture performs no fitting or prediction and imports no numerical packages.
+
+This verifies the exercised synthetic mechanisms. The complete 106-ID/318-query actual audit remains pending until the diagnostic finishes. The checker does not independently replay raw membership, refit models or reproduce every likelihood. [Exact sources and fixture scope](../research/evidence/update-20261104/saved-audit-source-manifest.json) are preserved separately from detector efficacy.

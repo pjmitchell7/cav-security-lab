@@ -1,0 +1,142 @@
+{
+  "schema": "can-research-progress-summary-20261104-v1",
+  "date": "2026-11-04",
+  "status": "No successful improved detector established",
+  "evidence_sources": {
+    "proposal": {
+      "filename": "PROPOSAL_PER_SEED_METRICS.csv",
+      "sha256": "6ffc4a8ffa92dba521fcdeab2fdb77b873ab27038f584527b69e2544981c4715"
+    },
+    "round001": {
+      "filename": "RESULTS.json",
+      "sha256": "817cb68ca3f32276a41191ad27f7d066fb6cb4f246779abfa442a31edcc5ac4c"
+    },
+    "round006": {
+      "filename": "BRANCH_CLOSURE_006.json",
+      "sha256": "39435090e93803463567a162da1b4a8dd3819a15fe413e9b368f3a3fedd6e090"
+    },
+    "round009": {
+      "filename": "EXP009_FULL32_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+      "sha256": "c4291c45b7e3b033347988506ab95f20c5b19af794801a979598a13f983b7266"
+    },
+    "round011": {
+      "filename": "BRANCH_CLOSURE_011.json",
+      "sha256": "f13a7ebb3e240e833389db94804a4be3a213dd49603ec4dbdec6319f528945d0"
+    },
+    "round012": {
+      "filename": "FOCAL_CALIBRATION_012_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+      "sha256": "18572b26c1adb83d64d27f7bd06026b133b59f8ac34d3290cca0e177fa39276f"
+    }
+  },
+  "method_limits": [
+    "Predictors and numerical thresholds use benign fitting/calibration; prior ROAD attack results informed later design, so these are development results.",
+    "Configuration comparisons change representation, loss and capacity; they do not isolate a causal feature effect.",
+    "Original19 contains16original attack captures plus3clean; full32 adds13derived variants, which are not independent replication.",
+    "Saved-result checks do not independently reproduce every model prediction."
+  ],
+  "round001": {
+    "raw_context": {
+      "seeds": 3,
+      "original_six_family_macro_recall_mean": 0.5095325034132909,
+      "original19_f1_mean": 0.07868129893249878,
+      "clean_time_occupancy_mean": 0.9305466976992766,
+      "full32_f1_mean": 0.0851508329619873
+    },
+    "decoded_own": {
+      "seeds": 3,
+      "original_six_family_macro_recall_mean": 0.5145490751715462,
+      "original19_f1_mean": 0.10282188945862436,
+      "clean_time_occupancy_mean": 0.7763113595463991,
+      "full32_f1_mean": 0.17447161476712403
+    },
+    "decoded_context": {
+      "seeds": 3,
+      "original_six_family_macro_recall_mean": 0.5158854453721009,
+      "original19_f1_mean": 0.09268192426325238,
+      "clean_time_occupancy_mean": 0.8267333511072291,
+      "full32_f1_mean": 0.15910603557281555
+    }
+  },
+  "round006": {
+    "original_six_family_macro_recall": 0.3592831106897392,
+    "original19_positive_window_recall": 0.2369946917109024,
+    "original19_positive_class_f1": 0.24548492154125956,
+    "full32_positive_window_recall": 0.13261249132254876,
+    "full32_positive_class_f1": 0.1752449788032525
+  },
+  "round009": {
+    "population": {
+      "captures": 32,
+      "original_captures": 19,
+      "derived_captures": 13,
+      "clean_captures": 3,
+      "source_rows": 13984650,
+      "geometric_windows": 436971,
+      "valid_windows": 436949,
+      "target_opportunities": 661891,
+      "timing_records": 27329
+    },
+    "score_only": {
+      "original_six_family_macro_recall": 0.42191180669557254,
+      "original19_positive_window_recall": 0.5640669661086157,
+      "original19_positive_class_f1": 0.08624397918507119,
+      "full32_positive_window_recall": 0.5652859877569052,
+      "full32_positive_class_f1": 0.1502114374673341
+    },
+    "combined": {
+      "original_six_family_macro_recall": 0.8376530070194994,
+      "original19_positive_window_recall": 0.8755410371580237,
+      "original19_positive_class_f1": 0.11492152138900576,
+      "full32_positive_window_recall": 0.87866293623914,
+      "full32_positive_class_f1": 0.19194165789727635
+    },
+    "science_summary": {
+      "combined_original19": {
+        "windows": 387893,
+        "positive_windows": 24490,
+        "negative_windows": 363403,
+        "tp": 21442,
+        "fp": 327227,
+        "tn": 36176,
+        "fn": 3048,
+        "precision": 0.06149672038523643,
+        "recall": 0.8755410371580237,
+        "f1": 0.11492152138900576,
+        "fpr": 0.9004521151448942
+      },
+      "combined_full32": {
+        "windows": 436949,
+        "positive_windows": 47537,
+        "negative_windows": 389412,
+        "tp": 41769,
+        "fp": 345920,
+        "tn": 43492,
+        "fn": 5768,
+        "precision": 0.10773841919683044,
+        "recall": 0.87866293623914,
+        "f1": 0.19194165789727635,
+        "fpr": 0.8883136626503549
+      },
+      "clean_score_only_fpr": 0.8351407517108768,
+      "clean_combined_fpr": 0.9142232679238973,
+      "clean_combined_occupied_fraction": 0.960878220078566,
+      "combined_equals_warning_only": true,
+      "original_reverse_physical19_positive_opportunities": 13508,
+      "original_reverse_physical19_target_crossings": 0,
+      "original_coolant_positive_opportunities": 43,
+      "original_coolant_target_crossings": 0
+    }
+  },
+  "round011": {
+    "status": "All three fixed numeric encodings failed the predictive improvement gates across four benign held-outs; no attack recall/F1 was measured."
+  },
+  "round012": {
+    "status": "Benign calibration checked; attack evaluation pending.",
+    "calibration_frames": 1996476,
+    "matching_id_opportunities": 91793,
+    "saved_order_statistics_verified": true,
+    "complete_source_counts_verified": true,
+    "mask_joint_tails_verified": true,
+    "limits": "Saved order statistics/counts/masks and bound provenance, not raw-model prediction replay; no new detector accuracy result."
+  }
+}

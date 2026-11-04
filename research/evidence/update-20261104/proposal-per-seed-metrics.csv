@@ -1,0 +1,331 @@
+dataset,variant,seed,metric,value
+Car Hacking,dense,42,aggregate_recall,0.3936799767299572
+Car Hacking,dense,42,normal_holdout_fpr,0.004369639100178022
+Car Hacking,dense,42,aggregate_precision,0.9990200570148646
+Car Hacking,dense,42,aggregate_f1,0.5647938296387431
+Car Hacking,dense,42,calibration_fpr,0.009872147596698496
+Car Hacking,dense,42,family/DoS/recall,0.00026266635535839364
+Car Hacking,dense,42,family/Fuzzy/recall,0.9905022022095913
+Car Hacking,dense,42,family/Gear/recall,0.0006218905472636816
+Car Hacking,dense,42,family/RPM/recall,0.5876886625536564
+Car Hacking,dense,42,family/normal/recall,
+Car Hacking,dense,43,aggregate_recall,0.3908464478079018
+Car Hacking,dense,43,normal_holdout_fpr,0.0038841236446026865
+Car Hacking,dense,43,aggregate_precision,0.9990641865473612
+Car Hacking,dense,43,aggregate_f1,0.5618788414051658
+Car Hacking,dense,43,calibration_fpr,0.009872147596698496
+Car Hacking,dense,43,family/DoS/recall,0.0002918515059537707
+Car Hacking,dense,43,family/Fuzzy/recall,0.9906498363721365
+Car Hacking,dense,43,family/Gear/recall,0.0005882748420061853
+Car Hacking,dense,43,family/RPM/recall,0.5789190270320168
+Car Hacking,dense,43,family/normal/recall,
+Car Hacking,dense,44,aggregate_recall,0.3998284837360455
+Car Hacking,dense,44,normal_holdout_fpr,0.004045962129794465
+Car Hacking,dense,44,aggregate_precision,0.999047630982068
+Car Hacking,dense,44,aggregate_f1,0.5710980340187465
+Car Hacking,dense,44,calibration_fpr,0.009872147596698496
+Car Hacking,dense,44,family/DoS/recall,0.0003502218071445249
+Car Hacking,dense,44,family/Fuzzy/recall,0.9906252306783789
+Car Hacking,dense,44,family/Gear/recall,0.0007227376630361706
+Car Hacking,dense,44,family/RPM/recall,0.6063356770312476
+Car Hacking,dense,44,family/normal/recall,
+Car Hacking,sequence,42,aggregate_recall,0.3171345750709636
+Car Hacking,sequence,42,normal_holdout_fpr,0.005178831526136915
+Car Hacking,sequence,42,aggregate_precision,0.9921862742021527
+Car Hacking,sequence,42,aggregate_f1,0.4806408950640743
+Car Hacking,sequence,42,calibration_fpr,0.009872147596698496
+Car Hacking,sequence,42,family/DoS/recall,0.0
+Car Hacking,sequence,42,family/Fuzzy/recall,0.9910927388597721
+Car Hacking,sequence,42,family/Gear/recall,0.0010588947156111336
+Car Hacking,sequence,42,family/RPM/recall,0.3522316414603751
+Car Hacking,sequence,42,family/normal/recall,
+Car Hacking,sequence,43,aggregate_recall,0.4203352089790269
+Car Hacking,sequence,43,normal_holdout_fpr,0.006311700922479365
+Car Hacking,sequence,43,aggregate_precision,0.9926334738737032
+Car Hacking,sequence,43,aggregate_f1,0.5905846374993834
+Car Hacking,sequence,43,calibration_fpr,0.009872147596698496
+Car Hacking,sequence,43,family/DoS/recall,0.00023348120476301658
+Car Hacking,sequence,43,family/Fuzzy/recall,0.9936517310105558
+Car Hacking,sequence,43,family/Gear/recall,0.007260992335619202
+Car Hacking,sequence,43,family/RPM/recall,0.6614305275628106
+Car Hacking,sequence,43,family/normal/recall,
+Car Hacking,sequence,44,aggregate_recall,0.3614128526865866
+Car Hacking,sequence,44,normal_holdout_fpr,0.005988023952095809
+Car Hacking,sequence,44,aggregate_precision,0.9942880006622608
+Car Hacking,sequence,44,aggregate_f1,0.5301294335306039
+Car Hacking,sequence,44,calibration_fpr,0.009872147596698496
+Car Hacking,sequence,44,family/DoS/recall,8.755545178613122e-05
+Car Hacking,sequence,44,family/Fuzzy/recall,0.9925444747914668
+Car Hacking,sequence,44,family/Gear/recall,0.0010588947156111336
+Car Hacking,sequence,44,family/RPM/recall,0.48711478991338064
+Car Hacking,sequence,44,family/normal/recall,
+Car Hacking,id,42,aggregate_recall,0.9479683848383634
+Car Hacking,id,42,normal_holdout_fpr,0.007120893348438259
+Car Hacking,id,42,aggregate_precision,0.9565166788114323
+Car Hacking,id,42,aggregate_f1,0.9522233472875012
+Car Hacking,id,42,calibration_fpr,0.009872147596698496
+Car Hacking,id,42,family/DoS/recall,0.9948634134952137
+Car Hacking,id,42,family/Fuzzy/recall,0.9968012598115203
+Car Hacking,id,42,family/Gear/recall,0.8373167944063467
+Car Hacking,id,42,family/RPM/recall,0.9939997230641414
+Car Hacking,id,42,family/normal/recall,
+Car Hacking,id,43,aggregate_recall,0.9635653316482613
+Car Hacking,id,43,normal_holdout_fpr,0.00809192425958893
+Car Hacking,id,43,aggregate_precision,0.954793022909109
+Car Hacking,id,43,aggregate_f1,0.9591591201813153
+Car Hacking,id,43,calibration_fpr,0.009872147596698496
+Car Hacking,id,43,family/DoS/recall,0.9953595610553351
+Car Hacking,id,43,family/Fuzzy/recall,0.9969981053615806
+Car Hacking,id,43,family/Gear/recall,0.8899757966922146
+Car Hacking,id,43,family/RPM/recall,0.9932612274412665
+Car Hacking,id,43,family/normal/recall,
+Car Hacking,id,44,aggregate_recall,0.9209320053360616
+Car Hacking,id,44,normal_holdout_fpr,0.01035766305227383
+Car Hacking,id,44,aggregate_precision,0.9559785098496523
+Car Hacking,id,44,aggregate_f1,0.9381280556648258
+Car Hacking,id,44,calibration_fpr,0.009872147596698496
+Car Hacking,id,44,family/DoS/recall,0.9950093392481906
+Car Hacking,id,44,family/Fuzzy/recall,0.9968012598115203
+Car Hacking,id,44,family/Gear/recall,0.7474283985478015
+Car Hacking,id,44,family/RPM/recall,0.9932612274412665
+Car Hacking,id,44,family/normal/recall,
+Car Hacking,timing,42,aggregate_recall,0.2619534799747239
+Car Hacking,timing,42,normal_holdout_fpr,0.008415601229972487
+Car Hacking,timing,42,aggregate_precision,0.9257887274016307
+Car Hacking,timing,42,aggregate_f1,0.40836063138637624
+Car Hacking,timing,42,calibration_fpr,0.009872147596698496
+Car Hacking,timing,42,family/DoS/recall,0.2590473966845669
+Car Hacking,timing,42,family/Fuzzy/recall,0.9995817032061219
+Car Hacking,timing,42,family/Gear/recall,0.023043565954013714
+Car Hacking,timing,42,family/RPM/recall,0.020954813299075344
+Car Hacking,timing,42,family/normal/recall,
+Car Hacking,timing,43,aggregate_recall,0.2626656235268157
+Car Hacking,timing,43,normal_holdout_fpr,0.006473539407671145
+Car Hacking,timing,43,aggregate_precision,0.909983320592119
+Car Hacking,timing,43,aggregate_f1,0.40766051511165424
+Car Hacking,timing,43,calibration_fpr,0.009872147596698496
+Car Hacking,timing,43,family/DoS/recall,0.2577632500583703
+Car Hacking,timing,43,family/Fuzzy/recall,0.9995817032061219
+Car Hacking,timing,43,family/Gear/recall,0.025699206669355924
+Car Hacking,timing,43,family/RPM/recall,0.021385602412419033
+Car Hacking,timing,43,family/normal/recall,
+Car Hacking,timing,44,aggregate_recall,0.2603085286713006
+Car Hacking,timing,44,normal_holdout_fpr,0.008739278200356044
+Car Hacking,timing,44,aggregate_precision,0.916159209248963
+Car Hacking,timing,44,aggregate_f1,0.40542387708794664
+Car Hacking,timing,44,calibration_fpr,0.009872147596698496
+Car Hacking,timing,44,family/DoS/recall,0.24868666822320804
+Car Hacking,timing,44,family/Fuzzy/recall,0.9995817032061219
+Car Hacking,timing,44,family/Gear/recall,0.02319483662767245
+Car Hacking,timing,44,family/RPM/recall,0.02123174915765343
+Car Hacking,timing,44,family/normal/recall,
+Car Hacking,combined,42,aggregate_recall,0.31406533666335673
+Car Hacking,combined,42,normal_holdout_fpr,0.006473539407671145
+Car Hacking,combined,42,aggregate_precision,0.9129528391282163
+Car Hacking,combined,42,aggregate_f1,0.4673554906284866
+Car Hacking,combined,42,calibration_fpr,0.009872147596698496
+Car Hacking,combined,42,family/DoS/recall,0.5301774457156199
+Car Hacking,combined,42,family/Fuzzy/recall,0.9997047316749096
+Car Hacking,combined,42,family/Gear/recall,0.03635538523598225
+Car Hacking,combined,42,family/RPM/recall,0.02563195224394972
+Car Hacking,combined,42,family/normal/recall,
+Car Hacking,combined,43,aggregate_recall,0.3097222640146842
+Car Hacking,combined,43,normal_holdout_fpr,0.005340670011328694
+Car Hacking,combined,43,aggregate_precision,0.9074318963237239
+Car Hacking,combined,43,aggregate_f1,0.4618180186647523
+Car Hacking,combined,43,calibration_fpr,0.009872147596698496
+Car Hacking,combined,43,family/DoS/recall,0.5035897735232314
+Car Hacking,combined,43,family/Fuzzy/recall,0.9997293373686671
+Car Hacking,combined,43,family/Gear/recall,0.03691004437273094
+Car Hacking,combined,43,family/RPM/recall,0.025801190824191887
+Car Hacking,combined,43,family/normal/recall,
+Car Hacking,combined,44,aggregate_recall,0.3106851623386393
+Car Hacking,combined,44,normal_holdout_fpr,0.006797216378054701
+Car Hacking,combined,44,aggregate_precision,0.9077322080091432
+Car Hacking,combined,44,aggregate_f1,0.4629266378972146
+Car Hacking,combined,44,calibration_fpr,0.009872147596698496
+Car Hacking,combined,44,family/DoS/recall,0.510068876955405
+Car Hacking,combined,44,family/Fuzzy/recall,0.9997047316749096
+Car Hacking,combined,44,family/Gear/recall,0.037128546456904665
+Car Hacking,combined,44,family/RPM/recall,0.025155007154176345
+Car Hacking,combined,44,family/normal/recall,
+ROAD,dense,42,aggregate_recall,0.03245892673075709
+ROAD,dense,42,normal_holdout_fpr,0.008446339322501478
+ROAD,dense,42,aggregate_precision,0.33391040900238045
+ROAD,dense,42,aggregate_f1,0.05916637907895241
+ROAD,dense,42,calibration_fpr,0.009986054787054995
+ROAD,dense,42,family/correlated_signal/recall,0.05656999641962048
+ROAD,dense,42,family/fuzzing/recall,0.9523809523809523
+ROAD,dense,42,family/max_engine_coolant_temp/recall,0.0
+ROAD,dense,42,family/max_speedometer/recall,0.028088630259623992
+ROAD,dense,42,family/normal/recall,
+ROAD,dense,42,family/reverse_light_off/recall,0.01159870859739328
+ROAD,dense,42,family/reverse_light_on/recall,0.0008151287903488751
+ROAD,dense,43,aggregate_recall,0.03067084586742958
+ROAD,dense,43,normal_holdout_fpr,0.00818360412971953
+ROAD,dense,43,aggregate_precision,0.3278614796492017
+ROAD,dense,43,aggregate_f1,0.05609418282548476
+ROAD,dense,43,calibration_fpr,0.009986054787054995
+ROAD,dense,43,family/correlated_signal/recall,0.05406373075546008
+ROAD,dense,43,family/fuzzing/recall,0.9544513457556936
+ROAD,dense,43,family/max_engine_coolant_temp/recall,0.0
+ROAD,dense,43,family/max_speedometer/recall,0.02517905102954342
+ROAD,dense,43,family/normal/recall,
+ROAD,dense,43,family/reverse_light_off/recall,0.010522539758459883
+ROAD,dense,43,family/reverse_light_on/recall,0.000489077274209325
+ROAD,dense,44,aggregate_recall,0.030271157203862253
+ROAD,dense,44,normal_holdout_fpr,0.008192561011291642
+ROAD,dense,44,aggregate_precision,0.3244644870349493
+ROAD,dense,44,aggregate_f1,0.05537597167705688
+ROAD,dense,44,calibration_fpr,0.009986054787054995
+ROAD,dense,44,family/correlated_signal/recall,0.05334765485141425
+ROAD,dense,44,family/fuzzing/recall,0.9668737060041408
+ROAD,dense,44,family/max_engine_coolant_temp/recall,0.0
+ROAD,dense,44,family/max_speedometer/recall,0.024451656222023277
+ROAD,dense,44,family/normal/recall,
+ROAD,dense,44,family/reverse_light_off/recall,0.009446370919526485
+ROAD,dense,44,family/reverse_light_on/recall,0.0007336159113139876
+ROAD,sequence,42,aggregate_recall,0.04554347140122431
+ROAD,sequence,42,normal_holdout_fpr,0.02356854104341699
+ROAD,sequence,42,aggregate_precision,0.20548595292331057
+ROAD,sequence,42,aggregate_f1,0.0745613279837446
+ROAD,sequence,42,calibration_fpr,0.009986054787054995
+ROAD,sequence,42,family/correlated_signal/recall,0.05645065043561284
+ROAD,sequence,42,family/fuzzing/recall,0.9440993788819876
+ROAD,sequence,42,family/max_engine_coolant_temp/recall,0.01744186046511628
+ROAD,sequence,42,family/max_speedometer/recall,0.06473813786929275
+ROAD,sequence,42,family/normal/recall,
+ROAD,sequence,42,family/reverse_light_off/recall,0.006576587349037427
+ROAD,sequence,42,family/reverse_light_on/recall,0.0017117704597326379
+ROAD,sequence,43,aggregate_recall,0.046511138691966256
+ROAD,sequence,43,normal_holdout_fpr,0.030002567639384005
+ROAD,sequence,43,aggregate_precision,0.1730182330385789
+ROAD,sequence,43,aggregate_f1,0.07331388023078453
+ROAD,sequence,43,calibration_fpr,0.009986054787054995
+ROAD,sequence,43,family/correlated_signal/recall,0.06874328678839957
+ROAD,sequence,43,family/fuzzing/recall,0.9503105590062112
+ROAD,sequence,43,family/max_engine_coolant_temp/recall,0.005813953488372093
+ROAD,sequence,43,family/max_speedometer/recall,0.060653536257833485
+ROAD,sequence,43,family/normal/recall,
+ROAD,sequence,43,family/reverse_light_off/recall,0.00956594523496353
+ROAD,sequence,43,family/reverse_light_on/recall,0.0008966416693837626
+ROAD,sequence,44,aggregate_recall,0.07600395481414478
+ROAD,sequence,44,normal_holdout_fpr,0.021290507496909875
+ROAD,sequence,44,aggregate_precision,0.31832599118942734
+ROAD,sequence,44,aggregate_f1,0.12270959634554315
+ROAD,sequence,44,calibration_fpr,0.009986054787054995
+ROAD,sequence,44,family/correlated_signal/recall,0.09034490989378208
+ROAD,sequence,44,family/fuzzing/recall,0.9544513457556936
+ROAD,sequence,44,family/max_engine_coolant_temp/recall,0.0
+ROAD,sequence,44,family/max_speedometer/recall,0.12863697403760072
+ROAD,sequence,44,family/normal/recall,
+ROAD,sequence,44,family/reverse_light_off/recall,0.010283391127585794
+ROAD,sequence,44,family/reverse_light_on/recall,0.0008151287903488751
+ROAD,id,42,aggregate_recall,0.2390979657950649
+ROAD,id,42,normal_holdout_fpr,0.09110044246994967
+ROAD,id,42,aggregate_precision,0.24299305184393372
+ROAD,id,42,aggregate_f1,0.24102977351768598
+ROAD,id,42,calibration_fpr,0.009986054787054995
+ROAD,id,42,family/correlated_signal/recall,0.5394438477145244
+ROAD,id,42,family/fuzzing/recall,0.8840579710144928
+ROAD,id,42,family/max_engine_coolant_temp/recall,0.08139534883720931
+ROAD,id,42,family/max_speedometer/recall,0.3276633840644584
+ROAD,id,42,family/normal/recall,
+ROAD,id,42,family/reverse_light_off/recall,0.061819921080951815
+ROAD,id,42,family/reverse_light_on/recall,0.0026084121291164004
+ROAD,id,43,aggregate_recall,0.3648736773460673
+ROAD,id,43,normal_holdout_fpr,0.17196615493016618
+ROAD,id,43,aggregate_precision,0.2121816357986935
+ROAD,id,43,aggregate_f1,0.2683260753540682
+ROAD,id,43,calibration_fpr,0.009986054787054995
+ROAD,id,43,family/correlated_signal/recall,0.6642797469865139
+ROAD,id,43,family/fuzzing/recall,0.9813664596273292
+ROAD,id,43,family/max_engine_coolant_temp/recall,0.16279069767441862
+ROAD,id,43,family/max_speedometer/recall,0.5326208594449419
+ROAD,id,43,family/normal/recall,
+ROAD,id,43,family/reverse_light_off/recall,0.20387420782016022
+ROAD,id,43,family/reverse_light_on/recall,0.004320182588849038
+ROAD,id,44,aggregate_recall,0.33735826829627447
+ROAD,id,44,normal_holdout_fpr,0.14885441484692688
+ROAD,id,44,aggregate_precision,0.22096227506958033
+ROAD,id,44,aggregate_f1,0.2670274320442909
+ROAD,id,44,calibration_fpr,0.009986054787054995
+ROAD,id,44,family/correlated_signal/recall,0.6525838405537654
+ROAD,id,44,family/fuzzing/recall,0.968944099378882
+ROAD,id,44,family/max_engine_coolant_temp/recall,0.1686046511627907
+ROAD,id,44,family/max_speedometer/recall,0.49832139659803043
+ROAD,id,44,family/normal/recall,
+ROAD,id,44,family/reverse_light_off/recall,0.1294989836183188
+ROAD,id,44,family/reverse_light_on/recall,0.006765568959895663
+ROAD,timing,42,aggregate_recall,0.04001093884763447
+ROAD,timing,42,normal_holdout_fpr,0.03252542261552884
+ROAD,timing,42,aggregate_precision,0.13938150373735894
+ROAD,timing,42,aggregate_f1,0.06217413333769184
+ROAD,timing,42,calibration_fpr,0.009986054787054995
+ROAD,timing,42,family/correlated_signal/recall,0.06277598758801767
+ROAD,timing,42,family/fuzzing/recall,0.7598343685300207
+ROAD,timing,42,family/max_engine_coolant_temp/recall,0.040697674418604654
+ROAD,timing,42,family/max_speedometer/recall,0.0418531781557744
+ROAD,timing,42,family/normal/recall,
+ROAD,timing,42,family/reverse_light_off/recall,0.013511897644385986
+ROAD,timing,42,family/reverse_light_on/recall,0.01149331594391914
+ROAD,timing,43,aggregate_recall,0.031954056839935206
+ROAD,timing,43,normal_holdout_fpr,0.02533006108593232
+ROAD,timing,43,aggregate_precision,0.14156570363466917
+ROAD,timing,43,aggregate_f1,0.05213928982099645
+ROAD,timing,43,calibration_fpr,0.009986054787054995
+ROAD,timing,43,family/correlated_signal/recall,0.045351473922902494
+ROAD,timing,43,family/fuzzing/recall,0.906832298136646
+ROAD,timing,43,family/max_engine_coolant_temp/recall,0.029069767441860465
+ROAD,timing,43,family/max_speedometer/recall,0.029767233661593555
+ROAD,timing,43,family/normal/recall,
+ROAD,timing,43,family/reverse_light_off/recall,0.011718282912830323
+ROAD,timing,43,family/reverse_light_on/recall,0.005379850016302576
+ROAD,timing,44,aggregate_recall,0.041294149820140104
+ROAD,timing,44,normal_holdout_fpr,0.029318859012712802
+ROAD,timing,44,aggregate_precision,0.1555714059280393
+ROAD,timing,44,aggregate_f1,0.06526473277366802
+ROAD,timing,44,calibration_fpr,0.009986054787054995
+ROAD,timing,44,family/correlated_signal/recall,0.06492421530015514
+ROAD,timing,44,family/fuzzing/recall,0.8385093167701864
+ROAD,timing,44,family/max_engine_coolant_temp/recall,0.029069767441860465
+ROAD,timing,44,family/max_speedometer/recall,0.04330796777081468
+ROAD,timing,44,family/normal/recall,
+ROAD,timing,44,family/reverse_light_off/recall,0.014109769221571207
+ROAD,timing,44,family/reverse_light_on/recall,0.00953700684708184
+ROAD,combined,42,aggregate_recall,0.33111050339735365
+ROAD,combined,42,normal_holdout_fpr,0.13255289038568333
+ROAD,combined,42,aggregate_precision,0.23764947457422395
+ROAD,combined,42,aggregate_f1,0.27670103455247036
+ROAD,combined,42,calibration_fpr,0.009986054787054995
+ROAD,combined,42,family/correlated_signal/recall,0.6080677885189163
+ROAD,combined,42,family/fuzzing/recall,0.7556935817805382
+ROAD,combined,42,family/max_engine_coolant_temp/recall,0.11627906976744186
+ROAD,combined,42,family/max_speedometer/recall,0.5065465532676813
+ROAD,combined,42,family/normal/recall,
+ROAD,combined,42,family/reverse_light_off/recall,0.12208537606122205
+ROAD,combined,42,family/reverse_light_on/recall,0.015161395500489077
+ROAD,combined,43,aggregate_recall,0.2857142857142857
+ROAD,combined,43,normal_holdout_fpr,0.13204234813607293
+ROAD,combined,43,aggregate_precision,0.21390323799924404
+ROAD,combined,43,aggregate_f1,0.24464798753523728
+ROAD,combined,43,calibration_fpr,0.009986054787054995
+ROAD,combined,43,family/correlated_signal/recall,0.6096192863110156
+ROAD,combined,43,family/fuzzing/recall,0.7619047619047619
+ROAD,combined,43,family/max_engine_coolant_temp/recall,0.13372093023255813
+ROAD,combined,43,family/max_speedometer/recall,0.40504700089525514
+ROAD,combined,43,family/normal/recall,
+ROAD,combined,43,family/reverse_light_off/recall,0.0864522300609829
+ROAD,combined,43,family/reverse_light_on/recall,0.00986305836322139
+ROAD,combined,44,aggregate_recall,0.26560363506321394
+ROAD,combined,44,normal_holdout_fpr,0.12034764643008557
+ROAD,combined,44,aggregate_precision,0.22092738407699036
+ROAD,combined,44,aggregate_f1,0.24121428639659173
+ROAD,combined,44,calibration_fpr,0.009986054787054995
+ROAD,combined,44,family/correlated_signal/recall,0.5327604726100966
+ROAD,combined,44,family/fuzzing/recall,0.7329192546583851
+ROAD,combined,44,family/max_engine_coolant_temp/recall,0.11046511627906977
+ROAD,combined,44,family/max_speedometer/recall,0.3955908683974933
+ROAD,combined,44,family/normal/recall,
+ROAD,combined,44,family/reverse_light_off/recall,0.07485352146358962
+ROAD,combined,44,family/reverse_light_on/recall,0.007580697750244538

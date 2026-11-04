@@ -1,0 +1,99 @@
+{
+  "schema": "can-joint-support-diagnostic-20261104-v1",
+  "status": "Diagnostic evidence only; improved detector not established",
+  "source_evidence": {
+    "COUNTS.json": "03479fc6a9b18830eca64403b215727931e00b5b0ae3c468439b20ddfbd0c4f1",
+    "JOINT_CONTINGENCY_013_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json": "9e1d6a7d574f8c120574907ac6bd9fb68c1cb3734a78ba05f6bf605c1f91ff69",
+    "CASE_SELECTION_013_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json": "c0459dba06c474f552baa9e723a364e583b5b9f6d53a7dab2ce7e7929a0b9925",
+    "PERSISTENCE_CONTROL_CONTRAST_013_METADATA_V2.json": "42e1d0e77136b95cfc3386779180a9d13d4fda3c1a084071874f4ace2433c9b8"
+  },
+  "case_selection": {
+    "cases": 22,
+    "clean": 15,
+    "original_attack_positive": 7,
+    "census_captures_retained": 32,
+    "selection": "Earliest source ordinal per predeclared state/outcome stratum. Missing strata remain unobserved. Explanatory sample, not prevalence or performance."
+  },
+  "coolant_field": {
+    "can_id": 1255,
+    "byte_zero_based": 5,
+    "all_256_codes_and_28_pairs_reported": true,
+    "selected_fit_rows": 1792,
+    "complete_calibration_rows": 8346,
+    "complete_clean_rows": 44367,
+    "geometry_absent": 0,
+    "pair_bits46_47_cells00_01_10_11": {
+      "selected_fit7": [
+        0,
+        872,
+        920,
+        0
+      ],
+      "cal2": [
+        0,
+        6440,
+        1906,
+        0
+      ],
+      "clean3": [
+        0,
+        44367,
+        0,
+        0
+      ]
+    },
+    "code255_counts": {
+      "selected_fit7": 0,
+      "cal2": 0,
+      "clean3": 0
+    },
+    "clean_values_absent_selected_fit": 0,
+    "long_clean_values_absent_calibration": 12737,
+    "long_clean_rows": 36906
+  },
+  "persistence_control": {
+    "original_sustained": {
+      "coolant": [
+        33,
+        33
+      ],
+      "reverse_off": [
+        5174,
+        5174
+      ],
+      "reverse_on": [
+        7731,
+        7731
+      ]
+    },
+    "derived_sustained": {
+      "coolant": [
+        0,
+        33
+      ],
+      "reverse_off": [
+        0,
+        5174
+      ],
+      "reverse_on": [
+        0,
+        7731
+      ]
+    },
+    "count_format": "crossings/opportunities; target-message units, not window recall"
+  },
+  "measured_joint_count_cost": {
+    "wall_seconds": 8.703000000008615,
+    "process_cpu_seconds": 8.34375,
+    "peak_working_set_bytes": 43565056,
+    "artifact_bytes": 153246
+  },
+  "limits": [
+    "Fitting population is selected1792 rows, not all raw training frames.",
+    "Independent checks reproduce saved histogram/pair/marginal/coordinate arithmetic and provenance, not a fresh binary-membership, model-prediction or physical-signal replay.",
+    "Zero observed combination is not a physical impossibility or future false-alert guarantee.",
+    "Pooled dependence does not establish conditional dependence under every predictor context.",
+    "ROAD is exposed development evidence. No new whole-detector recall/F1 or deployment claim."
+  ],
+  "next_decision": "Account for the frozen prior byte-tree probabilities, parent support, field NLL, averaging and final score at the same22 cases before selecting one matched repair."
+}

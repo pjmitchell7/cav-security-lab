@@ -19,3 +19,7 @@ See the [technical checkpoint](../../../docs/DETECTOR_PIPELINE_CHECKPOINT_2026_1
 ## Native selection and interrupted execution
 
 See the [selection integration checkpoint](../../../docs/DETECTOR_SELECTION_INTEGRATION_CHECKPOINT_2026_11_03.md). This remains a prototype with synthetic integration evidence; actual detector evaluation is pending.
+
+## Structural feasibility outcome
+
+The exact 010 support policy was [rejected before fitting](../../../docs/DETECTOR_STRUCTURAL_SCREEN_2026_11_04.md) by the full twelve-case necessary-condition screen. This closes the current policy; the earlier component checks remain valid software evidence and do not establish detector effectiveness.

@@ -1,0 +1,350 @@
+{
+  "scope": "Complete first-four-fitting necessary-support screen only; not model fitting or detection accuracy",
+  "decision": "REJECT_EXACT_POLICY",
+  "raw_rows": 6228935,
+  "captures": 4,
+  "classes": 3,
+  "inner_reports": 12,
+  "reports": {
+    "BYTE": {
+      "possible": false,
+      "captures": [
+        {
+          "capture": "ambient_dyno_drive_winter",
+          "model_fitroles": [
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_idle_radio_infotainment",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_drive_winter",
+            "model_fitroles": [
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_idle_radio_infotainment",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "BYTE",
+            "active_bits": 7305472,
+            "potentially_supported_bits": 6363648,
+            "frames": 114148,
+            "potentially_fully_covered_frames": 52740,
+            "raw_source_sha256": "55e48634dd5d78e67754c0bac670ea0d7a432dfd2ed41368b989bdf08e8cafd3",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_exercise_all_bits",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_idle_radio_infotainment",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_exercise_all_bits",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_idle_radio_infotainment",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "BYTE",
+            "active_bits": 282843008,
+            "potentially_supported_bits": 245829176,
+            "frames": 4419422,
+            "potentially_fully_covered_frames": 2520662,
+            "raw_source_sha256": "91f5b8f2574739da2ed15fccb48eb5aea76199457505667889b2d4f722e3b066",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_idle_radio_infotainment",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_idle_radio_infotainment",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "BYTE",
+            "active_bits": 100628352,
+            "potentially_supported_bits": 94833744,
+            "frames": 1572318,
+            "potentially_fully_covered_frames": 1221399,
+            "raw_source_sha256": "1c48ffc04b2c4bd19688341e81f5f05930d3049cef898b0866fab7266e69b0af",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_reverse",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_idle_radio_infotainment"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_reverse",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_idle_radio_infotainment"
+            ],
+            "partition": "BYTE",
+            "active_bits": 7875008,
+            "potentially_supported_bits": 7467416,
+            "frames": 123047,
+            "potentially_fully_covered_frames": 93628,
+            "raw_source_sha256": "f1e1dcde9ea78cce132812632a8677f7c61c3d50f8f9272177560f5f9fb3205c",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        }
+      ],
+      "optimistic_only": true
+    },
+    "WORD_LE": {
+      "possible": false,
+      "captures": [
+        {
+          "capture": "ambient_dyno_drive_winter",
+          "model_fitroles": [
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_idle_radio_infotainment",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_drive_winter",
+            "model_fitroles": [
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_idle_radio_infotainment",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "WORD_LE",
+            "active_bits": 7305472,
+            "potentially_supported_bits": 6091840,
+            "frames": 114148,
+            "potentially_fully_covered_frames": 62290,
+            "raw_source_sha256": "55e48634dd5d78e67754c0bac670ea0d7a432dfd2ed41368b989bdf08e8cafd3",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_exercise_all_bits",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_idle_radio_infotainment",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_exercise_all_bits",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_idle_radio_infotainment",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "WORD_LE",
+            "active_bits": 282843008,
+            "potentially_supported_bits": 236994832,
+            "frames": 4419422,
+            "potentially_fully_covered_frames": 2685174,
+            "raw_source_sha256": "91f5b8f2574739da2ed15fccb48eb5aea76199457505667889b2d4f722e3b066",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_idle_radio_infotainment",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_idle_radio_infotainment",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "WORD_LE",
+            "active_bits": 100628352,
+            "potentially_supported_bits": 93008656,
+            "frames": 1572318,
+            "potentially_fully_covered_frames": 1235932,
+            "raw_source_sha256": "1c48ffc04b2c4bd19688341e81f5f05930d3049cef898b0866fab7266e69b0af",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_reverse",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_idle_radio_infotainment"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_reverse",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_idle_radio_infotainment"
+            ],
+            "partition": "WORD_LE",
+            "active_bits": 7875008,
+            "potentially_supported_bits": 7371248,
+            "frames": 123047,
+            "potentially_fully_covered_frames": 104316,
+            "raw_source_sha256": "f1e1dcde9ea78cce132812632a8677f7c61c3d50f8f9272177560f5f9fb3205c",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        }
+      ],
+      "optimistic_only": true
+    },
+    "WORD_BE": {
+      "possible": false,
+      "captures": [
+        {
+          "capture": "ambient_dyno_drive_winter",
+          "model_fitroles": [
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_idle_radio_infotainment",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_drive_winter",
+            "model_fitroles": [
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_idle_radio_infotainment",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "WORD_BE",
+            "active_bits": 7305472,
+            "potentially_supported_bits": 5834096,
+            "frames": 114148,
+            "potentially_fully_covered_frames": 61937,
+            "raw_source_sha256": "55e48634dd5d78e67754c0bac670ea0d7a432dfd2ed41368b989bdf08e8cafd3",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_exercise_all_bits",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_idle_radio_infotainment",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_exercise_all_bits",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_idle_radio_infotainment",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "WORD_BE",
+            "active_bits": 282843008,
+            "potentially_supported_bits": 228261680,
+            "frames": 4419422,
+            "potentially_fully_covered_frames": 2545431,
+            "raw_source_sha256": "91f5b8f2574739da2ed15fccb48eb5aea76199457505667889b2d4f722e3b066",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_idle_radio_infotainment",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_reverse"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_idle_radio_infotainment",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_reverse"
+            ],
+            "partition": "WORD_BE",
+            "active_bits": 100628352,
+            "potentially_supported_bits": 91236640,
+            "frames": 1572318,
+            "potentially_fully_covered_frames": 1218811,
+            "raw_source_sha256": "1c48ffc04b2c4bd19688341e81f5f05930d3049cef898b0866fab7266e69b0af",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        },
+        {
+          "capture": "ambient_dyno_reverse",
+          "model_fitroles": [
+            "ambient_dyno_drive_winter",
+            "ambient_dyno_exercise_all_bits",
+            "ambient_dyno_idle_radio_infotainment"
+          ],
+          "possible": false,
+          "counts": {
+            "capture": "ambient_dyno_reverse",
+            "model_fitroles": [
+              "ambient_dyno_drive_winter",
+              "ambient_dyno_exercise_all_bits",
+              "ambient_dyno_idle_radio_infotainment"
+            ],
+            "partition": "WORD_BE",
+            "active_bits": 7875008,
+            "potentially_supported_bits": 7060944,
+            "frames": 123047,
+            "potentially_fully_covered_frames": 86699,
+            "raw_source_sha256": "f1e1dcde9ea78cce132812632a8677f7c61c3d50f8f9272177560f5f9fb3205c",
+            "optimistic_upper_bound_only": true,
+            "unknown_rows": 0,
+            "scope": "Necessary raw output interval/two selected-query-count conditions only; no actual predictor/context/leaf/domain-competence qualification"
+          }
+        }
+      ],
+      "optimistic_only": true
+    }
+  },
+  "wall_seconds": 236.57899999999972,
+  "cpu_seconds": 215.640625,
+  "peak_host_bytes": 390041600,
+  "native_exit_code": 0,
+  "source_result_sha256": "79c426ccf894787147a0e784dbb624c8b8a8c15877ccfe5cdd58ccee19d53628",
+  "source_complete_sha256": "d91d4036dc10f73c0fc5ea89cb471b136606b8da0862abcf9c9b02eb625cec76",
+  "independent_actual_acceptance_sha256": "fe5b69f09453f67d5943cfabfbf14318631a6f43bebeb247df8013a8a4db5cfb",
+  "verification_scope": "Source/provenance/runtime/native terminal and saved count/arithmetic review; no independent raw membership replay",
+  "model_accuracy_measured": false,
+  "goal_complete": false
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "base_projection_exact": true,
+  "variable_head_search_model_exact": true,
+  "one_base_no_parent_matrix_copies": true,
+  "repeated_head_no_selected_cache_replay": true,
+  "querywise_loss_coverage_class_models_exact": true,
+  "explicit_checkpoint_restore": true,
+  "no_actual_data": true,
+  "no_worker_authority": true,
+  "elapsed_wall_seconds": 20.984999999999673,
+  "process_cpu_seconds": 20.953125,
+  "numpy_version": "2.3.0",
+  "scipy_version": "1.18.1"
+}

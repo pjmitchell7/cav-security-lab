@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "real_search_engine": true,
+  "real_provider": true,
+  "real_fold_controller": true,
+  "classes": 3,
+  "complete_inner_capture_reports": 12,
+  "rows_per_capture": 96,
+  "active_bits_per_capture": 6144,
+  "final_models": 8,
+  "selected_class": "BYTE",
+  "all_source_handles_closed": true,
+  "scope": "Constant synthetic positive-path composition only; no variable-parent runtime forecast, actual CAN fitting, benign outer screen or efficacy",
+  "elapsed_wall_seconds": 2.8280000000004293,
+  "process_cpu_seconds": 2.828125,
+  "numpy_version": "2.3.0",
+  "scipy_version": "1.18.1"
+}

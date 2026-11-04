@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "temporary_files": 12,
+  "exact_selected_source_rows": 2,
+  "readonly_raw_rows": 3,
+  "boundary_hashes": true,
+  "rejections": 7,
+  "scope": "Synthetic file/hash/role/mapping lifecycle only; no real source acceptance or numerical model fitting",
+  "elapsed_wall_seconds": 0.21900000000005093,
+  "process_cpu_seconds": 0.1875,
+  "numpy_version": "2.3.0",
+  "scipy_version": "1.18.1"
+}

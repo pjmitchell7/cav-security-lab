@@ -1,0 +1,12 @@
+{
+  "schema": "can010-input-binding-metadata-invented-fixture-v1",
+  "passed": true,
+  "rows": 256,
+  "raw_or_actual_cache_opened": false,
+  "numerical_packages_used": false,
+  "scope": "Pure invented metadata shape/count/binding helpers; no actual byte authentication or model authority",
+  "elapsed_wall_seconds": 0.03099999999994907,
+  "process_cpu_seconds": 0.03125,
+  "numpy_version": "2.3.0",
+  "scipy_version": "1.18.1"
+}

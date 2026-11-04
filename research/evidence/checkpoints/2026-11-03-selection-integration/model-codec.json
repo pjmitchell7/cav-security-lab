@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "invented_only": true,
+  "model_families": 4,
+  "exact_paired_prediction_checks": 14,
+  "deterministic_gzip": true,
+  "unused_numeric_state_tables_omitted": true,
+  "categorical_support_tables_preserved": true,
+  "rejections": 5,
+  "compressed_bytes": 1429,
+  "json_bytes": 8429,
+  "scope": "Synthetic selected-paired inference persistence only; not optimizer-state, fullmodel provenance or actual CAN performance",
+  "elapsed_wall_seconds": 0.06199999999989814,
+  "process_cpu_seconds": 0.0625,
+  "numpy_version": "2.3.0",
+  "scipy_version": "1.18.1"
+}

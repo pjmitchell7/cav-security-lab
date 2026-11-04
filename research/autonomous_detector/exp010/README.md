@@ -15,3 +15,7 @@ See the [technical checkpoint](../../../docs/DETECTOR_NUMERICS_CHECKPOINT_2026_1
 ## Causal inputs and complete-capture streaming checkpoint
 
 See the [technical checkpoint](../../../docs/DETECTOR_PIPELINE_CHECKPOINT_2026_11_03.md) and its source/check manifest. These additions do not establish a finished detector.
+
+## Native selection and interrupted execution
+
+See the [selection integration checkpoint](../../../docs/DETECTOR_SELECTION_INTEGRATION_CHECKPOINT_2026_11_03.md). This remains a prototype with synthetic integration evidence; actual detector evaluation is pending.

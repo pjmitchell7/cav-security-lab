@@ -1,0 +1,262 @@
+{
+  "schema": "can-source-checkpoint-v1",
+  "stage": "selection-integration",
+  "files": [
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_authenticated_loaders_010.py",
+      "sha256": "865954113d623f0f7a8a2c2959a2e18b5465f521613905b9101fdac972e621ec",
+      "bytes": 5280,
+      "source_snapshot": "work/autonomous_detector/coordinate_authenticated_loaders_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_cache_rows_010.py",
+      "sha256": "2307d407b79440b7a034a6d6de9c28573407964fc13544dfd4f82ae65ab040a4",
+      "bytes": 5493,
+      "source_snapshot": "work/autonomous_detector/coordinate_cache_rows_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_causal_index_010.py",
+      "sha256": "6ea549ae501250624992815d6378e5797f3736e57d8bf917d521f4ca818e4c5d",
+      "bytes": 5261,
+      "source_snapshot": "work/autonomous_detector/coordinate_causal_index_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_domain_routes_010_v3.py",
+      "sha256": "d93ff72edf58e7108cd69e0ee7c99b43616a8ea352e6d53654f3cbbc54ffd3af",
+      "bytes": 17286,
+      "source_snapshot": "work/autonomous_detector/coordinate_domain_routes_010_v3.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_first_fold_provider_010_v2.py",
+      "sha256": "81390a943d2ba9cb0c0b87ab2f7b7bc9a602686537abe820aa6caddb0645b774",
+      "bytes": 21410,
+      "source_snapshot": "work/autonomous_detector/coordinate_first_fold_provider_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_first_fold_querywise_010_v2.py",
+      "sha256": "3c7a7323318bf918af05eba8792763ccd3efdccd55b63982c0f83b3a824363d5",
+      "bytes": 12876,
+      "source_snapshot": "work/autonomous_detector/coordinate_first_fold_querywise_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_first_fold_selection_010_v3.py",
+      "sha256": "6697f9406d183344ed502162358d7fb70f5ec2363648fab807af5a2caa0af1b2",
+      "bytes": 8444,
+      "source_snapshot": "work/autonomous_detector/coordinate_first_fold_selection_010_v3.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_fold_stream_010.py",
+      "sha256": "cb58bf24b11c198052661f9de5cedeb9f280b6379ec909860475aed6bf70d843",
+      "bytes": 17604,
+      "source_snapshot": "work/autonomous_detector/coordinate_fold_stream_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_input_bindings_010.py",
+      "sha256": "1bd0047b2103f775f81de7a70f30b21ca773adc636ef6aad14f0506aee7c3210",
+      "bytes": 5287,
+      "source_snapshot": "work/autonomous_detector/coordinate_input_bindings_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_model_codec_010.py",
+      "sha256": "36a10c628d4ce23d3f51f93924051ab9a4e606dd65e539795e21bc939d27003f",
+      "bytes": 7828,
+      "source_snapshot": "work/autonomous_detector/coordinate_model_codec_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_model_selection_010_v3.py",
+      "sha256": "7f479c03274dc565e1b56b93120b8bed0488781140aae665d30c76e51c7647ad",
+      "bytes": 14361,
+      "source_snapshot": "work/autonomous_detector/coordinate_model_selection_010_v3.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_model_selection_010_v4.py",
+      "sha256": "3c62505f68727716caec9fe0c712179ae87e3811c25de87a2c0d45214c155fc8",
+      "bytes": 15033,
+      "source_snapshot": "work/autonomous_detector/coordinate_model_selection_010_v4.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_native_batch_registry_010.py",
+      "sha256": "2f7f53be39a0c5ac71a6a935a2cf1dbb71a9453fa7e2c5566821e66f77f6dc8e",
+      "bytes": 6520,
+      "source_snapshot": "work/autonomous_detector/coordinate_native_batch_registry_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_native_batch_registry_010_v2.py",
+      "sha256": "5d264e098f07683be3a334f875f28bc81d82743c103db2bb07c43db372b92e77",
+      "bytes": 6924,
+      "source_snapshot": "work/autonomous_detector/coordinate_native_batch_registry_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_native_search_010_v5.py",
+      "sha256": "24557e8f2fac863f202df9aaac03c787f127837aca7bd1f80fe1e606b9b9fd8d",
+      "bytes": 22978,
+      "source_snapshot": "work/autonomous_detector/coordinate_native_search_010_v5.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_native_search_010_v6.py",
+      "sha256": "95fdb39506e7aff5afffcaa2edd1c19c63463e509cdd11289083d5d03bdc5e8c",
+      "bytes": 23568,
+      "source_snapshot": "work/autonomous_detector/coordinate_native_search_010_v6.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_paired_forward_010_v2.py",
+      "sha256": "924c5ae0c94a8e2fe7d65b82e337c1d5932efa1717314a02c6e48c2fb517d6f5",
+      "bytes": 9465,
+      "source_snapshot": "work/autonomous_detector/coordinate_paired_forward_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_query_base_010.py",
+      "sha256": "534f73f1e3f8b923d2b6cf54988747665b471ac385fcad0fff9849d0d7cee45f",
+      "bytes": 5435,
+      "source_snapshot": "work/autonomous_detector/coordinate_query_base_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_query_execution_010.py",
+      "sha256": "f73bdf6563f64afc07cd457cb366148c03e8daceae86b7116a7be6fb56be7df5",
+      "bytes": 1705,
+      "source_snapshot": "work/autonomous_detector/coordinate_query_execution_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_raw_stream_010.py",
+      "sha256": "859f5ed7230324a99c9c79664e1a2dfc435c1277f402a707bc84b81e41ffaf76",
+      "bytes": 2040,
+      "source_snapshot": "work/autonomous_detector/coordinate_raw_stream_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/coordinate_training_inputs_010.py",
+      "sha256": "839eeb67745dfd43c74ad66c5d00fcf5e4d344ea0c353db3a61e719bedd741c0",
+      "bytes": 5866,
+      "source_snapshot": "work/autonomous_detector/coordinate_training_inputs_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/exact_benign_reference_010.py",
+      "sha256": "aecf0d2f3167d374b8d8ecd0eb07fa4a6ca3ddc597656a4631a9420ddf7bcd93",
+      "bytes": 5283,
+      "source_snapshot": "work/autonomous_detector/exact_benign_reference_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/exact_observation_counts_010.py",
+      "sha256": "9d10a461c494e29247b03c27dd4635fc6901c16d7d12b39685d45ce36fd7cb7f",
+      "bytes": 3574,
+      "source_snapshot": "work/autonomous_detector/exact_observation_counts_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/exact_reference_batch_010.py",
+      "sha256": "c5965bc02ed373eb74e5bd6136e7af89354afb13ed593af45621e021cd52856d",
+      "bytes": 2049,
+      "source_snapshot": "work/autonomous_detector/exact_reference_batch_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fit_coordinate_density_010.py",
+      "sha256": "66d65c7fe4d80d49a01c31cfc70042a4f956b393eef20b0a91036dfdf2e952e1",
+      "bytes": 10295,
+      "source_snapshot": "work/autonomous_detector/fit_coordinate_density_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fit_coordinate_density_010_v2.py",
+      "sha256": "c673624d6d6cb3915b2de818e53a60afdac9e668def5d8214fb3e6681a8ed4ec",
+      "bytes": 12966,
+      "source_snapshot": "work/autonomous_detector/fit_coordinate_density_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_authenticated_loaders_010_v2.py",
+      "sha256": "76e341ab5ab175c3a5dab92054493bab7687192f30a0b9579d5653125e6056b8",
+      "bytes": 3738,
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_authenticated_loaders_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_input_bindings_010.py",
+      "sha256": "81ab7f81a7d10f4046a4f3316aa0cf6b6bdf082320e6b7d3055a005a35a51656",
+      "bytes": 3438,
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_input_bindings_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_querywise_execution_010_v2.py",
+      "sha256": "1cfc50041badec7f9ebc8dcaabae607d9cea02048d592b48f62896ea8037b89f",
+      "bytes": 8345,
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_querywise_execution_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/fixture_coordinate_real_fold_composition_010_v3.py",
+      "sha256": "8f694490aed28dc74eabf432cba8650b626ae62f71b0bcb2ee6aa89977db4793",
+      "bytes": 5582,
+      "source_snapshot": "work/autonomous_detector/fixture_coordinate_real_fold_composition_010_v3.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/joint_field_residual_010_v3.py",
+      "sha256": "f23f68a89d408d0a9e577f4a53795d388d4782a7f412b00088f341f0b973fe7a",
+      "bytes": 14373,
+      "source_snapshot": "work/autonomous_detector/joint_field_residual_010_v3.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/native_svd_batch_010_v2.py",
+      "sha256": "340400be7b76f9a906ea16a685706905d0720c002f1d90f72ea3d2420345e71f",
+      "bytes": 8190,
+      "source_snapshot": "work/autonomous_detector/native_svd_batch_010_v2.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/vector_native_logmass_010.py",
+      "sha256": "70859d113b857174cb7168e4a8e352084d0e661ce56d07b50ecba9906e4b48a1",
+      "bytes": 4136,
+      "source_snapshot": "work/autonomous_detector/vector_native_logmass_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/window_absolute_007.py",
+      "sha256": "7e5453432af3ca772ee6553c62c6998b0faebb99c0a0e7fbfcb4c63cc4026046",
+      "bytes": 4196,
+      "source_snapshot": "work/autonomous_detector/window_absolute_007.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/window_snapshot_009.py",
+      "sha256": "253d365080d1a754aaddb14a85a306ad3172ff0aaa28b98fffb50e6ceff77bfb",
+      "bytes": 3237,
+      "source_snapshot": "work/autonomous_detector/window_snapshot_009.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/wire_coordinate_context_010.py",
+      "sha256": "e8d9e0a901c1244945d5de032255e82f99778cd3cb9602a1ae65bace365cbd2f",
+      "bytes": 9933,
+      "source_snapshot": "work/autonomous_detector/wire_coordinate_context_010.py"
+    },
+    {
+      "path": "research/autonomous_detector/exp010/wire_partition_selection_010_v2.py",
+      "sha256": "382daf3c2585aa8ceafeed749b0cf438b9bc0e1b89f33f58eba40c48169aa0fc",
+      "bytes": 5932,
+      "source_snapshot": "work/autonomous_detector/wire_partition_selection_010_v2.py"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-selection-integration/authenticated-loaders.json",
+      "sha256": "a4ee86a9f73aa37a84b476d8a1e69484bab2ce88f3ade849e8e1c40cc60dcf99",
+      "bytes": 443,
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/AUTHENTICATED_LOADERS_ROOT_ACTUAL_FIXTURE_V2.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-selection-integration/input-bindings.json",
+      "sha256": "0bf6c905e31b91fbc1d27cc2156c90bcb5f78f7a7f3b8281f9aebb6356a40017",
+      "bytes": 439,
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/INPUT_BINDINGS_ROOT_ACTUAL_FIXTURE_V1.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-selection-integration/model-codec.json",
+      "sha256": "ae69acfa46ff268edf29358796120d64b2b06ee170594f04206962bcf98d2e72",
+      "bytes": 591,
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/MODEL_CODEC_ROOT_ACTUAL_FIXTURE_V1.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-selection-integration/querywise-differential.json",
+      "sha256": "1265dfa80ee9c9289778e19ad3aa14bca45cc14dfc3d5afec721226380d934d2",
+      "bytes": 494,
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/QUERYWISE_EXECUTION_ROOT_ACTUAL_FIXTURE_V3.json"
+    },
+    {
+      "path": "research/evidence/checkpoints/2026-11-03-selection-integration/real-provider-search-fold.json",
+      "sha256": "9433cea0369d1eb8642c68b9c8d6a5eb99a8221c164ba2649c341d10058d949b",
+      "bytes": 645,
+      "source_snapshot": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/REAL_QUERYWISE_FOLD_ROOT_ACTUAL_FIXTURE_V2.json"
+    }
+  ],
+  "source_syntax_checked": true,
+  "saved_checks_passed": true,
+  "checks_rerun_for_publication": false,
+  "actual_CAN_model_fitting": false
+}

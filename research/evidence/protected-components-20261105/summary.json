@@ -1,0 +1,61 @@
+{
+  "schema": "can017-component-qualification-summary-v1",
+  "date": "2026-11-05",
+  "status": "components_qualified_actual_ROAD_prediction_not_evaluated",
+  "source_sha256": {
+    "protected_probability_017.py": "53543c22dd305a23eb301fecb494ce2fed8ef5fbc8ca43bacecc76638c7d93d1",
+    "fixture_protected_probability_017_v2.py": "027247870dd3f54ccd9acc535bcb6b730bb31a145bbbdad6ced6dc59e4c92495",
+    "protected_grouping_017_v2.py": "4dd89f83ff2db5ac7afe0761262e8ec177676ed12cea8b0608dce4e2323ac0a5",
+    "fixture_protected_grouping_017_v2.py": "54c8287db8fb3b5fde5d2528b26bbd3e5e8ef4355cf9a3beb59cb3afe37959df",
+    "protected_transport_fit_017.py": "9af625b238c8478c086c316d7a8037b39e537c198ae832660925bbcdff691304",
+    "fixture_protected_transport_017_v2.py": "c33a307de373071c51647fa9f13c7cd1f4a6dc8712ed253b5141cc6fc41f14cc",
+    "protected_transport_cost_017.py": "02ff00a37c0ccdc482764f8d466c7c7dde174226657e908f72f946703ac05108",
+    "protected_capture_017_v2.py": "751681e2c6141f8e631088d2b1c5e2547755d47daec510f73855b0468c030c42",
+    "fixture_protected_capture_017_v3.py": "4e71b884b8d40f5a4a61fce87012060ce81ffd1c127008cd6baa7801c365ae7f",
+    "protected_provider_017.py": "3f2353ed19a36cca697da46afacc06813a818f64a47f66ae87f62e3049697b42",
+    "fixture_protected_provider_017_v2.py": "b6df2a8eafcb607560138d84bb9af95c36e80b4a7cbb4905116934d02c4aefbd"
+  },
+  "independent_acceptance_sha256": {
+    "PROTECTED_COMPONENT_017_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json": "7e2211769d215825abc35220bde251adb8ba2b7285340b5859b703626683d48f",
+    "PROTECTED_CAPTURE_017_ORDINARY_FIXTURE_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json": "9807e530c5b6cc30e3f2f7f6b79975ce060e3d563437fcb800eef3df3bb6538c",
+    "PROTECTED_PROVIDER_017_FIXTURE_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json": "7614171047a3e558559c221dd787669c9f5cff47815b19c4594e9998ed1e864a"
+  },
+  "measurements": [
+    {
+      "component": "fit_group_and_invented_shape_cost",
+      "source_result_sha256": "80f56178c70ff81f35c3bca6c50adc0b0dbc72734b6995eb63374b87c4e44ab5",
+      "passed": true,
+      "wall_seconds": 18.60899999999674,
+      "process_cpu_seconds": 15.703125,
+      "peak_working_set_bytes": 139939840
+    },
+    {
+      "component": "capture_class_scalar_arithmetic",
+      "source_result_sha256": "957a7c7fc6bfc37dbbc34c4baa1c5ddc5be6fa747c49212406ca69353ba82912",
+      "passed": true,
+      "wall_seconds": 1.2339999999967404,
+      "process_cpu_seconds": 1.1875,
+      "peak_working_set_bytes": 27455488
+    },
+    {
+      "component": "raw_context_grouping_bridge",
+      "source_result_sha256": "ef7694f17a1aa36c38617f072d1b07f869df2ff92af8eba4c7f14f3905061a8f",
+      "passed": true,
+      "wall_seconds": 5.453000000008615,
+      "process_cpu_seconds": 5.265625,
+      "peak_working_set_bytes": 44523520
+    }
+  ],
+  "probability_normalization_qualification_sha256": "f847ba6ad9e90a3fe2be7e8d54e6dcc0283adfe500cc03aa87b018a6878e0d7b",
+  "actual_ROAD_data_read_in_these_qualifications": false,
+  "detector_promoted": false,
+  "recall": null,
+  "positive_class_f1": null,
+  "target_met": false,
+  "limitations": [
+    "Invented fixtures establish implementation behavior, not predictive transport or attack detection.",
+    "Shape cost is neither worst-value optimization time nor a full experiment forecast.",
+    "Runtime manifests were checked and hashed; no independent numerical replay is claimed.",
+    "Separate complete-query, provenance, storage and whole-capture integration remain required."
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "frozen-mixture-development-checkpoint-v1",
+  "date": "2026-11-05",
+  "status": "Calibrated; complete clean gate pending. No measured detection improvement or target attainment.",
+  "model_sha256": "8a0c73a62792d68c2ce14c6fd2012ada0056f1d3ecc727ad41fb0608e8259fb2",
+  "method": "One fixed joint-byte versus projected-bit likelihood-ratio mixture M, with native mean-NLL A and factorized F controls. No refit or test-selected cutoff.",
+  "source_hashes": {
+    "single_field_mixture_014.py": "2fa9117ff754aedf35db9ff77e7720a506a9a1b431218f4aad5e7bda61d1b03f",
+    "single_field_backend_014.py": "970d17d8c1ee14a6010a9332b3d3b97e99167791321892241300ff34b83358d5",
+    "single_field_windows_014.py": "8e3d1881963aae20ed32b93805d777a44d536042ee9035f727fe7455ea6c3ff8",
+    "single_field_capture_014_v2.py": "f31559534b1e5b363bd2b0296ff0cb6f59d2b3942cf98e2bcdfbde804b1f9f62",
+    "single_field_calibration_stage_014.py": "e098c99f5ded679e95739c557d3cda1a75e1263b3f4a3c1c517eb10f2d3b08ca",
+    "single_field_calibration_014.py": "bbf97baf319feec7369be72a8ec315efbfe1c0cfb88ce9fc8c7994dd5613ac96",
+    "single_field_metrics_014.py": "64bc3ed2c69351d18742301a36f27c0c081b598baee785c2bf9699a00c6d59a7"
+  },
+  "backend_qualification": {
+    "mechanical_parity_rows": 174602,
+    "meaning": "All selected 007 fitting-shard rows agree exactly with the original A scores in F32. These are not the original r2 training population.",
+    "wall_seconds": 96.078,
+    "process_cpu_seconds": 81.796875,
+    "peak_working_set_bytes": 94416896,
+    "independent_saved_closure_accepted": true,
+    "independent_binary_model_replay": false
+  },
+  "calibration": {
+    "raw_rows": 1996476,
+    "valid_windows": 62387,
+    "cutpoints": {
+      "schema": "can014-pure-calibration-cutpoints-v1",
+      "capture_counts": [
+        {
+          "capture": "ambient_dyno_drive_basic_short",
+          "valid_windows": 33237,
+          "unresolved_windows": 26588,
+          "reason_patterns": [
+            6649,
+            0,
+            0,
+            0,
+            26588,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "capture": "ambient_dyno_drive_radio_infotainment",
+          "valid_windows": 29150,
+          "unresolved_windows": 8550,
+          "reason_patterns": [
+            20600,
+            0,
+            0,
+            0,
+            8550,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "pooled_valid_windows": 62387,
+      "zero_based_rank": 61763,
+      "quantile": "higher99_integer_rank",
+      "reason_patterns": [
+        27249,
+        0,
+        0,
+        0,
+        35138,
+        0,
+        0,
+        0
+      ],
+      "unresolved_windows": 35138,
+      "unresolved_fallback_windows_included": true,
+      "cuts": [
+        {
+          "arm": "M",
+          "cut_f32_as_json_float": 4.017063617706299,
+          "cut_f32_le_hex": "c98b8040",
+          "strictly_below": 61761,
+          "equal_to_cut": 40,
+          "strictly_above": 586
+        },
+        {
+          "arm": "A",
+          "cut_f32_as_json_float": 6.136118412017822,
+          "cut_f32_le_hex": "155bc440",
+          "strictly_below": 61193,
+          "equal_to_cut": 1166,
+          "strictly_above": 28
+        },
+        {
+          "arm": "F",
+          "cut_f32_as_json_float": 16.89419937133789,
+          "cut_f32_le_hex": "52278741",
+          "strictly_below": 61750,
+          "equal_to_cut": 25,
+          "strictly_above": 612
+        }
+      ],
+      "classification_rule": "strict score > frozen cut",
+      "source_membership_verified": false,
+      "labels_verified": false,
+      "calibration_acceptance": false,
+      "execution_permission": false,
+      "goal_complete": false
+    },
+    "elapsed_wall_seconds": 220.26600000000326,
+    "process_cpu_seconds": 218.84375,
+    "peak_working_set_bytes": 106569728
+  },
+  "calibration_captures": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "raw_rows": 1063624,
+      "valid_windows": 33237,
+      "frame_U_joint_patterns": [
+        1033871,
+        0,
+        0,
+        0,
+        29753,
+        0,
+        0,
+        0
+      ],
+      "valid_U_joint_patterns": [
+        6649,
+        0,
+        0,
+        0,
+        26588,
+        0,
+        0,
+        0
+      ],
+      "timestamp_f64_sha256": "7b5181e99f176dc0c815983d6f4667913d6761e195c08a4d09901c6e7ca6d6dd",
+      "valid_u1_sha256": "e0020614a422262d4603a458402d5da174f15fe5ac121ab7246dbfd3581669b2"
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "raw_rows": 932852,
+      "valid_windows": 29150,
+      "frame_U_joint_patterns": [
+        926032,
+        0,
+        0,
+        0,
+        6820,
+        0,
+        0,
+        0
+      ],
+      "valid_U_joint_patterns": [
+        20600,
+        0,
+        0,
+        0,
+        8550,
+        0,
+        0,
+        0
+      ],
+      "timestamp_f64_sha256": "baf782f439c5615217e799c6b607999b21b711fbddbb9f3e9e9cd9bcbb3c8560",
+      "valid_u1_sha256": "4117bafa3ce2f98e0fcff9831cfc29c122807e2994f8a243ffb645db004655e6"
+    }
+  ],
+  "saved_cut_validation": {
+    "scores_f32_verified": 187161,
+    "status_values_verified": 62387,
+    "method": "Independent stdlib struct decoder and Python sorted pooled integer higher99, all ties and exact F32 cut bytes checked.",
+    "raw_prediction_or_geometry_replay": false
+  },
+  "limits": [
+    "All unresolved finite fallbacks were included in calibration; warnings were retained.",
+    "No test-selected score weights, cutoffs, data exclusions or changes to attack labels.",
+    "No attack metrics, real-time certification or industry deployment claim follows from calibration.",
+    "ROAD is repeatedly exposed development evidence."
+  ],
+  "upstream_evidence_sha256": {
+    "backend_acceptance": "fcf38e21dbd03dd44498e4f61128599c48a7c68c6369ba4cbc48da0028647c90",
+    "calibration_acceptance": "16c8e6b4dc38983e607c83f5965729271ae70727ab877e646bb0ebbfd641b78c",
+    "calibration_result": "aa0f5474cd390fcea80d7fb4e77582196b23744c9a6074dab4b60a96f68131de",
+    "saved_cut_check": "a972f7cc8e51df9d245a7f21fbd85d79d8360b9a3809e5684d02b428bf33e22c"
+  }
+}

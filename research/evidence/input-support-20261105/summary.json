@@ -1,0 +1,415 @@
+{
+  "schema": "parent-input-support-resolution-development-result-v1",
+  "date": "2026-11-05",
+  "model_promoted": false,
+  "goal_complete": false,
+  "interpretation": "Descriptive support diagnosis, not measured attack recall/F1. No training, scoring, threshold change or healthy relabel.",
+  "model_sha256": "8a0c73a62792d68c2ce14c6fd2012ada0056f1d3ecc727ad41fb0608e8259fb2",
+  "source_hashes": {
+    "research\\autonomous_detector\\exp016\\parent_input_resolution_016.py": "db3c69699be49990c4e57cecc6793f2f3da1f82ec7de528af619a31ff3bbae45",
+    "research\\autonomous_detector\\exp016\\fixture_parent_input_resolution_016.py": "8cb6904868ed37da6112cc07ceba37e560c09b0aac5bf62efeabecdb471b11ff",
+    "research\\autonomous_detector\\exp015\\parent_support_census_015.py": "079ffd1ea31f3e3afd46bdf13d78c4db1fe12ae608cd52d0775c1bb6d7aafc8d",
+    "research\\autonomous_detector\\exp015\\verify_calibration_saved_014.py": "87016255c975508ad47cee0ad0d96c4ef43a5b33469fdfd8d212d1045b719172"
+  },
+  "original_fitting_counts_train_rows": 11434857,
+  "lookup_raw_rows": 12714662,
+  "lookup_valid_windows": 397303,
+  "clean_valid_windows": 334916,
+  "window_geometry": {
+    "frames": 64,
+    "hop": 32,
+    "source_origin": 0,
+    "invalid_if_internal_gap_seconds_above": 1,
+    "all_source_tails_validated": true
+  },
+  "captures": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "cohort": "calibration",
+      "raw_rows": 1063624,
+      "geometric_windows": 33237,
+      "valid_windows": 33237,
+      "floor_counts": {
+        "fixed": 0,
+        "bit": 0,
+        "pair": 13595,
+        "byte": 25775
+      },
+      "diagnostic_valid_patterns": [
+        7462,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5330,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12180,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8265,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_diagnostic_hashes": {
+        "byte_frame_reason_u1_sha256": "1a9f65919fd7367a49ff571d7c22e8af9510e26afbf8e64991e57f51b2b326a2",
+        "byte_geometric_reason_u1_sha256": "68e6205b5d3ab3d9d27495e7fd281d2ba5b335d6ea03d74d7937b9d8f42f531a",
+        "byte_valid_reason_u1_sha256": "68e6205b5d3ab3d9d27495e7fd281d2ba5b335d6ea03d74d7937b9d8f42f531a",
+        "diagnostic_valid5bit_u1_sha256": "30cd4e689a82d914e4b18dc6d51fcac76634c6cdc45dee4708e28c1f345b62d5"
+      },
+      "route_exposure_u4_sha256": "7b50c51b75d6c7292caef2c47165e01a05d7541e1a46d66ab6c60b9b56e2bc55"
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "cohort": "calibration",
+      "raw_rows": 932852,
+      "geometric_windows": 29150,
+      "valid_windows": 29150,
+      "floor_counts": {
+        "fixed": 0,
+        "bit": 0,
+        "pair": 1179,
+        "byte": 7603
+      },
+      "diagnostic_valid_patterns": [
+        21547,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        434,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6424,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        745,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_diagnostic_hashes": {
+        "byte_frame_reason_u1_sha256": "b419553264c5084bb5817175349ca6e2584c207122a91bf2ed0a3a9e023d92d0",
+        "byte_geometric_reason_u1_sha256": "d4ce75776d20dd6c4e0b6d18764d3eed92448c7918c30be5ba5a530a8077a4cf",
+        "byte_valid_reason_u1_sha256": "d4ce75776d20dd6c4e0b6d18764d3eed92448c7918c30be5ba5a530a8077a4cf",
+        "diagnostic_valid5bit_u1_sha256": "3c7afb2e14505bec79fceb279eb9127f38e571ba186a49b662c916064d592c8f"
+      },
+      "route_exposure_u4_sha256": "8382d95d39871cc1633be795c507d326a8e8d78f8a6b2457951cb7a5457c618d"
+    },
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "cohort": "clean_test",
+      "raw_rows": 771519,
+      "geometric_windows": 24108,
+      "valid_windows": 24104,
+      "floor_counts": {
+        "fixed": 0,
+        "bit": 2426,
+        "pair": 16359,
+        "byte": 18884
+      },
+      "diagnostic_valid_patterns": [
+        5220,
+        0,
+        0,
+        0,
+        23,
+        0,
+        0,
+        0,
+        8858,
+        0,
+        0,
+        0,
+        727,
+        0,
+        0,
+        0,
+        2525,
+        0,
+        0,
+        0,
+        475,
+        0,
+        0,
+        0,
+        5075,
+        0,
+        0,
+        0,
+        1201,
+        0,
+        0,
+        0
+      ],
+      "new_diagnostic_hashes": {
+        "byte_frame_reason_u1_sha256": "fff2cfc3383e1f51aa74b6cc22cb0a877e9efa7db47cc6382888c47029b55347",
+        "byte_geometric_reason_u1_sha256": "25b1087573b27a9586356c124a8dcd0d7c405bb46588d8b136717768dd1c227c",
+        "byte_valid_reason_u1_sha256": "1a1fc2cc3ceb6baa27fe2a2c1a94c5c3894a87ecb876acac31d9419835b75960",
+        "diagnostic_valid5bit_u1_sha256": "49197ade44cbfd3f3eb30b2fbc2ffccaa063907deed7bda04bff3990b2f04671"
+      },
+      "route_exposure_u4_sha256": "69d0a5185d534f6fa6f8c0f58ca21474c67068b85e1317249ab79b684625ffce"
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "cohort": "clean_test",
+      "raw_rows": 1124751,
+      "geometric_windows": 35147,
+      "valid_windows": 35147,
+      "floor_counts": {
+        "fixed": 0,
+        "bit": 11034,
+        "pair": 34963,
+        "byte": 35147
+      },
+      "diagnostic_valid_patterns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7057,
+        0,
+        0,
+        0,
+        2594,
+        0,
+        0,
+        0,
+        184,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        16872,
+        0,
+        0,
+        0,
+        8437,
+        0,
+        0,
+        0
+      ],
+      "new_diagnostic_hashes": {
+        "byte_frame_reason_u1_sha256": "d8f679c7d529c9834127fe29b4c38661f8a2b5565f0a20b5701698fd3195be20",
+        "byte_geometric_reason_u1_sha256": "9ffcc839d0355ad442c9aef62adf2587dcc123c9633a8d0715f0a0c25fc9a14c",
+        "byte_valid_reason_u1_sha256": "9ffcc839d0355ad442c9aef62adf2587dcc123c9633a8d0715f0a0c25fc9a14c",
+        "diagnostic_valid5bit_u1_sha256": "32d73ca3e6a24c2e46387062f51133c6d35f50ac4726d425ed1fca03d333a79c"
+      },
+      "route_exposure_u4_sha256": "e4bb48ec439b6c29194411d53a06c93c4654f2d0214b50c3b8ad1bbfadc42f30"
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "cohort": "clean_test",
+      "raw_rows": 8821916,
+      "geometric_windows": 275683,
+      "valid_windows": 275665,
+      "floor_counts": {
+        "fixed": 0,
+        "bit": 218961,
+        "pair": 254922,
+        "byte": 275665
+      },
+      "diagnostic_valid_patterns": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        563,
+        0,
+        0,
+        0,
+        6832,
+        0,
+        0,
+        0,
+        20743,
+        0,
+        0,
+        0,
+        30097,
+        0,
+        0,
+        0,
+        35398,
+        0,
+        0,
+        0,
+        182032,
+        0,
+        0,
+        0
+      ],
+      "new_diagnostic_hashes": {
+        "byte_frame_reason_u1_sha256": "1dc561575c363c67fb452d96d9c70f684533e6f1e0a08850f38e6d14f20b444c",
+        "byte_geometric_reason_u1_sha256": "87af7f2754445d71deb25821add98104945ab765849ef6c2e3606fd9dd555dd5",
+        "byte_valid_reason_u1_sha256": "7f0ce662080f890352229c37da550032a738f049181877d4dbd95633abda58db",
+        "diagnostic_valid5bit_u1_sha256": "05dd94910c76b2bfa7bbbfc9d278cbe6848b3aa382612989b80212708a519081"
+      },
+      "route_exposure_u4_sha256": "207376049728345c19e332176b315258d5fbcab44f7a3aa77156432ef20d2041"
+    }
+  ],
+  "summary": {
+    "descriptive_support_floors": {
+      "fixed": {
+        "C": 0,
+        "cohorts": {
+          "original19": {
+            "P": 24490,
+            "optimistic_f1_ceiling": 1.0,
+            "strictly_above_70": true
+          },
+          "full32": {
+            "P": 47537,
+            "optimistic_f1_ceiling": 1.0,
+            "strictly_above_70": true
+          }
+        }
+      },
+      "bit": {
+        "C": 232421,
+        "cohorts": {
+          "original19": {
+            "P": 24490,
+            "optimistic_f1_ceiling": 0.17405766148663296,
+            "strictly_above_70": false
+          },
+          "full32": {
+            "P": 47537,
+            "optimistic_f1_ceiling": 0.2903067222400342,
+            "strictly_above_70": false
+          }
+        }
+      },
+      "pair": {
+        "C": 306244,
+        "cohorts": {
+          "original19": {
+            "P": 24490,
+            "optimistic_f1_ceiling": 0.13788482760173862,
+            "strictly_above_70": false
+          },
+          "full32": {
+            "P": 47537,
+            "optimistic_f1_ceiling": 0.23690440000199342,
+            "strictly_above_70": false
+          }
+        }
+      },
+      "byte": {
+        "C": 329696,
+        "cohorts": {
+          "original19": {
+            "P": 24490,
+            "optimistic_f1_ceiling": 0.12934540345836545,
+            "strictly_above_70": false
+          },
+          "full32": {
+            "P": 47537,
+            "optimistic_f1_ceiling": 0.22382465805023896,
+            "strictly_above_70": false
+          }
+        }
+      }
+    },
+    "excluded_scope_only": "FamiliesretainingALLpredeclaredparentinputbits withempiricalstateavailability andsamefixedunknown/marginaloperationalU policy; NOTallfeatureselection/physics/defenses.",
+    "model_or_M_reuse_permission": false,
+    "goal_complete": false
+  },
+  "reconciliation009": {
+    "passed": true,
+    "full_count_cells_compared": 83888,
+    "count_predicate": "N>0availability, NOT00932row/2capturequalification",
+    "raw_training_replayed": false
+  },
+  "producer_runtime": {
+    "wall_seconds": 380.3119999999908,
+    "process_cpu_seconds": 378.53125,
+    "peak_working_set_bytes": 76591104
+  },
+  "independent_audit": {
+    "wall_seconds": 151.15699999999197,
+    "process_cpu_seconds": 149.65625,
+    "peak_working_set_bytes": 44957696,
+    "projected_count_cells": 766976,
+    "class_entries": 219136,
+    "exposure_cells": 17120,
+    "raw_rows": 12714662,
+    "old_status_windows": 397303,
+    "fixture": {
+      "passed": true,
+      "stdlib_only": true,
+      "projected_cells_analytic_checked": 766976,
+      "all256_class_entries_checked": 219136,
+      "lookup_rows": 321,
+      "valid_windows": 7,
+      "exposure_cells_checked": 3424,
+      "exact_floors": {
+        "fixed": 2,
+        "bit": 4,
+        "pair": 5,
+        "byte": 7
+      },
+      "nullable_fixed_witnesses": true,
+      "active_unknown_cooccurrence": true,
+      "mutations_rejected": 3,
+      "actual_data_or_model_read": false
+    },
+    "acceptance_sha256": "49a3830db3e15a222accdbc9e695d2ff78a611bafd9a1361e8345ec99d5922a8",
+    "result_sha256": "d579c5fc47f24884e47d7790ca8ca5decd5a4cd820cd7c208d267ea384b1dda2",
+    "native_sha256": "4ca54b79a292bfaf8248ec545d4cae0d410123d24db854c407837edb3aaa29cf"
+  },
+  "producer_result_sha256": "14f36a3f96b4d81c0879b3b17c2e0e2919f43b12e0f224f3587e2d00fea7ed2e",
+  "producer_native_sha256": "c0c49a1ff27cddad02006ca8c0e8e98319317e54e7b39d4a7338fabbf820002c",
+  "limitations": [
+    "Exposed ROAD is development evidence, not fresh confirmation.",
+    "Bounds constrain empirical availability of ALL retained parent inputs with fixed unknown/marginal policy, not all possible feature selections or physical defenses.",
+    "Bit support does not establish predictive competence. No new model or attack predictions were computed.",
+    "Sealed fitting counters inherit the previous independent full raw census; this audit does not reread original fitting raw or FIT_ROWS."
+  ]
+}

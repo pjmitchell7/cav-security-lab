@@ -1,7 +1,7 @@
 {
   "schema": "frozen-mixture-development-checkpoint-v1",
   "date": "2026-11-05",
-  "status": "Calibrated; complete clean gate pending. No measured detection improvement or target attainment.",
+  "status": "Rejected fixed mixture candidate: full clean gate failed after independent saved arithmetic and raw geometry audit. No attack scoring at this failed point; overall target unmet.",
   "model_sha256": "8a0c73a62792d68c2ce14c6fd2012ada0056f1d3ecc727ad41fb0608e8259fb2",
   "method": "One fixed joint-byte versus projected-bit likelihood-ratio mixture M, with native mean-NLL A and factorized F controls. No refit or test-selected cutoff.",
   "source_hashes": {
@@ -11,7 +11,9 @@
     "single_field_capture_014_v2.py": "f31559534b1e5b363bd2b0296ff0cb6f59d2b3942cf98e2bcdfbde804b1f9f62",
     "single_field_calibration_stage_014.py": "e098c99f5ded679e95739c557d3cda1a75e1263b3f4a3c1c517eb10f2d3b08ca",
     "single_field_calibration_014.py": "bbf97baf319feec7369be72a8ec315efbfe1c0cfb88ce9fc8c7994dd5613ac96",
-    "single_field_metrics_014.py": "64bc3ed2c69351d18742301a36f27c0c081b598baee785c2bf9699a00c6d59a7"
+    "single_field_metrics_014.py": "64bc3ed2c69351d18742301a36f27c0c081b598baee785c2bf9699a00c6d59a7",
+    "single_field_clean_stage_014.py": "75b09f351837c21a3f8f215b311cffd134e790ecb9df5385fe286da0b8b5cabd",
+    "fixture_single_field_clean_stage_014.py": "a3ec03862184ac183e0933bc6ddeda438a5260e84a9cddff8fcab0ce8374b026"
   },
   "backend_qualification": {
     "mechanical_parity_rows": 174602,
@@ -176,13 +178,1057 @@
   "limits": [
     "All unresolved finite fallbacks were included in calibration; warnings were retained.",
     "No test-selected score weights, cutoffs, data exclusions or changes to attack labels.",
-    "No attack metrics, real-time certification or industry deployment claim follows from calibration.",
-    "ROAD is repeatedly exposed development evidence."
+    "ROAD is repeatedly exposed development evidence.",
+    "F1 ceilings are upper bounds given clean false warnings, not measured attack F1. No deployment claim."
   ],
   "upstream_evidence_sha256": {
     "backend_acceptance": "fcf38e21dbd03dd44498e4f61128599c48a7c68c6369ba4cbc48da0028647c90",
     "calibration_acceptance": "16c8e6b4dc38983e607c83f5965729271ae70727ab877e646bb0ebbfd641b78c",
     "calibration_result": "aa0f5474cd390fcea80d7fb4e77582196b23744c9a6074dab4b60a96f68131de",
-    "saved_cut_check": "a972f7cc8e51df9d245a7f21fbd85d79d8360b9a3809e5684d02b428bf33e22c"
+    "saved_cut_check": "a972f7cc8e51df9d245a7f21fbd85d79d8360b9a3809e5684d02b428bf33e22c",
+    "clean_actual_acceptance": "5dbc1a683432646204f864d3ac7eddeea635fc4547e31e21c4e87675309409cc",
+    "clean_producer_native": "273efa7994048d3757120fd038d5608a7b01251b738c9f5683b3f02fc45a17b3",
+    "clean_saved_check": "a05cc72830e7ea352626e15cdc52241e23c1b0651e6e89fdebe95c09b57e0c52"
+  },
+  "complete_clean_gate": {
+    "raw_rows": 10718186,
+    "valid_windows": 334916,
+    "wall_seconds": 1272.2649999999994,
+    "process_cpu_seconds": 1233.859375,
+    "peak_working_set_bytes": 351154176,
+    "necessary_gate": {
+      "passed": false,
+      "captures": [
+        {
+          "capture": "ambient_dyno_drive_benign_anomaly",
+          "operational_false_alert_windows": {
+            "M": 19282,
+            "A": 19282,
+            "F": 19293
+          },
+          "candidate_not_worse_than_native": true
+        },
+        {
+          "capture": "ambient_highway_street_driving_diagnostics",
+          "operational_false_alert_windows": {
+            "M": 35147,
+            "A": 35147,
+            "F": 35147
+          },
+          "candidate_not_worse_than_native": true
+        },
+        {
+          "capture": "ambient_highway_street_driving_long",
+          "operational_false_alert_windows": {
+            "M": 275665,
+            "A": 275665,
+            "F": 275665
+          },
+          "candidate_not_worse_than_native": true
+        }
+      ],
+      "pooled_operational_false_alert_windows": {
+        "M": 330094,
+        "A": 330094,
+        "F": 330105
+      },
+      "necessary_optimistic_f1_ceilings": {
+        "original19": {
+          "positive_windows": 24490,
+          "clean_possible_false_positives": 330094,
+          "optimistic_f1": 0.12920960023636546,
+          "strictly_above_70": false
+        },
+        "full32": {
+          "positive_windows": 47537,
+          "clean_possible_false_positives": 330094,
+          "optimistic_f1": 0.22361513566401986,
+          "strictly_above_70": false
+        }
+      },
+      "qualification_only": true,
+      "actual_attack_performance_proven": false,
+      "goal_complete": false
+    },
+    "captures": [
+      {
+        "capture": "ambient_dyno_drive_benign_anomaly",
+        "valid_windows": 24104,
+        "valid_U_joint_patterns": [
+          4822,
+          0,
+          0,
+          0,
+          19282,
+          0,
+          0,
+          0
+        ],
+        "metrics": {
+          "schema": "can014-window-confusion-v3",
+          "windows": 24104,
+          "positive_windows": 0,
+          "negative_windows": 24104,
+          "arm_order": [
+            "M",
+            "A",
+            "F"
+          ],
+          "cuts": [
+            4.017063617706299,
+            6.136118412017822,
+            16.89419937133789
+          ],
+          "cuts_f32_hex": [
+            "c98b8040",
+            "155bc440",
+            "52278741"
+          ],
+          "unresolved_windows": 19282,
+          "reason_patterns": [
+            4822,
+            0,
+            0,
+            0,
+            19282,
+            0,
+            0,
+            0
+          ],
+          "joint_y_reason_C_R_count": [
+            [
+              0,
+              0,
+              0,
+              0,
+              4811
+            ],
+            [
+              0,
+              0,
+              4,
+              4,
+              11
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              19092
+            ],
+            [
+              0,
+              4,
+              1,
+              0,
+              29
+            ],
+            [
+              0,
+              4,
+              2,
+              0,
+              62
+            ],
+            [
+              0,
+              4,
+              2,
+              2,
+              2
+            ],
+            [
+              0,
+              4,
+              4,
+              0,
+              15
+            ],
+            [
+              0,
+              4,
+              4,
+              4,
+              81
+            ],
+            [
+              0,
+              4,
+              6,
+              4,
+              1
+            ]
+          ],
+          "arms": {
+            "M": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 19282,
+                  "tn": 4822,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.7999502157318288
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 29,
+                  "tn": 24075,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.0012031198141387322
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 19282,
+                  "tn": 4822,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.7999502157318288
+              }
+            },
+            "A": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 19282,
+                  "tn": 4822,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.7999502157318288
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 65,
+                  "tn": 24039,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.0026966478592764685
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 19282,
+                  "tn": 4822,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.7999502157318288
+              }
+            },
+            "F": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 19293,
+                  "tn": 4811,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.8004065715233986
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 108,
+                  "tn": 23996,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.004480584135413209
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 19293,
+                  "tn": 4811,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.8004065715233986
+              }
+            }
+          },
+          "primary_scope": "R-based lower performance bound; not an oracle deployment policy",
+          "source_membership_verified": false,
+          "calibration_permission": false,
+          "goal_complete": false
+        },
+        "valid_exposure": {
+          "episodes": 3,
+          "occupied_seconds": 430.31302988529205
+        },
+        "capture_span_seconds": 456.45596396923065,
+        "alert_intervals": {
+          "M": {
+            "nominal": {
+              "episodes": 9,
+              "occupied_seconds": 1.1616848707199097
+            },
+            "operational": {
+              "episodes": 2477,
+              "occupied_seconds": 392.99866783618927
+            }
+          },
+          "A": {
+            "nominal": {
+              "episodes": 31,
+              "occupied_seconds": 1.2895135879516602
+            },
+            "operational": {
+              "episodes": 2477,
+              "occupied_seconds": 392.99866783618927
+            }
+          },
+          "F": {
+            "nominal": {
+              "episodes": 23,
+              "occupied_seconds": 1.7750835418701172
+            },
+            "operational": {
+              "episodes": 2474,
+              "occupied_seconds": 393.0975909233093
+            }
+          }
+        },
+        "interval_convention": "Union of closed [timestamp[start],timestamp[start+63]] for ALL valid matching windows; merge touching/overlap; F64 durations summed online. Span differs from valid union. Not a legacy episode-equivalence claim."
+      },
+      {
+        "capture": "ambient_highway_street_driving_diagnostics",
+        "valid_windows": 35147,
+        "valid_U_joint_patterns": [
+          0,
+          0,
+          0,
+          0,
+          35147,
+          0,
+          0,
+          0
+        ],
+        "metrics": {
+          "schema": "can014-window-confusion-v3",
+          "windows": 35147,
+          "positive_windows": 0,
+          "negative_windows": 35147,
+          "arm_order": [
+            "M",
+            "A",
+            "F"
+          ],
+          "cuts": [
+            4.017063617706299,
+            6.136118412017822,
+            16.89419937133789
+          ],
+          "cuts_f32_hex": [
+            "c98b8040",
+            "155bc440",
+            "52278741"
+          ],
+          "unresolved_windows": 35147,
+          "reason_patterns": [
+            0,
+            0,
+            0,
+            0,
+            35147,
+            0,
+            0,
+            0
+          ],
+          "joint_y_reason_C_R_count": [
+            [
+              0,
+              4,
+              0,
+              0,
+              28627
+            ],
+            [
+              0,
+              4,
+              1,
+              0,
+              1884
+            ],
+            [
+              0,
+              4,
+              1,
+              1,
+              28
+            ],
+            [
+              0,
+              4,
+              2,
+              0,
+              408
+            ],
+            [
+              0,
+              4,
+              2,
+              2,
+              27
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              258
+            ],
+            [
+              0,
+              4,
+              3,
+              2,
+              2
+            ],
+            [
+              0,
+              4,
+              4,
+              0,
+              1857
+            ],
+            [
+              0,
+              4,
+              4,
+              4,
+              997
+            ],
+            [
+              0,
+              4,
+              5,
+              0,
+              595
+            ],
+            [
+              0,
+              4,
+              5,
+              4,
+              66
+            ],
+            [
+              0,
+              4,
+              6,
+              0,
+              143
+            ],
+            [
+              0,
+              4,
+              6,
+              2,
+              3
+            ],
+            [
+              0,
+              4,
+              6,
+              4,
+              32
+            ],
+            [
+              0,
+              4,
+              6,
+              6,
+              7
+            ],
+            [
+              0,
+              4,
+              7,
+              0,
+              176
+            ],
+            [
+              0,
+              4,
+              7,
+              4,
+              34
+            ],
+            [
+              0,
+              4,
+              7,
+              6,
+              3
+            ]
+          ],
+          "arms": {
+            "M": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 35147,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 3046,
+                  "tn": 32101,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.08666458019176601
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 35147,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              }
+            },
+            "A": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 35147,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 1093,
+                  "tn": 34054,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.031097959996585767
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 35147,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              }
+            },
+            "F": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 35147,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 3913,
+                  "tn": 31234,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.11133240390360485
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 35147,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              }
+            }
+          },
+          "primary_scope": "R-based lower performance bound; not an oracle deployment policy",
+          "source_membership_verified": false,
+          "calibration_permission": false,
+          "goal_complete": false
+        },
+        "valid_exposure": {
+          "episodes": 1,
+          "occupied_seconds": 469.9336940050125
+        },
+        "capture_span_seconds": 469.9417029619217,
+        "alert_intervals": {
+          "M": {
+            "nominal": {
+              "episodes": 327,
+              "occupied_seconds": 44.62662494182587
+            },
+            "operational": {
+              "episodes": 1,
+              "occupied_seconds": 469.9336940050125
+            }
+          },
+          "A": {
+            "nominal": {
+              "episodes": 351,
+              "occupied_seconds": 19.067769169807434
+            },
+            "operational": {
+              "episodes": 1,
+              "occupied_seconds": 469.9336940050125
+            }
+          },
+          "F": {
+            "nominal": {
+              "episodes": 688,
+              "occupied_seconds": 61.23292303085327
+            },
+            "operational": {
+              "episodes": 1,
+              "occupied_seconds": 469.9336940050125
+            }
+          }
+        },
+        "interval_convention": "Union of closed [timestamp[start],timestamp[start+63]] for ALL valid matching windows; merge touching/overlap; F64 durations summed online. Span differs from valid union. Not a legacy episode-equivalence claim."
+      },
+      {
+        "capture": "ambient_highway_street_driving_long",
+        "valid_windows": 275665,
+        "valid_U_joint_patterns": [
+          0,
+          0,
+          0,
+          0,
+          275665,
+          0,
+          0,
+          0
+        ],
+        "metrics": {
+          "schema": "can014-window-confusion-v3",
+          "windows": 275665,
+          "positive_windows": 0,
+          "negative_windows": 275665,
+          "arm_order": [
+            "M",
+            "A",
+            "F"
+          ],
+          "cuts": [
+            4.017063617706299,
+            6.136118412017822,
+            16.89419937133789
+          ],
+          "cuts_f32_hex": [
+            "c98b8040",
+            "155bc440",
+            "52278741"
+          ],
+          "unresolved_windows": 275665,
+          "reason_patterns": [
+            0,
+            0,
+            0,
+            0,
+            275665,
+            0,
+            0,
+            0
+          ],
+          "joint_y_reason_C_R_count": [
+            [
+              0,
+              4,
+              0,
+              0,
+              216698
+            ],
+            [
+              0,
+              4,
+              1,
+              0,
+              13385
+            ],
+            [
+              0,
+              4,
+              1,
+              1,
+              485
+            ],
+            [
+              0,
+              4,
+              2,
+              0,
+              11004
+            ],
+            [
+              0,
+              4,
+              2,
+              2,
+              73
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              1128
+            ],
+            [
+              0,
+              4,
+              3,
+              1,
+              4
+            ],
+            [
+              0,
+              4,
+              3,
+              2,
+              10
+            ],
+            [
+              0,
+              4,
+              4,
+              0,
+              16751
+            ],
+            [
+              0,
+              4,
+              4,
+              4,
+              7544
+            ],
+            [
+              0,
+              4,
+              5,
+              0,
+              2674
+            ],
+            [
+              0,
+              4,
+              5,
+              1,
+              20
+            ],
+            [
+              0,
+              4,
+              5,
+              4,
+              556
+            ],
+            [
+              0,
+              4,
+              5,
+              5,
+              2
+            ],
+            [
+              0,
+              4,
+              6,
+              0,
+              2783
+            ],
+            [
+              0,
+              4,
+              6,
+              2,
+              11
+            ],
+            [
+              0,
+              4,
+              6,
+              4,
+              457
+            ],
+            [
+              0,
+              4,
+              6,
+              6,
+              18
+            ],
+            [
+              0,
+              4,
+              7,
+              0,
+              1782
+            ],
+            [
+              0,
+              4,
+              7,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              7,
+              2,
+              14
+            ],
+            [
+              0,
+              4,
+              7,
+              4,
+              263
+            ],
+            [
+              0,
+              4,
+              7,
+              6,
+              2
+            ]
+          ],
+          "arms": {
+            "M": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 275665,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 20326,
+                  "tn": 255339,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.07373442402916583
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 275665,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              }
+            },
+            "A": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 275665,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 17550,
+                  "tn": 258115,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.06366423013440227
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 275665,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              }
+            },
+            "F": {
+              "primary_lower_bound": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 275665,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              },
+              "nominal": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 32878,
+                  "tn": 242787,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 0.1192679520432409
+              },
+              "operational": {
+                "counts": {
+                  "tp": 0,
+                  "fp": 275665,
+                  "tn": 0,
+                  "fn": 0
+                },
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "fpr": 1.0
+              }
+            }
+          },
+          "primary_scope": "R-based lower performance bound; not an oracle deployment policy",
+          "source_membership_verified": false,
+          "calibration_permission": false,
+          "goal_complete": false
+        },
+        "valid_exposure": {
+          "episodes": 9,
+          "occupied_seconds": 3727.510866165161
+        },
+        "capture_span_seconds": 3764.3175909519196,
+        "alert_intervals": {
+          "M": {
+            "nominal": {
+              "episodes": 3913,
+              "occupied_seconds": 323.7258083820343
+            },
+            "operational": {
+              "episodes": 9,
+              "occupied_seconds": 3727.510866165161
+            }
+          },
+          "A": {
+            "nominal": {
+              "episodes": 7267,
+              "occupied_seconds": 329.24773049354553
+            },
+            "operational": {
+              "episodes": 9,
+              "occupied_seconds": 3727.510866165161
+            }
+          },
+          "F": {
+            "nominal": {
+              "episodes": 4602,
+              "occupied_seconds": 507.63307642936707
+            },
+            "operational": {
+              "episodes": 9,
+              "occupied_seconds": 3727.510866165161
+            }
+          }
+        },
+        "interval_convention": "Union of closed [timestamp[start],timestamp[start+63]] for ALL valid matching windows; merge touching/overlap; F64 durations summed online. Span differs from valid union. Not a legacy episode-equivalence claim."
+      }
+    ],
+    "audit": {
+      "raw_time_label_rows_replayed": 10718186,
+      "saved_scores_f32_verified": 1004748,
+      "saved_statuses_verified": 334916,
+      "wall_seconds": 31.625,
+      "process_cpu_seconds": 31.296875,
+      "peak_working_set_bytes": 26152960,
+      "model_predictions_or_frame_U_replayed": false,
+      "scope": "Independent saved C/R/U arithmetic and source geometry, with exact episode counts and Fraction duration enclosures. R witnesses and model inference remain source-reviewed."
+    }
   }
 }

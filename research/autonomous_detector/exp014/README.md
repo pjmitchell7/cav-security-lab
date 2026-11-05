@@ -8,4 +8,4 @@ The backend returns shared unresolved reasons and three F32 frame scores. The st
 
 These are library modules, not an unrestricted launch command. Callers must authenticate whole-capture provenance, the frozen model and sources, and allocation completion. `FrozenByteAdapter` accepts an already-loaded original byte TreeBank and qualified NumPy; no model weights or raw recordings are duplicated here.
 
-[Measured qualification and calibration](../../evidence/frozen-mixture-20261105/summary.json) are implementation and calibration evidence, not improved detection accuracy. See the [checkpoint](../../../docs/DETECTOR_FROZEN_MIXTURE_2026_11_05.md) for the next gate and limitations.
+[Measured qualification and calibration](../../evidence/frozen-mixture-20261105/summary.json) are implementation and calibration evidence, not improved detection accuracy. The complete clean gate subsequently failed; this exact candidate is rejected without attack scoring or cutoff rescue. The clean integration and its invented-data fixture are included. See the [checkpoint](../../../docs/DETECTOR_FROZEN_MIXTURE_2026_11_05.md) for the next gate and limitations.

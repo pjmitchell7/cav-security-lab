@@ -1,0 +1,741 @@
+{
+  "schema": "parent-support-census-development-checkpoint-v1",
+  "date": "2026-11-05",
+  "status": "Full-count denominator availability cannot repair the fixed-tree coverage problem. No new model or attack evaluation.",
+  "model_sha256": "8a0c73a62792d68c2ce14c6fd2012ada0056f1d3ecc727ad41fb0608e8259fb2",
+  "FIT_ROWS_sha256": "82776ddf350b9950307188084d7c49eb20e756e93124af575c82c36c46cf9782",
+  "original_selected_rows": 1066579,
+  "original_global_selected_rows": 16384,
+  "full_training_rows": 11434857,
+  "training_capture_order": [
+    "ambient_dyno_drive_basic_long",
+    "ambient_dyno_drive_extended_long",
+    "ambient_dyno_drive_extended_short",
+    "ambient_dyno_drive_winter",
+    "ambient_dyno_exercise_all_bits",
+    "ambient_dyno_idle_radio_infotainment",
+    "ambient_dyno_reverse"
+  ],
+  "lookup_rows": 12714662,
+  "lookup_valid_windows": 397303,
+  "lookup": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "cohort": "calibration",
+      "raw_rows": 1063624,
+      "geometric_windows": 33237,
+      "valid_windows": 33237,
+      "frame_reason_patterns": [
+        [
+          1033871,
+          0,
+          0,
+          0,
+          29753,
+          0,
+          0,
+          0
+        ],
+        [
+          1038861,
+          0,
+          0,
+          0,
+          24763,
+          0,
+          0,
+          0
+        ],
+        [
+          1038861,
+          0,
+          0,
+          0,
+          24763,
+          0,
+          0,
+          0
+        ]
+      ],
+      "geometric_reason_patterns": [
+        [
+          6649,
+          0,
+          0,
+          0,
+          26588,
+          0,
+          0,
+          0
+        ],
+        [
+          7462,
+          0,
+          0,
+          0,
+          25775,
+          0,
+          0,
+          0
+        ],
+        [
+          7462,
+          0,
+          0,
+          0,
+          25775,
+          0,
+          0,
+          0
+        ]
+      ],
+      "valid_reason_patterns": [
+        [
+          6649,
+          0,
+          0,
+          0,
+          26588,
+          0,
+          0,
+          0
+        ],
+        [
+          7462,
+          0,
+          0,
+          0,
+          25775,
+          0,
+          0,
+          0
+        ],
+        [
+          7462,
+          0,
+          0,
+          0,
+          25775,
+          0,
+          0,
+          0
+        ]
+      ],
+      "joint_old_parent_complete_reason_count": [
+        [
+          0,
+          0,
+          0,
+          6649
+        ],
+        [
+          4,
+          0,
+          0,
+          813
+        ],
+        [
+          4,
+          4,
+          4,
+          25775
+        ]
+      ],
+      "residual_valid_U_windows": {
+        "old": 26588,
+        "parent_only": 25775,
+        "complete_support": 25775
+      },
+      "timestamp_f64_sha256": "7b5181e99f176dc0c815983d6f4667913d6761e195c08a4d09901c6e7ca6d6dd",
+      "valid_u1_sha256": "e0020614a422262d4603a458402d5da174f15fe5ac121ab7246dbfd3581669b2",
+      "old_U_reproduced": true,
+      "healthy_relabel": false
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "cohort": "calibration",
+      "raw_rows": 932852,
+      "geometric_windows": 29150,
+      "valid_windows": 29150,
+      "frame_reason_patterns": [
+        [
+          926032,
+          0,
+          0,
+          0,
+          6820,
+          0,
+          0,
+          0
+        ],
+        [
+          927766,
+          0,
+          0,
+          0,
+          5086,
+          0,
+          0,
+          0
+        ],
+        [
+          927766,
+          0,
+          0,
+          0,
+          5086,
+          0,
+          0,
+          0
+        ]
+      ],
+      "geometric_reason_patterns": [
+        [
+          20600,
+          0,
+          0,
+          0,
+          8550,
+          0,
+          0,
+          0
+        ],
+        [
+          21547,
+          0,
+          0,
+          0,
+          7603,
+          0,
+          0,
+          0
+        ],
+        [
+          21547,
+          0,
+          0,
+          0,
+          7603,
+          0,
+          0,
+          0
+        ]
+      ],
+      "valid_reason_patterns": [
+        [
+          20600,
+          0,
+          0,
+          0,
+          8550,
+          0,
+          0,
+          0
+        ],
+        [
+          21547,
+          0,
+          0,
+          0,
+          7603,
+          0,
+          0,
+          0
+        ],
+        [
+          21547,
+          0,
+          0,
+          0,
+          7603,
+          0,
+          0,
+          0
+        ]
+      ],
+      "joint_old_parent_complete_reason_count": [
+        [
+          0,
+          0,
+          0,
+          20600
+        ],
+        [
+          4,
+          0,
+          0,
+          947
+        ],
+        [
+          4,
+          4,
+          4,
+          7603
+        ]
+      ],
+      "residual_valid_U_windows": {
+        "old": 8550,
+        "parent_only": 7603,
+        "complete_support": 7603
+      },
+      "timestamp_f64_sha256": "baf782f439c5615217e799c6b607999b21b711fbddbb9f3e9e9cd9bcbb3c8560",
+      "valid_u1_sha256": "4117bafa3ce2f98e0fcff9831cfc29c122807e2994f8a243ffb645db004655e6",
+      "old_U_reproduced": true,
+      "healthy_relabel": false
+    },
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "cohort": "clean_test",
+      "raw_rows": 771519,
+      "geometric_windows": 24108,
+      "valid_windows": 24104,
+      "frame_reason_patterns": [
+        [
+          744573,
+          0,
+          0,
+          0,
+          26946,
+          0,
+          0,
+          0
+        ],
+        [
+          748251,
+          0,
+          0,
+          0,
+          23268,
+          0,
+          0,
+          0
+        ],
+        [
+          748251,
+          0,
+          0,
+          0,
+          23268,
+          0,
+          0,
+          0
+        ]
+      ],
+      "geometric_reason_patterns": [
+        [
+          4822,
+          0,
+          0,
+          0,
+          19286,
+          0,
+          0,
+          0
+        ],
+        [
+          5220,
+          0,
+          0,
+          0,
+          18888,
+          0,
+          0,
+          0
+        ],
+        [
+          5220,
+          0,
+          0,
+          0,
+          18888,
+          0,
+          0,
+          0
+        ]
+      ],
+      "valid_reason_patterns": [
+        [
+          4822,
+          0,
+          0,
+          0,
+          19282,
+          0,
+          0,
+          0
+        ],
+        [
+          5220,
+          0,
+          0,
+          0,
+          18884,
+          0,
+          0,
+          0
+        ],
+        [
+          5220,
+          0,
+          0,
+          0,
+          18884,
+          0,
+          0,
+          0
+        ]
+      ],
+      "joint_old_parent_complete_reason_count": [
+        [
+          0,
+          0,
+          0,
+          4822
+        ],
+        [
+          4,
+          0,
+          0,
+          398
+        ],
+        [
+          4,
+          4,
+          4,
+          18884
+        ]
+      ],
+      "residual_valid_U_windows": {
+        "old": 19282,
+        "parent_only": 18884,
+        "complete_support": 18884
+      },
+      "timestamp_f64_sha256": "0f2175039333a6d5cdde08dde70a680dc84ab413a56dcdd29ea139448404bf62",
+      "valid_u1_sha256": "37f6f50da2708305d569c1b81c7542d49b3b93d5c971c2dd7a18479c46d475be",
+      "old_U_reproduced": true,
+      "healthy_relabel": false
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "cohort": "clean_test",
+      "raw_rows": 1124751,
+      "geometric_windows": 35147,
+      "valid_windows": 35147,
+      "frame_reason_patterns": [
+        [
+          973807,
+          0,
+          0,
+          0,
+          150944,
+          0,
+          0,
+          0
+        ],
+        [
+          990530,
+          0,
+          0,
+          0,
+          134221,
+          0,
+          0,
+          0
+        ],
+        [
+          990530,
+          0,
+          0,
+          0,
+          134221,
+          0,
+          0,
+          0
+        ]
+      ],
+      "geometric_reason_patterns": [
+        [
+          0,
+          0,
+          0,
+          0,
+          35147,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35147,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35147,
+          0,
+          0,
+          0
+        ]
+      ],
+      "valid_reason_patterns": [
+        [
+          0,
+          0,
+          0,
+          0,
+          35147,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35147,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          35147,
+          0,
+          0,
+          0
+        ]
+      ],
+      "joint_old_parent_complete_reason_count": [
+        [
+          4,
+          4,
+          4,
+          35147
+        ]
+      ],
+      "residual_valid_U_windows": {
+        "old": 35147,
+        "parent_only": 35147,
+        "complete_support": 35147
+      },
+      "timestamp_f64_sha256": "415284db12820a855acc8e68d8229ffae81e24fa3c886d241fed770daa5ad5a1",
+      "valid_u1_sha256": "b7de1d02262a435a24f6fb2d511b75d3c3af5c51eeb072a520a34ed290987c31",
+      "old_U_reproduced": true,
+      "healthy_relabel": false
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "cohort": "clean_test",
+      "raw_rows": 8821916,
+      "geometric_windows": 275683,
+      "valid_windows": 275665,
+      "frame_reason_patterns": [
+        [
+          7698053,
+          0,
+          0,
+          0,
+          1123863,
+          0,
+          0,
+          0
+        ],
+        [
+          7830439,
+          0,
+          0,
+          0,
+          991477,
+          0,
+          0,
+          0
+        ],
+        [
+          7830439,
+          0,
+          0,
+          0,
+          991477,
+          0,
+          0,
+          0
+        ]
+      ],
+      "geometric_reason_patterns": [
+        [
+          0,
+          0,
+          0,
+          0,
+          275683,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          275683,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          275683,
+          0,
+          0,
+          0
+        ]
+      ],
+      "valid_reason_patterns": [
+        [
+          0,
+          0,
+          0,
+          0,
+          275665,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          275665,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          275665,
+          0,
+          0,
+          0
+        ]
+      ],
+      "joint_old_parent_complete_reason_count": [
+        [
+          4,
+          4,
+          4,
+          275665
+        ]
+      ],
+      "residual_valid_U_windows": {
+        "old": 275665,
+        "parent_only": 275665,
+        "complete_support": 275665
+      },
+      "timestamp_f64_sha256": "d3a5002eca7c65321f8dcd3e2fa4055f6a0b9e0f90a9bd06d3c172a7a011464a",
+      "valid_u1_sha256": "a3a3a2aef30c18d4a52bc8516ff0b409c22112de3a497d75355a7f0893afd462",
+      "old_U_reproduced": true,
+      "healthy_relabel": false
+    }
+  ],
+  "descriptive_floors": {
+    "descriptive_support_availability_only": true,
+    "bounds": {
+      "parent_only": {
+        "residual_clean_U_windows": 329696,
+        "cohorts": {
+          "original19": {
+            "P": 24490,
+            "C": 329696,
+            "optimistic_f1_ceiling": 0.12934540345836545,
+            "strictly_above_70": false
+          },
+          "full32": {
+            "P": 47537,
+            "C": 329696,
+            "optimistic_f1_ceiling": 0.22382465805023896,
+            "strictly_above_70": false
+          }
+        }
+      },
+      "complete_support": {
+        "residual_clean_U_windows": 329696,
+        "cohorts": {
+          "original19": {
+            "P": 24490,
+            "C": 329696,
+            "optimistic_f1_ceiling": 0.12934540345836545,
+            "strictly_above_70": false
+          },
+          "full32": {
+            "P": 47537,
+            "C": 329696,
+            "optimistic_f1_ceiling": 0.22382465805023896,
+            "strictly_above_70": false
+          }
+        }
+      }
+    },
+    "model_or_M_reuse_permission": false,
+    "actual_attack_performance_proven": false,
+    "goal_complete": false
+  },
+  "producer": {
+    "elapsed_wall_seconds": 404.14100000000326,
+    "process_cpu_seconds": 369.234375,
+    "peak_working_set_bytes": 73764864,
+    "timings": {
+      "whole_fit_count_wall": 150.31807519998983,
+      "five_benign_lookup_wall": 226.41565130000527
+    }
+  },
+  "source_hashes": {
+    "parent_support_census_015.py": "079ffd1ea31f3e3afd46bdf13d78c4db1fe12ae608cd52d0775c1bb6d7aafc8d",
+    "fixture_parent_support_census_015.py": "ede422fc79a692faa15e81821fd178c99ff804422806243de87a3824d7a28a5f",
+    "verify_calibration_saved_014.py": "87016255c975508ad47cee0ad0d96c4ef43a5b33469fdfd8d212d1045b719172"
+  },
+  "audit": {
+    "wall_seconds": 267.031,
+    "process_cpu_seconds": 266.125,
+    "peak_working_set_bytes": 51331072,
+    "full_training_rows_recounted": 11434857,
+    "benign_lookup_rows_replayed": 12714662,
+    "parent_cells_independently_checked": 1533952,
+    "active_marginal_cells_independently_checked": 5992,
+    "old_valid_U_checked": 397303,
+    "selected_fit_identity_reconstruction_independent": false,
+    "scope": "A separate stdlib scalar implementation checked every full-fitting tensor cell and every benign U/lattice join. Original selected/global identities were reconstructed by the source-reviewed producer, not independently rebuilt."
+  },
+  "evidence_sha256": {
+    "actual_acceptance": "1cae30ceff696fe6353a8db7aedaf7369fb752261d6f7d9eb0ddb3a550a1499b",
+    "producer_native": "2e0ef7076a8a9ee8b64230f47512f6389159842ca6f536ec66fd0314b230d322",
+    "independent_audit_result": "95850d6494a4c8777d9d4453b7e78fe587341ded852954ba69fd5badf2daffe1",
+    "independent_audit_native": "99a6fc2888f4a48866676d399298d30637d02436abfd93ae30bade89fe1723ca"
+  },
+  "limits": [
+    "Support availability is not predictive competence or a healthy classification.",
+    "Calibration and clean captures were lookup queries only; their values never updated fitting counts.",
+    "No probability, score, cutoff, label, model or frozen014 warning was changed.",
+    "F1 values are optimistic upper bounds from unresolved clean exposure, not measured attack F1.",
+    "The lower bound only rules out this fixed-tree full-count support rescue, not all possible estimators or representations.",
+    "ROAD remains repeatedly exposed development evidence. Simultaneous recall/F1 targets are unmet."
+  ]
+}

@@ -16,13 +16,15 @@ An important concern remains: 35,138 of the 62,387 calibration windows contain u
 
 The complete clean test has now finished and failed its frozen gate. All three captures and all 334,916 valid windows were retained. The table separates ordinary score alarms from conservative warnings about unresolved states. Suppressing those warnings would incorrectly turn unsupported traffic into healthy negatives.
 
-| Clean capture | Valid windows | M score alarms | M alarms or warnings | M warning episodes | Occupied valid exposure |
-|---|---:|---:|---:|---:|---:|
-|ambient_dyno_drive_benign_anomaly|24,104|29|19,282|2,477|91.33%|
-|ambient_highway_street_driving_diagnostics|35,147|3,046|35,147|1|100.00%|
-|ambient_highway_street_driving_long|275,665|20,326|275,665|9|100.00%|
+| Clean capture | Valid windows | M score alarms | A score alarms | M alarms or warnings | M warning episodes | Occupied valid exposure |
+|---|---:|---:|---:|---:|---:|---:|
+|ambient_dyno_drive_benign_anomaly|24,104|29|65|19,282|2,477|91.33%|
+|ambient_highway_street_driving_diagnostics|35,147|3,046|1,093|35,147|1|100.00%|
+|ambient_highway_street_driving_long|275,665|20,326|17,550|275,665|9|100.00%|
 
 M and the native A control both have 330,094 operational false-alert windows, so there is no pooled improvement. Every unresolved window carries the zero-active-parent cause. The two on-road captures remain in warning throughout their valid exposure. A small episode count can therefore mean continuous warning, not low alarm burden.
+
+The nominal score also regresses: M alarms in 23,401 clean windows versus 18,708 for A. Even an invalid view that ignored every unresolved warning would cap original19 F1 at 67.67% for M, assuming perfect recall. Coverage alone therefore cannot be presumed to explain or repair the failed scoring objective.
 
 With those clean false positives alone, even perfect attack recall and no other false positives would cap positive-class F1 at 12.92% for original19 and 22.36% for full32. These are necessary upper bounds, not measured attack F1. There is no reason to spend another attack evaluation on this fixed point. The exact candidate is closed without a cutoff or weight rescue.
 

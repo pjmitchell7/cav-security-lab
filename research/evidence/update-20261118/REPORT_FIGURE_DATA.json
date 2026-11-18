@@ -1,0 +1,506 @@
+{
+  "sources": {
+    "proposal": {
+      "path": "outputs/proposal-completion/RUN_METRICS.csv",
+      "sha256": "bbbddf8d672d3fba38bde251cb53074cc89feb0786a74fb6618a55aa7d69a635"
+    },
+    "019": {
+      "path": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/WITNESS_UPDATE_019.json",
+      "sha256": "a810dc1ce6181ee17c58de8d087e0054e43b23d344a755285018f35cb43a1709"
+    },
+    "020": {
+      "path": "outputs/detector-engineering/autonomous/piccolo-generalization-20261103/CONTEXT_020_INDEPENDENT_ACTUAL_CHILD_V2.json",
+      "sha256": "20f2ce93ca2a25dbb1b36ac2e283161d301c9178676f4252af3bcb2a68b1d208"
+    },
+    "022_attack": {
+      "path": "outputs/detector-engineering/autonomous/CONTEXT_022_ATTACK_ORDER_BOUND.json",
+      "sha256": "09e46d819b2563cb529d1ed63b19ab04868a14a8792930a3547b0c745b946c46"
+    },
+    "022_clean": {
+      "path": "outputs/detector-engineering/autonomous/CONTEXT_022_CLEAN_CHILD.json",
+      "sha256": "f81ed3a73faf1d8cba09e3b33ba2e23c8494b01b2b441bd3fccdf1284d1ea516"
+    },
+    "022_native": {
+      "path": "outputs/detector-engineering/autonomous/CONTEXT_022_CLEAN_NATIVE.json",
+      "sha256": "f6ba3879023f74e19a32133924b789f689bb1bf17f2e021e48a6824e351c0376"
+    }
+  },
+  "figure_1": {
+    "source_ids": [
+      "proposal"
+    ],
+    "unit": "window",
+    "rates": "fractions",
+    "run_rows": [
+      {
+        "dataset": "Car Hacking",
+        "configuration": "dense",
+        "seed": 42,
+        "threshold": 0.9944676160812378,
+        "recall": 0.3936799767299572,
+        "clean_window_fpr": 0.004369639100178022
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "dense",
+        "seed": 43,
+        "threshold": 0.9920451045036316,
+        "recall": 0.3908464478079018,
+        "clean_window_fpr": 0.0038841236446026865
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "dense",
+        "seed": 44,
+        "threshold": 0.9926536679267883,
+        "recall": 0.3998284837360455,
+        "clean_window_fpr": 0.004045962129794465
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "sequence",
+        "seed": 42,
+        "threshold": 1.0515953302383423,
+        "recall": 0.3171345750709636,
+        "clean_window_fpr": 0.005178831526136915
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "sequence",
+        "seed": 43,
+        "threshold": 1.0181982517242432,
+        "recall": 0.4203352089790269,
+        "clean_window_fpr": 0.006311700922479365
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "sequence",
+        "seed": 44,
+        "threshold": 1.0299237966537476,
+        "recall": 0.3614128526865866,
+        "clean_window_fpr": 0.005988023952095809
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "id",
+        "seed": 42,
+        "threshold": 1.5343564748764038,
+        "recall": 0.9479683848383634,
+        "clean_window_fpr": 0.007120893348438259
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "id",
+        "seed": 43,
+        "threshold": 1.5275390148162842,
+        "recall": 0.9635653316482613,
+        "clean_window_fpr": 0.00809192425958893
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "id",
+        "seed": 44,
+        "threshold": 1.5316486358642578,
+        "recall": 0.9209320053360616,
+        "clean_window_fpr": 0.01035766305227383
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "timing",
+        "seed": 42,
+        "threshold": 2.6910648345947266,
+        "recall": 0.2619534799747239,
+        "clean_window_fpr": 0.008415601229972487
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "timing",
+        "seed": 43,
+        "threshold": 2.738511800765991,
+        "recall": 0.2626656235268157,
+        "clean_window_fpr": 0.006473539407671145
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "timing",
+        "seed": 44,
+        "threshold": 2.729668617248535,
+        "recall": 0.2603085286713006,
+        "clean_window_fpr": 0.008739278200356044
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "combined",
+        "seed": 42,
+        "threshold": 3.2051665782928467,
+        "recall": 0.31406533666335673,
+        "clean_window_fpr": 0.006473539407671145
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "combined",
+        "seed": 43,
+        "threshold": 3.23417329788208,
+        "recall": 0.3097222640146842,
+        "clean_window_fpr": 0.005340670011328694
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "combined",
+        "seed": 44,
+        "threshold": 3.2307353019714355,
+        "recall": 0.3106851623386393,
+        "clean_window_fpr": 0.006797216378054701
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "dense",
+        "seed": 42,
+        "threshold": 0.938075065612793,
+        "recall": 0.03245892673075709,
+        "clean_window_fpr": 0.008446339322501478
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "dense",
+        "seed": 43,
+        "threshold": 0.9388920068740845,
+        "recall": 0.03067084586742958,
+        "clean_window_fpr": 0.00818360412971953
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "dense",
+        "seed": 44,
+        "threshold": 0.9369117021560669,
+        "recall": 0.030271157203862253,
+        "clean_window_fpr": 0.008192561011291642
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "sequence",
+        "seed": 42,
+        "threshold": 0.8484634757041931,
+        "recall": 0.04554347140122431,
+        "clean_window_fpr": 0.02356854104341699
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "sequence",
+        "seed": 43,
+        "threshold": 0.8470495343208313,
+        "recall": 0.046511138691966256,
+        "clean_window_fpr": 0.030002567639384005
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "sequence",
+        "seed": 44,
+        "threshold": 0.766692042350769,
+        "recall": 0.07600395481414478,
+        "clean_window_fpr": 0.021290507496909875
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "id",
+        "seed": 42,
+        "threshold": 1.595723032951355,
+        "recall": 0.2390979657950649,
+        "clean_window_fpr": 0.09110044246994967
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "id",
+        "seed": 43,
+        "threshold": 1.3724215030670166,
+        "recall": 0.3648736773460673,
+        "clean_window_fpr": 0.17196615493016618
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "id",
+        "seed": 44,
+        "threshold": 1.3889915943145752,
+        "recall": 0.33735826829627447,
+        "clean_window_fpr": 0.14885441484692688
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "timing",
+        "seed": 42,
+        "threshold": 0.9056295156478882,
+        "recall": 0.04001093884763447,
+        "clean_window_fpr": 0.03252542261552884
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "timing",
+        "seed": 43,
+        "threshold": 0.9526347517967224,
+        "recall": 0.031954056839935206,
+        "clean_window_fpr": 0.02533006108593232
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "timing",
+        "seed": 44,
+        "threshold": 0.9040548205375671,
+        "recall": 0.041294149820140104,
+        "clean_window_fpr": 0.029318859012712802
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "combined",
+        "seed": 42,
+        "threshold": 1.4954326152801514,
+        "recall": 0.33111050339735365,
+        "clean_window_fpr": 0.13255289038568333
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "combined",
+        "seed": 43,
+        "threshold": 1.4910187721252441,
+        "recall": 0.2857142857142857,
+        "clean_window_fpr": 0.13204234813607293
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "combined",
+        "seed": 44,
+        "threshold": 1.4952977895736694,
+        "recall": 0.26560363506321394,
+        "clean_window_fpr": 0.12034764643008557
+      }
+    ],
+    "mean_rows": [
+      {
+        "dataset": "Car Hacking",
+        "configuration": "dense",
+        "recall": 0.3947849694246348,
+        "clean_window_fpr": 0.004099908291525058
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "sequence",
+        "recall": 0.3662942122455257,
+        "clean_window_fpr": 0.0058261854669040295
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "id",
+        "recall": 0.9441552406075621,
+        "clean_window_fpr": 0.008523493553433674
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "timing",
+        "recall": 0.2616425440576134,
+        "clean_window_fpr": 0.007876139612666559
+      },
+      {
+        "dataset": "Car Hacking",
+        "configuration": "combined",
+        "recall": 0.3114909210055601,
+        "clean_window_fpr": 0.00620380859901818
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "dense",
+        "recall": 0.03113364326734964,
+        "clean_window_fpr": 0.008274168154504217
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "sequence",
+        "recall": 0.056019521635778446,
+        "clean_window_fpr": 0.024953872059903622
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "id",
+        "recall": 0.31377663714580223,
+        "clean_window_fpr": 0.13730700408234758
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "timing",
+        "recall": 0.03775304850256993,
+        "clean_window_fpr": 0.02905811423805799
+      },
+      {
+        "dataset": "ROAD",
+        "configuration": "combined",
+        "recall": 0.2941428080582844,
+        "clean_window_fpr": 0.12831429498394728
+      }
+    ],
+    "nominal_calibration_fpr": 0.01
+  },
+  "figure_2": {
+    "source_ids": [
+      "019"
+    ],
+    "unit": "matching focal target-field frame",
+    "rows": [
+      {
+        "population": "Original coolant target frames",
+        "opportunities": 43,
+        "categorical_crossings": 43,
+        "factorized_crossings": 0
+      },
+      {
+        "population": "Sustained subset",
+        "opportunities": 33,
+        "categorical_crossings": 33,
+        "factorized_crossings": 0
+      },
+      {
+        "population": "ambient_dyno_drive_benign_anomaly",
+        "opportunities": 2762,
+        "categorical_crossings": 0,
+        "categorical_unresolved": 0,
+        "factorized_crossings": 0,
+        "factorized_unresolved": 0
+      },
+      {
+        "population": "ambient_highway_street_driving_diagnostics",
+        "opportunities": 4699,
+        "categorical_crossings": 0,
+        "categorical_unresolved": 0,
+        "factorized_crossings": 0,
+        "factorized_unresolved": 0
+      },
+      {
+        "population": "ambient_highway_street_driving_long",
+        "opportunities": 36906,
+        "categorical_crossings": 0,
+        "categorical_unresolved": 0,
+        "factorized_crossings": 99,
+        "factorized_unresolved": 0
+      }
+    ],
+    "sustained_subset_of_original": true
+  },
+  "figure_3": {
+    "source_ids": [
+      "020",
+      "022_attack",
+      "022_clean",
+      "022_native"
+    ],
+    "unit": "matching reverse-light target-field frame",
+    "frozen_cut": -0.18859343086472496,
+    "retrospective_exclusive_cutoff_upper_bound": 2.396102423894364,
+    "attack_recall_requirements": {
+      "on_positive": {
+        "n": 8032,
+        "required_hits": 5623,
+        "rank_score": 2.424611610294188,
+        "rank_score_hex": "0x1.3659ac59db936p+1"
+      },
+      "on_sustained": {
+        "n": 7731,
+        "required_hits": 5412,
+        "rank_score": 2.396102423894364,
+        "rank_score_hex": "0x1.32b37bf63f0e4p+1"
+      },
+      "off_positive": {
+        "n": 5476,
+        "required_hits": 3834,
+        "rank_score": 5.641514196421358,
+        "rank_score_hex": "0x1.690e918f632a4p+2"
+      },
+      "off_sustained": {
+        "n": 5174,
+        "required_hits": 3622,
+        "rank_score": 5.646113194581131,
+        "rank_score_hex": "0x1.6959eb280f5cep+2"
+      }
+    },
+    "gate_clean_fraction": 0.01,
+    "rows": [
+      {
+        "capture": "ambient_dyno_drive_benign_anomaly",
+        "state": "ALL",
+        "opportunities": 27612,
+        "frozen_crossings": 115,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 4,
+        "allowed_one_percent": 276
+      },
+      {
+        "capture": "ambient_dyno_drive_benign_anomaly",
+        "state": "ON",
+        "opportunities": 9,
+        "frozen_crossings": 9,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 4,
+        "allowed_one_percent": 0
+      },
+      {
+        "capture": "ambient_dyno_drive_benign_anomaly",
+        "state": "OFF",
+        "opportunities": 27603,
+        "frozen_crossings": 106,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 0,
+        "allowed_one_percent": 276
+      },
+      {
+        "capture": "ambient_highway_street_driving_diagnostics",
+        "state": "ALL",
+        "opportunities": 46995,
+        "frozen_crossings": 1170,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 19,
+        "allowed_one_percent": 469
+      },
+      {
+        "capture": "ambient_highway_street_driving_diagnostics",
+        "state": "ON",
+        "opportunities": 3579,
+        "frozen_crossings": 774,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 19,
+        "allowed_one_percent": 35
+      },
+      {
+        "capture": "ambient_highway_street_driving_diagnostics",
+        "state": "OFF",
+        "opportunities": 43416,
+        "frozen_crossings": 396,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 0,
+        "allowed_one_percent": 434
+      },
+      {
+        "capture": "ambient_highway_street_driving_long",
+        "state": "ALL",
+        "opportunities": 368918,
+        "frozen_crossings": 3617,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 76,
+        "allowed_one_percent": 3689
+      },
+      {
+        "capture": "ambient_highway_street_driving_long",
+        "state": "ON",
+        "opportunities": 7245,
+        "frozen_crossings": 2657,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 76,
+        "allowed_one_percent": 72
+      },
+      {
+        "capture": "ambient_highway_street_driving_long",
+        "state": "OFF",
+        "opportunities": 361673,
+        "frozen_crossings": 960,
+        "frozen_unresolved": 0,
+        "minimum_alarms": 0,
+        "allowed_one_percent": 3616
+      }
+    ]
+  }
+}

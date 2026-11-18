@@ -1,0 +1,1915 @@
+{
+  "scientific_replay_complete": true,
+  "captures": [
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "raw_rows": 1063624,
+      "matching_query208": 44474,
+      "positive_query208": 0,
+      "pairs": null,
+      "counts": null,
+      "metrics": null
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "raw_rows": 932852,
+      "matching_query208": 38973,
+      "positive_query208": 0,
+      "pairs": null,
+      "counts": null,
+      "metrics": null
+    },
+    {
+      "capture": "reverse_light_off_attack_1",
+      "raw_rows": 67902,
+      "matching_query208": 3484,
+      "positive_query208": 672,
+      "pairs": {
+        "pairs": 672,
+        "counterfactual_rows": 2688,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 672,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 672,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 672,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 3484,
+            "cross": 676,
+            "noncross": 2808,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 1003,
+            "cross": 673,
+            "noncross": 330,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 2481,
+            "cross": 3,
+            "noncross": 2478,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 672,
+            "cross": 672,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 672,
+            "cross": 672,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 2812,
+            "cross": 4,
+            "noncross": 2808,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 331,
+            "cross": 1,
+            "noncross": 330,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 2481,
+            "cross": 3,
+            "noncross": 2478,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 571,
+            "cross": 571,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 571,
+            "cross": 571,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 672,
+        "fn": 0,
+        "observed_background_cross": 4,
+        "resolved_background_noncross": 2808,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": 1.0,
+        "conditional_precision": 0.9940828402366864,
+        "conservative_precision": 0.9940828402366864,
+        "conservative_f1": 0.9970326409495549,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "reverse_light_off_attack_2",
+      "raw_rows": 99628,
+      "matching_query208": 6438,
+      "positive_query208": 2370,
+      "pairs": {
+        "pairs": 2370,
+        "counterfactual_rows": 9480,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 2370,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 2370,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 2370,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 6438,
+            "cross": 2405,
+            "noncross": 4033,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 2739,
+            "cross": 2403,
+            "noncross": 336,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 3699,
+            "cross": 2,
+            "noncross": 3697,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 2370,
+            "cross": 2370,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 2370,
+            "cross": 2370,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 4068,
+            "cross": 35,
+            "noncross": 4033,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 369,
+            "cross": 33,
+            "noncross": 336,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 3699,
+            "cross": 2,
+            "noncross": 3697,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 2270,
+            "cross": 2270,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 2270,
+            "cross": 2270,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 2370,
+        "fn": 0,
+        "observed_background_cross": 35,
+        "resolved_background_noncross": 4033,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": 1.0,
+        "conditional_precision": 0.9854469854469855,
+        "conservative_precision": 0.9854469854469855,
+        "conservative_f1": 0.9926701570680628,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "reverse_light_off_attack_3",
+      "raw_rows": 140855,
+      "matching_query208": 8224,
+      "positive_query208": 2434,
+      "pairs": {
+        "pairs": 2434,
+        "counterfactual_rows": 9736,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 2434,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 2434,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 2434,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 8224,
+            "cross": 2486,
+            "noncross": 5738,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 3223,
+            "cross": 2481,
+            "noncross": 742,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 5001,
+            "cross": 5,
+            "noncross": 4996,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 2434,
+            "cross": 2434,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 2434,
+            "cross": 2434,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 5790,
+            "cross": 52,
+            "noncross": 5738,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 789,
+            "cross": 47,
+            "noncross": 742,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 5001,
+            "cross": 5,
+            "noncross": 4996,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 2333,
+            "cross": 2333,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 2333,
+            "cross": 2333,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 2434,
+        "fn": 0,
+        "observed_background_cross": 52,
+        "resolved_background_noncross": 5738,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": 1.0,
+        "conditional_precision": 0.9790828640386162,
+        "conservative_precision": 0.9790828640386162,
+        "conservative_f1": 0.989430894308943,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "reverse_light_on_attack_1",
+      "raw_rows": 133237,
+      "matching_query208": 7477,
+      "positive_query208": 1992,
+      "pairs": {
+        "pairs": 1992,
+        "counterfactual_rows": 7968,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 1991,
+            "NEGATIVE": 1,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 1989,
+            "NEGATIVE": 3,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 1990,
+            "NEGATIVE": 2,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 7477,
+            "cross": 4906,
+            "noncross": 2571,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 5473,
+            "cross": 2909,
+            "noncross": 2564,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 2004,
+            "cross": 1997,
+            "noncross": 7,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 1992,
+            "cross": 1992,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 1992,
+            "cross": 1992,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 5485,
+            "cross": 2914,
+            "noncross": 2571,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 5473,
+            "cross": 2909,
+            "noncross": 2564,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 12,
+            "cross": 5,
+            "noncross": 7,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 1892,
+            "cross": 1892,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 1892,
+            "cross": 1892,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 1992,
+        "fn": 0,
+        "observed_background_cross": 2914,
+        "resolved_background_noncross": 2571,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": 1.0,
+        "conditional_precision": 0.4060334284549531,
+        "conservative_precision": 0.4060334284549531,
+        "conservative_f1": 0.5775587126703392,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "reverse_light_on_attack_2",
+      "raw_rows": 175945,
+      "matching_query208": 10892,
+      "positive_query208": 3690,
+      "pairs": {
+        "pairs": 3690,
+        "counterfactual_rows": 14760,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 3615,
+            "NEGATIVE": 75,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 3623,
+            "NEGATIVE": 67,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 3614,
+            "NEGATIVE": 76,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 10892,
+            "cross": 5727,
+            "noncross": 5165,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 7190,
+            "cross": 2076,
+            "noncross": 5114,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 3702,
+            "cross": 3651,
+            "noncross": 51,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 3690,
+            "cross": 3644,
+            "noncross": 46,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 3690,
+            "cross": 3644,
+            "noncross": 46,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 7202,
+            "cross": 2083,
+            "noncross": 5119,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 7190,
+            "cross": 2076,
+            "noncross": 5114,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 12,
+            "cross": 7,
+            "noncross": 5,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 3589,
+            "cross": 3543,
+            "noncross": 46,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 3589,
+            "cross": 3543,
+            "noncross": 46,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 3644,
+        "fn": 46,
+        "observed_background_cross": 2083,
+        "resolved_background_noncross": 5119,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": 0.9875338753387534,
+        "conditional_precision": 0.6362842675048018,
+        "conservative_precision": 0.6362842675048018,
+        "conservative_f1": 0.7739195072740788,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "reverse_light_on_attack_3",
+      "raw_rows": 156052,
+      "matching_query208": 8778,
+      "positive_query208": 2350,
+      "pairs": {
+        "pairs": 2350,
+        "counterfactual_rows": 9400,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 2350,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 2350,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 2350,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 8778,
+            "cross": 3093,
+            "noncross": 5685,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 6414,
+            "cross": 732,
+            "noncross": 5682,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 2364,
+            "cross": 2361,
+            "noncross": 3,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 2350,
+            "cross": 2350,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 2350,
+            "cross": 2350,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 6428,
+            "cross": 743,
+            "noncross": 5685,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 6414,
+            "cross": 732,
+            "noncross": 5682,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 14,
+            "cross": 11,
+            "noncross": 3,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 2250,
+            "cross": 2250,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 2250,
+            "cross": 2250,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 2350,
+        "fn": 0,
+        "observed_background_cross": 743,
+        "resolved_background_noncross": 5685,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": 1.0,
+        "conditional_precision": 0.7597801487229228,
+        "conservative_precision": 0.7597801487229228,
+        "conservative_f1": 0.8634943964725336,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "raw_rows": 771519,
+      "matching_query208": 27612,
+      "positive_query208": 0,
+      "pairs": {
+        "pairs": 0,
+        "counterfactual_rows": 0,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 27612,
+            "cross": 115,
+            "noncross": 27497,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 27603,
+            "cross": 106,
+            "noncross": 27497,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 9,
+            "cross": 9,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 27612,
+            "cross": 115,
+            "noncross": 27497,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 27603,
+            "cross": 106,
+            "noncross": 27497,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 9,
+            "cross": 9,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 0,
+        "fn": 0,
+        "observed_background_cross": 115,
+        "resolved_background_noncross": 27497,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": null,
+        "conditional_precision": 0.0,
+        "conservative_precision": 0.0,
+        "conservative_f1": 0.0,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "raw_rows": 1124751,
+      "matching_query208": 46995,
+      "positive_query208": 0,
+      "pairs": {
+        "pairs": 0,
+        "counterfactual_rows": 0,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 46995,
+            "cross": 1170,
+            "noncross": 45825,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 43416,
+            "cross": 396,
+            "noncross": 43020,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 3579,
+            "cross": 774,
+            "noncross": 2805,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 46995,
+            "cross": 1170,
+            "noncross": 45825,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 43416,
+            "cross": 396,
+            "noncross": 43020,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 3579,
+            "cross": 774,
+            "noncross": 2805,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 0,
+        "fn": 0,
+        "observed_background_cross": 1170,
+        "resolved_background_noncross": 45825,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": null,
+        "conditional_precision": 0.0,
+        "conservative_precision": 0.0,
+        "conservative_f1": 0.0,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "raw_rows": 8821916,
+      "matching_query208": 368918,
+      "positive_query208": 0,
+      "pairs": {
+        "pairs": 0,
+        "counterfactual_rows": 0,
+        "sign_counts": {
+          "actual_transmission_descriptive": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "legitimate_context": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          },
+          "injected_context": {
+            "POSITIVE": 0,
+            "NEGATIVE": 0,
+            "TIE": 0,
+            "UNRESOLVED": 0,
+            "NUMERICALLY_AMBIGUOUS": 0
+          }
+        },
+        "arithmetic": "(Lfull_injected-Lprior_injected) minus (Lfull_legitimate-Lprior_legitimate), each F64 e formed first",
+        "actual_replay_qualification": false
+      },
+      "counts": {
+        "all": {
+          "ALL": {
+            "n": 368918,
+            "cross": 3617,
+            "noncross": 365301,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 361673,
+            "cross": 960,
+            "noncross": 360713,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 7245,
+            "cross": 2657,
+            "noncross": 4588,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "positive": {
+          "ALL": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "background": {
+          "ALL": {
+            "n": 368918,
+            "cross": 3617,
+            "noncross": 365301,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 361673,
+            "cross": 960,
+            "noncross": 360713,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 7245,
+            "cross": 2657,
+            "noncross": 4588,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        },
+        "sustained": {
+          "ALL": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "OFF": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "ON": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          },
+          "UNKNOWN_STATE": {
+            "n": 0,
+            "cross": 0,
+            "noncross": 0,
+            "ties": 0,
+            "unresolved": 0
+          }
+        }
+      },
+      "metrics": {
+        "tp": 0,
+        "fn": 0,
+        "observed_background_cross": 3617,
+        "resolved_background_noncross": 365301,
+        "unresolved_background": 0,
+        "unresolved_positive": 0,
+        "recall_all_positive": null,
+        "conditional_precision": 0.0,
+        "conservative_precision": 0.0,
+        "conservative_f1": 0.0,
+        "AP": "UNASSESSED",
+        "scope": "Matching query208 only; no nonfocal healthy negatives"
+      }
+    }
+  ],
+  "result": {
+    "complete": true,
+    "captures": [
+      "reverse_light_off_attack_1",
+      "reverse_light_off_attack_2",
+      "reverse_light_off_attack_3",
+      "reverse_light_on_attack_1",
+      "reverse_light_on_attack_2",
+      "reverse_light_on_attack_3",
+      "ambient_dyno_drive_benign_anomaly",
+      "ambient_highway_street_driving_diagnostics",
+      "ambient_highway_street_driving_long"
+    ],
+    "cut": {
+      "schema": "context020-frozen-cut-v1",
+      "qualified": true,
+      "n": 83447,
+      "rank": 82612,
+      "cut": -0.18859343086472496,
+      "cut_hex": "-0x1.823d45ce6f796p-3",
+      "below": 82612,
+      "ties": 1,
+      "above": 834,
+      "sorted_f64_sha256": "ed3a4a825566205137253c3c18b09b984eec87a0d0ed18ea09d3fbd161f4effd",
+      "matching": 83447,
+      "unresolved": 0,
+      "captures": [
+        "ambient_dyno_drive_basic_short",
+        "ambient_dyno_drive_radio_infotainment"
+      ]
+    },
+    "gates": {
+      "clean": {
+        "ambient_dyno_drive_benign_anomaly": {
+          "ALL": "PASS",
+          "OFF": "PASS",
+          "ON": "FAIL"
+        },
+        "ambient_highway_street_driving_diagnostics": {
+          "ALL": "FAIL",
+          "OFF": "PASS",
+          "ON": "FAIL"
+        },
+        "ambient_highway_street_driving_long": {
+          "ALL": "PASS",
+          "OFF": "PASS",
+          "ON": "FAIL"
+        }
+      },
+      "recall": {
+        "reverse_light_off": {
+          "positive": "PASS",
+          "sustained": "PASS"
+        },
+        "reverse_light_on": {
+          "positive": "PASS",
+          "sustained": "PASS"
+        }
+      },
+      "component_necessary_gates_pass": false,
+      "whole_detector_qualified": false,
+      "global70_verified": false
+    },
+    "pairs": 13508,
+    "positive_query208": 13508,
+    "directions": {
+      "reverse_light_off": {
+        "counts": {
+          "all": {
+            "ALL": {
+              "n": 18146,
+              "cross": 5567,
+              "noncross": 12579,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 6965,
+              "cross": 5557,
+              "noncross": 1408,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 11181,
+              "cross": 10,
+              "noncross": 11171,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          },
+          "positive": {
+            "ALL": {
+              "n": 5476,
+              "cross": 5476,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 5476,
+              "cross": 5476,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          },
+          "background": {
+            "ALL": {
+              "n": 12670,
+              "cross": 91,
+              "noncross": 12579,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 1489,
+              "cross": 81,
+              "noncross": 1408,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 11181,
+              "cross": 10,
+              "noncross": 11171,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          },
+          "sustained": {
+            "ALL": {
+              "n": 5174,
+              "cross": 5174,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 5174,
+              "cross": 5174,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          }
+        },
+        "metrics": {
+          "tp": 5476,
+          "fn": 0,
+          "observed_background_cross": 91,
+          "resolved_background_noncross": 12579,
+          "unresolved_background": 0,
+          "unresolved_positive": 0,
+          "recall_all_positive": 1.0,
+          "conditional_precision": 0.9836536734327286,
+          "conservative_precision": 0.9836536734327286,
+          "conservative_f1": 0.9917594856470162,
+          "AP": "UNASSESSED",
+          "scope": "Matching query208 only; no nonfocal healthy negatives"
+        }
+      },
+      "reverse_light_on": {
+        "counts": {
+          "all": {
+            "ALL": {
+              "n": 27147,
+              "cross": 13726,
+              "noncross": 13421,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 19077,
+              "cross": 5717,
+              "noncross": 13360,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 8070,
+              "cross": 8009,
+              "noncross": 61,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          },
+          "positive": {
+            "ALL": {
+              "n": 8032,
+              "cross": 7986,
+              "noncross": 46,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 8032,
+              "cross": 7986,
+              "noncross": 46,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          },
+          "background": {
+            "ALL": {
+              "n": 19115,
+              "cross": 5740,
+              "noncross": 13375,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 19077,
+              "cross": 5717,
+              "noncross": 13360,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 38,
+              "cross": 23,
+              "noncross": 15,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          },
+          "sustained": {
+            "ALL": {
+              "n": 7731,
+              "cross": 7685,
+              "noncross": 46,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "OFF": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "ON": {
+              "n": 7731,
+              "cross": 7685,
+              "noncross": 46,
+              "ties": 0,
+              "unresolved": 0
+            },
+            "UNKNOWN_STATE": {
+              "n": 0,
+              "cross": 0,
+              "noncross": 0,
+              "ties": 0,
+              "unresolved": 0
+            }
+          }
+        },
+        "metrics": {
+          "tp": 7986,
+          "fn": 46,
+          "observed_background_cross": 5740,
+          "resolved_background_noncross": 13375,
+          "unresolved_background": 0,
+          "unresolved_positive": 0,
+          "recall_all_positive": 0.9942729083665338,
+          "conditional_precision": 0.5818155325659332,
+          "conservative_precision": 0.5818155325659332,
+          "conservative_f1": 0.7340748230535895,
+          "AP": "UNASSESSED",
+          "scope": "Matching query208 only; no nonfocal healthy negatives"
+        }
+      }
+    },
+    "whole_detector_qualified": false,
+    "global70_verified": false,
+    "execution_admission": false
+  },
+  "complete_json_and_pair_bytes_verified": true,
+  "raw11_original012_masks_and_positive_F64_verified": true,
+  "all_original_model_bank_and_legacy_prepost_verified": true,
+  "all_sources_and_controls_prepost_verified": true,
+  "whole_detector_qualified": false,
+  "global70_verified": false
+}

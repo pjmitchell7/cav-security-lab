@@ -1,0 +1,267 @@
+{
+  "prose": "Each labeled injected focal frame was compared with its nearest preceding same-ID frame only when that preceding frame had label zero, equal DLC, complete target geometry, and identical transmitted bits outside the target. Pair construction did not search farther back or reuse a previous comparator. It imposed no maximum pair-time separation. The target value alone was changed while preserving the predictor context. These are observed legitimate-source comparators, not independently measured physical counterfactual states. All 13,551 positive focal frames in the seven original attack captures obtained such a comparator; no unmatched rows were dropped from these observed populations.",
+  "total_positive": 13551,
+  "total_matched": 13551,
+  "total_unmatched": 0,
+  "equal_target_pairs": 0,
+  "per_capture": [
+    {
+      "capture": "max_engine_coolant_temp_attack",
+      "primary_positive": 43,
+      "linkage": {
+        "frames": 61923,
+        "primary_frames": 302,
+        "positive_primary": 43,
+        "nonprimary_positive": 0,
+        "matched": 43,
+        "unmatched": 0,
+        "equal_target_pairs": 0,
+        "reasons": {
+          "MATCHED": 43,
+          "NO_PREVIOUS_SAME_ID": 0,
+          "PREVIOUS_SAME_ID_POSITIVE": 0,
+          "CURRENT_TARGET_GEOMETRY_MISSING": 0,
+          "PREVIOUS_TARGET_GEOMETRY_MISSING": 0,
+          "DLC_MISMATCH": 0,
+          "PREVIOUS_ALREADY_CLAIMED": 0,
+          "OUTSIDE_TARGET_CHANGED": 0
+        },
+        "derived": false,
+        "partner_presence_assumed": false,
+        "unmatched_retained_in_denominators": true,
+        "physical_causality_verified": false,
+        "independent_sensor_truth_verified": false,
+        "scope": "Nearest observable legitimate-source comparator linkage; no healthy labels or detector claim"
+      },
+      "evidence": {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/018-focal-context-panel/attempt-1/max_engine_coolant_temp_attack.json",
+        "sha256": "0f7f98ae7dc224e373afc65589aa5c11097a59caa0730ce29050306f0e9de04f",
+        "bytes": 4623
+      }
+    },
+    {
+      "capture": "reverse_light_off_attack_1",
+      "primary_positive": 672,
+      "linkage": {
+        "frames": 67902,
+        "primary_frames": 3484,
+        "positive_primary": 672,
+        "nonprimary_positive": 0,
+        "matched": 672,
+        "unmatched": 0,
+        "equal_target_pairs": 0,
+        "reasons": {
+          "MATCHED": 672,
+          "NO_PREVIOUS_SAME_ID": 0,
+          "PREVIOUS_SAME_ID_POSITIVE": 0,
+          "CURRENT_TARGET_GEOMETRY_MISSING": 0,
+          "PREVIOUS_TARGET_GEOMETRY_MISSING": 0,
+          "DLC_MISMATCH": 0,
+          "PREVIOUS_ALREADY_CLAIMED": 0,
+          "OUTSIDE_TARGET_CHANGED": 0
+        },
+        "derived": false,
+        "partner_presence_assumed": false,
+        "unmatched_retained_in_denominators": true,
+        "physical_causality_verified": false,
+        "independent_sensor_truth_verified": false,
+        "scope": "Nearest observable legitimate-source comparator linkage; no healthy labels or detector claim"
+      },
+      "evidence": {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/018-focal-context-panel/attempt-1/reverse_light_off_attack_1.json",
+        "sha256": "8ea1627142247a559eb7d4746597a4fc513c095d7719314a6eb8c0fb9681d40a",
+        "bytes": 4649
+      }
+    },
+    {
+      "capture": "reverse_light_off_attack_2",
+      "primary_positive": 2370,
+      "linkage": {
+        "frames": 99628,
+        "primary_frames": 6438,
+        "positive_primary": 2370,
+        "nonprimary_positive": 0,
+        "matched": 2370,
+        "unmatched": 0,
+        "equal_target_pairs": 0,
+        "reasons": {
+          "MATCHED": 2370,
+          "NO_PREVIOUS_SAME_ID": 0,
+          "PREVIOUS_SAME_ID_POSITIVE": 0,
+          "CURRENT_TARGET_GEOMETRY_MISSING": 0,
+          "PREVIOUS_TARGET_GEOMETRY_MISSING": 0,
+          "DLC_MISMATCH": 0,
+          "PREVIOUS_ALREADY_CLAIMED": 0,
+          "OUTSIDE_TARGET_CHANGED": 0
+        },
+        "derived": false,
+        "partner_presence_assumed": false,
+        "unmatched_retained_in_denominators": true,
+        "physical_causality_verified": false,
+        "independent_sensor_truth_verified": false,
+        "scope": "Nearest observable legitimate-source comparator linkage; no healthy labels or detector claim"
+      },
+      "evidence": {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/018-focal-context-panel/attempt-1/reverse_light_off_attack_2.json",
+        "sha256": "dac00b573c91ea1bc4019f3ae022a6772e37a6a7f52a7aeb78d761d330cd9304",
+        "bytes": 4684
+      }
+    },
+    {
+      "capture": "reverse_light_off_attack_3",
+      "primary_positive": 2434,
+      "linkage": {
+        "frames": 140855,
+        "primary_frames": 8224,
+        "positive_primary": 2434,
+        "nonprimary_positive": 0,
+        "matched": 2434,
+        "unmatched": 0,
+        "equal_target_pairs": 0,
+        "reasons": {
+          "MATCHED": 2434,
+          "NO_PREVIOUS_SAME_ID": 0,
+          "PREVIOUS_SAME_ID_POSITIVE": 0,
+          "CURRENT_TARGET_GEOMETRY_MISSING": 0,
+          "PREVIOUS_TARGET_GEOMETRY_MISSING": 0,
+          "DLC_MISMATCH": 0,
+          "PREVIOUS_ALREADY_CLAIMED": 0,
+          "OUTSIDE_TARGET_CHANGED": 0
+        },
+        "derived": false,
+        "partner_presence_assumed": false,
+        "unmatched_retained_in_denominators": true,
+        "physical_causality_verified": false,
+        "independent_sensor_truth_verified": false,
+        "scope": "Nearest observable legitimate-source comparator linkage; no healthy labels or detector claim"
+      },
+      "evidence": {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/018-focal-context-panel/attempt-1/reverse_light_off_attack_3.json",
+        "sha256": "eb2db8363a9f720fa23b4a5fb3b6ba30391dd49b3ee47a8d7601bf06c497b8d0",
+        "bytes": 4672
+      }
+    },
+    {
+      "capture": "reverse_light_on_attack_1",
+      "primary_positive": 1992,
+      "linkage": {
+        "frames": 133237,
+        "primary_frames": 7477,
+        "positive_primary": 1992,
+        "nonprimary_positive": 0,
+        "matched": 1992,
+        "unmatched": 0,
+        "equal_target_pairs": 0,
+        "reasons": {
+          "MATCHED": 1992,
+          "NO_PREVIOUS_SAME_ID": 0,
+          "PREVIOUS_SAME_ID_POSITIVE": 0,
+          "CURRENT_TARGET_GEOMETRY_MISSING": 0,
+          "PREVIOUS_TARGET_GEOMETRY_MISSING": 0,
+          "DLC_MISMATCH": 0,
+          "PREVIOUS_ALREADY_CLAIMED": 0,
+          "OUTSIDE_TARGET_CHANGED": 0
+        },
+        "derived": false,
+        "partner_presence_assumed": false,
+        "unmatched_retained_in_denominators": true,
+        "physical_causality_verified": false,
+        "independent_sensor_truth_verified": false,
+        "scope": "Nearest observable legitimate-source comparator linkage; no healthy labels or detector claim"
+      },
+      "evidence": {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/018-focal-context-panel/attempt-1/reverse_light_on_attack_1.json",
+        "sha256": "6b4533faaf038e6a560adb1c76c4ea0dd915d11ceae068b4164034614fe5cbfd",
+        "bytes": 4693
+      }
+    },
+    {
+      "capture": "reverse_light_on_attack_2",
+      "primary_positive": 3690,
+      "linkage": {
+        "frames": 175945,
+        "primary_frames": 10892,
+        "positive_primary": 3690,
+        "nonprimary_positive": 0,
+        "matched": 3690,
+        "unmatched": 0,
+        "equal_target_pairs": 0,
+        "reasons": {
+          "MATCHED": 3690,
+          "NO_PREVIOUS_SAME_ID": 0,
+          "PREVIOUS_SAME_ID_POSITIVE": 0,
+          "CURRENT_TARGET_GEOMETRY_MISSING": 0,
+          "PREVIOUS_TARGET_GEOMETRY_MISSING": 0,
+          "DLC_MISMATCH": 0,
+          "PREVIOUS_ALREADY_CLAIMED": 0,
+          "OUTSIDE_TARGET_CHANGED": 0
+        },
+        "derived": false,
+        "partner_presence_assumed": false,
+        "unmatched_retained_in_denominators": true,
+        "physical_causality_verified": false,
+        "independent_sensor_truth_verified": false,
+        "scope": "Nearest observable legitimate-source comparator linkage; no healthy labels or detector claim"
+      },
+      "evidence": {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/018-focal-context-panel/attempt-1/reverse_light_on_attack_2.json",
+        "sha256": "824d01eb4dacc1c9b203530ed7c0e1f9d32a6018719d7acbd620ec66ed494832",
+        "bytes": 4700
+      }
+    },
+    {
+      "capture": "reverse_light_on_attack_3",
+      "primary_positive": 2350,
+      "linkage": {
+        "frames": 156052,
+        "primary_frames": 8778,
+        "positive_primary": 2350,
+        "nonprimary_positive": 0,
+        "matched": 2350,
+        "unmatched": 0,
+        "equal_target_pairs": 0,
+        "reasons": {
+          "MATCHED": 2350,
+          "NO_PREVIOUS_SAME_ID": 0,
+          "PREVIOUS_SAME_ID_POSITIVE": 0,
+          "CURRENT_TARGET_GEOMETRY_MISSING": 0,
+          "PREVIOUS_TARGET_GEOMETRY_MISSING": 0,
+          "DLC_MISMATCH": 0,
+          "PREVIOUS_ALREADY_CLAIMED": 0,
+          "OUTSIDE_TARGET_CHANGED": 0
+        },
+        "derived": false,
+        "partner_presence_assumed": false,
+        "unmatched_retained_in_denominators": true,
+        "physical_causality_verified": false,
+        "independent_sensor_truth_verified": false,
+        "scope": "Nearest observable legitimate-source comparator linkage; no healthy labels or detector claim"
+      },
+      "evidence": {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/018-focal-context-panel/attempt-1/reverse_light_on_attack_3.json",
+        "sha256": "7f7bf833728ae03ab138350dcb20f853ff4e85b9145672cd2b2e91841ff81400",
+        "bytes": 4683
+      }
+    }
+  ],
+  "labels_used": "Only after prediction for retrospective analysis",
+  "physical_causality_verified": false,
+  "independent_sensor_truth_verified": false,
+  "evidence": [
+    {
+      "path": "project/work/autonomous_detector/focal_pair_linkage_018_v2.py",
+      "sha256": "36cb77d7008acfbf6435abd030ee1393d6598212bf92a1ae6c3b0b293e4d2e71",
+      "bytes": 7480
+    },
+    {
+      "path": "project/outputs/detector-engineering/autonomous/piccolo-generalization-20261103/FOCAL_PANEL_018_CONTEXT_REPLAY_ACTUAL_V1.json",
+      "sha256": "34ff3f91d61d1efe89e6541b491b01f7ecd0101bb91527de6e9d0259848332cb",
+      "bytes": 19534
+    },
+    {
+      "path": "project/outputs/detector-engineering/autonomous/piccolo-generalization-20261103/WITNESS_UPDATE_018.json",
+      "sha256": "2abaf78f1136f232d6dc0e857be94cc32a545a8e4ce09534b0e89f47ee80c9f7",
+      "bytes": 3086
+    }
+  ]
+}

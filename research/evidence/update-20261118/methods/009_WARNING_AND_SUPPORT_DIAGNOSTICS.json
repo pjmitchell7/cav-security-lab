@@ -1,0 +1,51 @@
+{
+  "scope": "Saved diagnostics, not a new evaluation. Support recovery is not detection improvement.",
+  "operational_science_summary": {
+    "combined_original19": {
+      "windows": 387893,
+      "positive_windows": 24490,
+      "negative_windows": 363403,
+      "tp": 21442,
+      "fp": 327227,
+      "tn": 36176,
+      "fn": 3048,
+      "precision": 0.06149672038523643,
+      "recall": 0.8755410371580237,
+      "f1": 0.11492152138900576,
+      "fpr": 0.9004521151448942
+    },
+    "combined_full32": {
+      "windows": 436949,
+      "positive_windows": 47537,
+      "negative_windows": 389412,
+      "tp": 41769,
+      "fp": 345920,
+      "tn": 43492,
+      "fn": 5768,
+      "precision": 0.10773841919683044,
+      "recall": 0.87866293623914,
+      "f1": 0.19194165789727635,
+      "fpr": 0.8883136626503549
+    },
+    "clean_score_only_fpr": 0.8351407517108768,
+    "clean_combined_fpr": 0.9142232679238973,
+    "clean_combined_occupied_fraction": 0.960878220078566,
+    "combined_equals_warning_only": true,
+    "original_reverse_physical19_positive_opportunities": 13508,
+    "original_reverse_physical19_target_crossings": 0,
+    "original_coolant_positive_opportunities": 43,
+    "original_coolant_target_crossings": 0
+  },
+  "clean_support_counts": {
+    "full_one_capture": 302483,
+    "total_capture_deficit_bit_opportunities": 1377119,
+    "full_qualified": 95321,
+    "full_zero_capture": 965333,
+    "full_two_or_more_captures_below32_rows": 13982,
+    "recoverable_bit_opportunity_fraction": 0.06921769287911939,
+    "still_insufficient_bit_opportunities": 1281798
+  },
+  "support_criterion": "At least 32 fitting rows across at least two fitting captures.",
+  "support_source": "project/outputs/detector-engineering/autonomous/piccolo-engineering/EXP009_FULLFIT_COUNT_INDEPENDENT_ACTUAL_ACCEPTANCE_V1.json",
+  "support_source_sha256": "4d35ff108e56a9d2e71adc4453740efb21f237947c05c48518bb1ccd3bbe3bac"
+}

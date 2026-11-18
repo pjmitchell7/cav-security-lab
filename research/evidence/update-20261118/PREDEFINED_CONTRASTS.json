@@ -1,0 +1,54 @@
+[
+  {
+    "dataset": "Car Hacking",
+    "family": "Fuzzy",
+    "contrast": "timing minus sequence",
+    "seed_deltas_pp": {
+      "42": 0.8488964346349825,
+      "43": 0.5929972195566124,
+      "44": 0.703722841465515
+    },
+    "mean_pp": 0.71520549855237,
+    "sample_sd_pp": 0.1283354613104352,
+    "same_sign_all_seeds": true
+  },
+  {
+    "dataset": "Car Hacking",
+    "family": "Fuzzy",
+    "contrast": "combined minus id",
+    "seed_deltas_pp": {
+      "42": 0.290347186338924,
+      "43": 0.27312320070864704,
+      "44": 0.290347186338924
+    },
+    "mean_pp": 0.28460585779549835,
+    "sample_sd_pp": 0.009944272740158636,
+    "same_sign_all_seeds": true
+  },
+  {
+    "dataset": "ROAD",
+    "family": "fuzzing",
+    "contrast": "timing minus sequence",
+    "seed_deltas_pp": {
+      "42": -18.426501035196686,
+      "43": -4.347826086956519,
+      "44": -11.594202898550721
+    },
+    "mean_pp": -11.456176673567976,
+    "sample_sd_pp": 7.040352299682066,
+    "same_sign_all_seeds": true
+  },
+  {
+    "dataset": "ROAD",
+    "family": "fuzzing",
+    "contrast": "combined minus id",
+    "seed_deltas_pp": {
+      "42": -12.836438923395455,
+      "43": -21.94616977225673,
+      "44": -23.60248447204969
+    },
+    "mean_pp": -19.46169772256729,
+    "sample_sd_pp": 5.797101449275357,
+    "same_sign_all_seeds": true
+  }
+]

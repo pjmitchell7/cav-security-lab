@@ -2,6 +2,18 @@
 
 I study how message identity, timing, and temporal context affect benign-only CAN intrusion detection. The main comparison is a dense autoencoder and four configurations of one GRU autoencoder, with a common data split and a threshold frozen on benign calibration traffic.
 
+## Research update - November 18, 2026
+
+The [latest research update](docs/RESEARCH_PROGRESS_2026_11_18.md) includes completed field-level experiments through 022, the reviewed report, figures, and the experiment record. Start with the [11-page draft](research/reports/Paul_Mitchell_Draft.pdf), the [full report](research/reports/Paul_Mitchell_Full_Report.pdf), or the [separate experiment matrix](research/reports/Experiment_Matrix.pdf).
+
+The joint-byte coolant component detected all 43 target frames in one original attack capture, with zero crossings among 44,367 matching clean observations. The later reverse-light score had high target recall but failed every clean ON stratum's 1% criterion. Experiment 022 established that any single cutoff meeting the four recall requirements would flag at least 76 of 7,245 long-drive ON observations, above the allowance of 72. Whole-detector recall and F1 targets remain unmet.
+
+The [evidence checkpoint](research/evidence/update-20261118/README.md) includes per-run and per-family metrics, clean burden and event records, focal calibration and replay summaries, and source hashes. The [field-diagnostic modules](research/autonomous_detector/field_diagnostics/README.md) expose the score and input definitions with a small executable fixture.
+
+![Reverse-light clean-state burden and cutoff bound](research/reports/figures/fig03_reverse_light_cutoff_bound.png)
+
+The dated entries below preserve earlier decisions and work in progress at those checkpoints.
+
 ## Research update - November 4, 2026
 
 The [current result index](docs/RESEARCH_PROGRESS_2026_11_04.md) connects the proposal findings, later negative detector experiments and the completed field-specific scoring test. It includes [330 per-seed metric rows](research/evidence/update-20261104/proposal-per-seed-metrics.csv) and a [numeric summary with source hashes](research/evidence/update-20261104/progress-summary.json). The field-specific test is complete: reverse-light targets crossed at 100% here, coolant targets remained missed, and three of six clean-component checks failed. The candidate was rejected. These are focal diagnostic results, not whole-detector recall/F1 or a successful improved detector.

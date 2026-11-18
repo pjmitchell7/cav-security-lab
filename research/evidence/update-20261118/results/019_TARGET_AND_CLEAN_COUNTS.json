@@ -1,0 +1,179 @@
+{
+  "original_coolant": {
+    "positive": 43,
+    "categorical_hits": 43,
+    "factorized_hits": 0,
+    "sustained_positive": 33,
+    "categorical_sustained_hits": 33,
+    "factorized_sustained_hits": 0,
+    "categorical_correct_pair_preferences": 43,
+    "factorized_correct_pair_preferences": 0
+  },
+  "clean_captures": [
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "matching_opportunities": 2762,
+      "categorical_counts": [
+        2762,
+        0,
+        2762,
+        0
+      ],
+      "factorized_counts": [
+        2762,
+        0,
+        2762,
+        0
+      ],
+      "burden": {
+        "cross": [
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          },
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          }
+        ],
+        "cross_or_unresolved": [
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          },
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          }
+        ]
+      },
+      "raw_source_rows": 771519
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "matching_opportunities": 4699,
+      "categorical_counts": [
+        4699,
+        0,
+        4699,
+        0
+      ],
+      "factorized_counts": [
+        4699,
+        0,
+        4699,
+        0
+      ],
+      "burden": {
+        "cross": [
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          },
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          }
+        ],
+        "cross_or_unresolved": [
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          },
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          }
+        ]
+      },
+      "raw_source_rows": 1124751
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "matching_opportunities": 36906,
+      "categorical_counts": [
+        36906,
+        0,
+        36906,
+        0
+      ],
+      "factorized_counts": [
+        36906,
+        99,
+        36807,
+        0
+      ],
+      "burden": {
+        "cross": [
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          },
+          {
+            "windows": 198,
+            "episodes": 3,
+            "occupied_seconds": 4.480414390563965,
+            "window_fraction": 0.000718263109208641,
+            "episodes_per_hour": 2.8973758595936623,
+            "occupied_fraction": 0.0012019856014996372
+          }
+        ],
+        "cross_or_unresolved": [
+          {
+            "windows": 0,
+            "episodes": 0,
+            "occupied_seconds": 0.0,
+            "window_fraction": 0.0,
+            "episodes_per_hour": 0.0,
+            "occupied_fraction": 0.0
+          },
+          {
+            "windows": 198,
+            "episodes": 3,
+            "occupied_seconds": 4.480414390563965,
+            "window_fraction": 0.000718263109208641,
+            "episodes_per_hour": 2.8973758595936623,
+            "occupied_fraction": 0.0012019856014996372
+          }
+        ]
+      },
+      "raw_source_rows": 8821916
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "categorical": {
+    "n": 8346,
+    "rank": 8262,
+    "cut": 7.487746833189475,
+    "cut_hex": "0x1.df373e7e51affp+2",
+    "qualified": true,
+    "minimum": 1.5593899248049663,
+    "maximum": 7.487746833189475,
+    "below": 8235,
+    "at": 111,
+    "above": 0
+  },
+  "factorized": {
+    "n": 8346,
+    "rank": 8262,
+    "cut": 6.537911736240715,
+    "cut_hex": "0x1.a26d2558d275fp+2",
+    "qualified": true,
+    "minimum": 4.65405466259163,
+    "maximum": 6.798154795265921,
+    "below": 8183,
+    "at": 113,
+    "above": 50
+  }
+}

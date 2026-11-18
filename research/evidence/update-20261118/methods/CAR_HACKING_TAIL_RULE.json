@@ -1,0 +1,60 @@
+{
+  "prose": "Each Car Hacking attack file resumes with a shared tail at timestamp 1478200727.419470 after a large gap following its last injected frame. The manifest retains data through the preceding timestamp, inclusive, and excludes later rows. This removes that documented capture-end artifact; it does not establish that every remaining timing feature is free of label-correlated artifacts.",
+  "shared_tail_start_timestamp": 1478200727.41947,
+  "per_capture": [
+    {
+      "id": "normal",
+      "path": "../data/raw/car_hacking/train_normal.csv",
+      "role": "benign",
+      "family": "normal",
+      "end_time_s": null
+    },
+    {
+      "id": "dos",
+      "path": "../data/raw/car_hacking/DoS_dataset.csv",
+      "role": "attack",
+      "family": "DoS",
+      "end_time_s": 1478200705.061203
+    },
+    {
+      "id": "fuzzy",
+      "path": "../data/raw/car_hacking/Fuzzy_dataset.csv",
+      "role": "attack",
+      "family": "Fuzzy",
+      "end_time_s": 1478198187.937162
+    },
+    {
+      "id": "gear",
+      "path": "../data/raw/car_hacking/gear_dataset.csv",
+      "role": "attack",
+      "family": "Gear",
+      "end_time_s": 1478195139.293625
+    },
+    {
+      "id": "rpm",
+      "path": "../data/raw/car_hacking/RPM_dataset.csv",
+      "role": "attack",
+      "family": "RPM",
+      "end_time_s": 1478192982.484684
+    }
+  ],
+  "cutoff_inclusive": true,
+  "evidence": [
+    {
+      "path": "lab/docs/CAPTURE_AUDIT.md",
+      "sha256": "f246aba130e9a3eaef9e2991504d1343c8694d1744d5b8a578093b72c83d43ee",
+      "bytes": 1478
+    },
+    {
+      "path": "lab/examples/car_hacking_manifest.json",
+      "sha256": "cf80472fbd19c86c1c21dca16ba787d55b606e50568f74df49c738f36956bb80",
+      "bytes": 814
+    },
+    {
+      "path": "lab/cavlab/can_data.py",
+      "sha256": "f8bd8ae6b733611b9559302d8267e5bc3533e2494b2a66f255f778c7dbcf193a",
+      "bytes": 31078
+    }
+  ],
+  "note": "Current parser source is identified by its logical path and hash in the evidence list; it is not included in this bundle. The recorded inclusive end-time cutoffs are supplied here. This packet does not independently compare current parser bytes with every historical benchmark source snapshot."
+}

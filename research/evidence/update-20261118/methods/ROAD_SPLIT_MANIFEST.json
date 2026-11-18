@@ -1,0 +1,383 @@
+{
+  "prose": "ROAD fitting used seven whole dynamometer captures. Two other dynamometer captures supplied calibration. Testing retained the three listed clean captures and all 29 frame-labelable attack captures, including 13 derived masquerades. Capture files are disjoint, but this does not establish independent vehicles, sessions, or acquisition lineages.",
+  "captures": [
+    {
+      "id": "ambient_dyno_drive_basic_long",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_basic_long.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_drive_basic_short",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_basic_short.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "cal",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_drive_benign_anomaly",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_benign_anomaly.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_drive_extended_long",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_extended_long.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_drive_extended_short",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_extended_short.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_drive_radio_infotainment",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_radio_infotainment.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "cal",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_drive_winter",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_drive_winter.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_exercise_all_bits",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_exercise_all_bits.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_idle_radio_infotainment",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_idle_radio_infotainment.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_dyno_reverse",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_dyno_reverse.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "train",
+      "on_dyno": true
+    },
+    {
+      "id": "ambient_highway_street_driving_diagnostics",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_highway_street_driving_diagnostics.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "test",
+      "on_dyno": false
+    },
+    {
+      "id": "ambient_highway_street_driving_long",
+      "path": "../data/raw/road/extracted/road/ambient/ambient_highway_street_driving_long.log",
+      "role": "benign",
+      "family": "normal",
+      "split": "test",
+      "on_dyno": false
+    },
+    {
+      "id": "correlated_signal_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_1.log",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "correlated_signal_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_1_masquerade.log",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "correlated_signal_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_2.log",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "correlated_signal_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_2_masquerade.log",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "correlated_signal_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_3.log",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "correlated_signal_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/correlated_signal_attack_3_masquerade.log",
+      "role": "attack",
+      "family": "correlated_signal",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "fuzzing_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/fuzzing_attack_1.log",
+      "role": "attack",
+      "family": "fuzzing",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "fuzzing_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/fuzzing_attack_2.log",
+      "role": "attack",
+      "family": "fuzzing",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "fuzzing_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/fuzzing_attack_3.log",
+      "role": "attack",
+      "family": "fuzzing",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_engine_coolant_temp_attack",
+      "path": "../data/raw/road/extracted/road/attacks/max_engine_coolant_temp_attack.log",
+      "role": "attack",
+      "family": "max_engine_coolant_temp",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_engine_coolant_temp_attack_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_engine_coolant_temp_attack_masquerade.log",
+      "role": "attack",
+      "family": "max_engine_coolant_temp",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_speedometer_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_1.log",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_speedometer_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_1_masquerade.log",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_speedometer_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_2.log",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_speedometer_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_2_masquerade.log",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_speedometer_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_3.log",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "max_speedometer_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/max_speedometer_attack_3_masquerade.log",
+      "role": "attack",
+      "family": "max_speedometer",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_off_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_1.log",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_off_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_1_masquerade.log",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_off_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_2.log",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_off_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_2_masquerade.log",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_off_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_3.log",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_off_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_off_attack_3_masquerade.log",
+      "role": "attack",
+      "family": "reverse_light_off",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_on_attack_1",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_1.log",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_on_attack_1_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_1_masquerade.log",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_on_attack_2",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_2.log",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_on_attack_2_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_2_masquerade.log",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_on_attack_3",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_3.log",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "on_dyno": true
+    },
+    {
+      "id": "reverse_light_on_attack_3_masquerade",
+      "path": "../data/raw/road/extracted/road/attacks/reverse_light_on_attack_3_masquerade.log",
+      "role": "attack",
+      "family": "reverse_light_on",
+      "split": "test",
+      "on_dyno": true
+    }
+  ],
+  "excluded_state_level_captures": [
+    {
+      "id": "accelerator_attack_drive_1",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_drive_1.log",
+      "family": "accelerator",
+      "elapsed_sec": 86.46291,
+      "on_dyno": true,
+      "description": "start from park; drive; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    },
+    {
+      "id": "accelerator_attack_drive_2",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_drive_2.log",
+      "family": "accelerator",
+      "elapsed_sec": 72.868275,
+      "on_dyno": true,
+      "description": "start from park; drive; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    },
+    {
+      "id": "accelerator_attack_reverse_1",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_reverse_1.log",
+      "family": "accelerator",
+      "elapsed_sec": 86.13449,
+      "on_dyno": true,
+      "description": "start from park; reverse; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    },
+    {
+      "id": "accelerator_attack_reverse_2",
+      "path": "../data/raw/road/extracted/road/attacks/accelerator_attack_reverse_2.log",
+      "family": "accelerator",
+      "elapsed_sec": 105.438372,
+      "on_dyno": true,
+      "description": "start from park; reverse; car accelerates until reaches a fixed speed regardless of whether driver presses gas pedal; coast; driver presses on brake and car decelerates; driver takes foot off brake and car accelerates; driver presses on brake and car decelerates to stop; park",
+      "reason": "The capture records post-injection vehicle behavior but has no injection interval, CAN ID, or payload pattern for frame-level labels."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "lab/examples/road_manifest.json",
+      "sha256": "ec60fa6aa7613a69151ef32dbd6c03f7a532d514c3e0815f92d5b7c528df50d2",
+      "bytes": 32784
+    },
+    {
+      "path": "lab/docs/ROAD_DATASET.md",
+      "sha256": "fb9c66708a2fe48c73fe5dbe3bb151c2fbc6a76144cf9c4822c5177b4222b53b",
+      "bytes": 9476
+    }
+  ]
+}

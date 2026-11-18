@@ -1,0 +1,209 @@
+{
+  "targets": {
+    "prose": "The focal reverse-light target is anonymized CAN ID 208 (0x0D0), transmitted payload bit 19. The coolant target is ID 1255 (0x4E7), payload byte index 5, comprising bits 40 through 47. Byte and bit indices are zero based, with the least-significant bit of each byte first. These selectors identify recorded transmitted fields; they do not independently establish physical vehicle state.",
+    "reverse_light": {
+      "id_hex": "0x0D0",
+      "id_decimal": 208,
+      "bit_lsb0": 19,
+      "bit_within_byte": 3,
+      "minimum_dlc": 3,
+      "byte_index": 2
+    },
+    "coolant": {
+      "bits_lsb0": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "id_hex": "0x4E7",
+      "byte_index": 5,
+      "minimum_dlc": 6,
+      "id_decimal": 1255
+    },
+    "evidence": [
+      {
+        "path": "project/work/autonomous_detector/focal_pair_linkage_018_v2.py",
+        "sha256": "36cb77d7008acfbf6435abd030ee1393d6598212bf92a1ae6c3b0b293e4d2e71",
+        "bytes": 7480
+      },
+      {
+        "path": "project/work/autonomous_detector/protected_absolute_007_v2.py",
+        "sha256": "422e0c72ef397ccddeb1e44756417c55828407b448f55f3329f1d578267dd336",
+        "bytes": 14745
+      }
+    ]
+  },
+  "fitting": {
+    "prose": "The focal experiments retained a deterministic fitting selection made earlier in the study: up to 256 evenly spaced occurrences of each known ID per benign fitting capture. Each focal target contributed 256 observations from each of seven captures, totaling 1,792 target rows. This equal-per-capture selected distribution differs from a frequency-weighted pool of all frames. Causal context was reconstructed by reading every intervening source frame in order, while losses were fitted only on selected target rows.",
+    "rule": "idx[np.linspace(0, len(idx)-1, min(256,len(idx)), dtype=int)] per ID per capture; concatenate and sort source indices",
+    "selected_all_id_rows": 174602,
+    "original_fitting_frames": 11434857,
+    "focal_rows": 1792,
+    "evidence": [
+      {
+        "path": "project/work/autonomous_detector/prepare_features.py",
+        "sha256": "ef15f0b658c0e786313fbf8679d4e29adc1533227ef530d9ba969c8ebe06abdd",
+        "bytes": 8743
+      },
+      {
+        "path": "project/work/autonomous_detector/prepare_raw_fit_005.py",
+        "sha256": "eac05992641777e88a095935cf13af7fd3f447474f56927c98f8ad1cd78353c3",
+        "bytes": 15028
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/019-matched-byte-output-prior/attempt-1/FIT_FROZEN.json",
+        "sha256": "73aae2ab6c0ba0c459813dc9e8d0b389f3aeac775ea19bdafed70ac6216dfcf8",
+        "bytes": 64444
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/005-raw-state-transitions/preparation-attempt-1/MANIFEST.json",
+        "sha256": "e0e57ecce8853531eba5c46b9d512bd852fc1fa1f16eea40a80792db2f048e69",
+        "bytes": 13575
+      }
+    ]
+  },
+  "logistic007": {
+    "prose": "The contextual score reused a frozen L2-regularized logistic predictor rather than the earlier GRU. It used 105 other-ID blocks, each containing 64 payload bits plus availability, normalized DLC, and transformed age, giving 7,035 coordinates. Only strictly preceding observations no older than one second supplied context. The target ID history and current frame were excluded. The reverse-light head used 1,792 selected fitting rows, comprising 1,461 OFF and 331 ON observations. Fitting used C=1 and the newton-cg solver, with an unpenalized intercept, tolerance 1e-6, and at most 300 iterations.",
+    "settings": {
+      "random_state": 42,
+      "class_weight": null,
+      "fit_intercept": true,
+      "max_iter": 300,
+      "tol": 1e-06,
+      "penalty": "l2",
+      "solver": "newton-cg",
+      "C": 1.0
+    },
+    "feature_geometry": {
+      "eligibility": "Strictly prior source frame, age <=1 second, DLC>0; current and own-ID history excluded",
+      "other_ids": 105,
+      "dlc_transform": "DLC/8",
+      "total_coordinates": 7035,
+      "no_external_context": "Output uses smoothed marginal logit; retained row is not silently removed",
+      "missing_or_stale": "Payload bits and metadata values masked to zero; availability indicates presence",
+      "payload_bits": 6720,
+      "age_transform": "log1p(age_seconds)/log(2)",
+      "metadata_coordinates": 315
+    },
+    "reverse_light_model_status": {
+      "bits": [
+        19
+      ],
+      "available": [
+        true
+      ],
+      "variable": [
+        true
+      ],
+      "counts": [
+        [
+          1461,
+          331
+        ]
+      ],
+      "prior": [
+        0.1848856664807585
+      ]
+    },
+    "normalized_objective": "Mean Bernoulli negative log likelihood + ||coefficient||^2/(2*n), intercept unpenalized; source acceptance requires maximum absolute gradient <=1e-6.",
+    "evidence": [
+      {
+        "path": "project/work/autonomous_detector/protected_absolute_007_v2.py",
+        "sha256": "422e0c72ef397ccddeb1e44756417c55828407b448f55f3329f1d578267dd336",
+        "bytes": 14745
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/020-context-prior-relative-qualification/attempt-3/FROZEN.json",
+        "sha256": "756178710fbe0be8d62015e73ccbc7dbea79268b5aad8141c4c4fc0e09a07a45",
+        "bytes": 193641
+      }
+    ]
+  },
+  "coolant019": {
+    "prose": "The joint model is a 256-value smoothed categorical histogram over the selected coolant bytes, with total Dirichlet strength one. The control is the product of the exact eight bit marginals of that same distribution. Each arm used its own strict higher-quantile 99th-percentile cutoff on the two complete benign calibration captures. The joint cutoff equals the score for a value observed once during selected fitting, so strict exceedance is equivalent here to flagging a byte absent from that selected sample. This is a scope-specific support result, not evidence for a generally superior complex architecture.",
+    "n": 1792,
+    "joint_p": "(n_y + 1/256)/(1792+1)",
+    "bit_p": "(n_bit1+1/2)/(1792+1)",
+    "score": "Negative natural logarithm of probability",
+    "calibration_points": {
+      "categorical": {
+        "n": 8346,
+        "rank": 8262,
+        "cut": 7.487746833189475,
+        "cut_hex": "0x1.df373e7e51affp+2",
+        "qualified": true,
+        "minimum": 1.5593899248049663,
+        "maximum": 7.487746833189475,
+        "below": 8235,
+        "at": 111,
+        "above": 0
+      },
+      "factorized": {
+        "n": 8346,
+        "rank": 8262,
+        "cut": 6.537911736240715,
+        "cut_hex": "0x1.a26d2558d275fp+2",
+        "qualified": true,
+        "minimum": 4.65405466259163,
+        "maximum": 6.798154795265921,
+        "below": 8183,
+        "at": 113,
+        "above": 50
+      }
+    },
+    "evidence": [
+      {
+        "path": "project/work/autonomous_detector/matched_byte_prior_019.py",
+        "sha256": "0bbe1f82495d971beae84519b3f0af271f976fddc7a9e1c861cbc2c13528ace1",
+        "bytes": 4508
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/019-matched-byte-output-prior/attempt-1/FIT_FROZEN.json",
+        "sha256": "73aae2ab6c0ba0c459813dc9e8d0b389f3aeac775ea19bdafed70ac6216dfcf8",
+        "bytes": 64444
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/019-matched-byte-output-prior/attempt-1/CAL_FROZEN.json",
+        "sha256": "ea0d5ce91087bde59fdfd1f8458e659791c00bbef03c48e7b6899955b0a65d73",
+        "bytes": 21449
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/experiments/019-matched-byte-output-prior/attempt-1/max_engine_coolant_temp_attack.json",
+        "sha256": "1734955036cdd13ae53d7a52ff47423b30dac40d85026a805c81f3559e1d6e0b",
+        "bytes": 12912
+      }
+    ]
+  },
+  "linkage018": {
+    "prose": "Each labeled injected focal frame was compared with its nearest preceding same-ID frame only when that preceding frame had label zero, equal DLC, complete target geometry, and identical transmitted bits outside the target. Pair construction did not search farther back or reuse a previous comparator. It imposed no maximum pair-time separation. The target value alone was changed while preserving the predictor context. These are observed legitimate-source comparators, not independently measured physical counterfactual states. All 13,551 positive focal frames in the seven original attack captures obtained such a comparator; no unmatched rows were dropped from these observed populations.",
+    "total_positive": 13551,
+    "total_matched": 13551,
+    "total_unmatched": 0,
+    "equal_target_pairs": 0,
+    "labels_used": "Only after prediction for retrospective analysis",
+    "physical_causality_verified": false,
+    "independent_sensor_truth_verified": false,
+    "evidence": [
+      {
+        "path": "project/work/autonomous_detector/focal_pair_linkage_018_v2.py",
+        "sha256": "36cb77d7008acfbf6435abd030ee1393d6598212bf92a1ae6c3b0b293e4d2e71",
+        "bytes": 7480
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/piccolo-generalization-20261103/FOCAL_PANEL_018_CONTEXT_REPLAY_ACTUAL_V1.json",
+        "sha256": "34ff3f91d61d1efe89e6541b491b01f7ecd0101bb91527de6e9d0259848332cb",
+        "bytes": 19534
+      },
+      {
+        "path": "project/outputs/detector-engineering/autonomous/piccolo-generalization-20261103/WITNESS_UPDATE_018.json",
+        "sha256": "2abaf78f1136f232d6dc0e857be94cc32a545a8e4ce09534b0e89f47ee80c9f7",
+        "bytes": 3086
+      }
+    ]
+  }
+}

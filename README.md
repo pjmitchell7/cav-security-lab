@@ -1,6 +1,27 @@
 # CAN Bus Security Research
 
-I study how message identity, timing, and temporal context affect benign-only CAN intrusion detection. The main comparison is a dense autoencoder and four configurations of one GRU autoencoder, with a common data split and a threshold frozen on benign calibration traffic.
+I study how message identity, timing, and temporal context affect benign-only CAN intrusion detection. The main comparison is a dense autoencoder and four configurations of one GRU autoencoder, with fixed splits within each dataset and a threshold frozen on benign calibration traffic.
+
+## Final CSCI 710 research project
+
+I presented this project at William & Mary on November 23, 2026. I tested how message identity, timing, and temporal context affect a CAN detector trained on normal traffic, then traced missed and false alarms back to individual fields.
+
+- [Final paper (PDF)](research/reports/Paul_Mitchell_CSCI_710_Final_Paper.pdf) and [paper text](research/reports/Paul_Mitchell_CSCI_710_Final_Paper.md)
+- [Final presentation (24 slides)](research/reports/CAN_Intrusion_Detection_Research_Presentation.pdf)
+- [Full experiment matrix](research/reports/Experiment_Matrix.pdf) and [evidence index](research/evidence/update-20261118/README.md)
+- [Field-level scoring code and test fixture](research/autonomous_detector/field_diagnostics/README.md)
+
+| Held-out dataset | ID model attack-window recall | Clean-window false-positive rate |
+| --- | ---: | ---: |
+| Car Hacking | 94.42% | 0.85% |
+| ROAD | 31.38% | 13.73% |
+
+I fitted and calibrated the models separately on each dataset. The same ID configuration had the highest mean recall on both, but the false-alarm burden was much higher on ROAD. Adding timing to the sequence model raised fuzzing recall by 0.72 percentage points on Car Hacking and lowered it by 11.46 points on ROAD.
+
+In a focal ROAD recording, scoring the coolant byte jointly detected all 43 changed frames. A control with the same individual bit frequencies detected zero. The joint score also raised zero alarms across 44,367 matching clean frames. All 43 changed frames repeated one value in one recording. For the reverse-light score, meeting the four recall requirements with one cutoff would flag at least 76 legitimate ON frames on the long clean drive. The 1% allowance was 72. The project finished with the whole-detector recall and F1 targets unmet.
+
+<details>
+<summary>Research checkpoints through November 18, 2026</summary>
 
 ## Research update - November 18, 2026
 
@@ -38,7 +59,7 @@ No experiment 003 ROAD recall or F1 improvement has been established. Native sig
 
 Snapshot manifests in `research/evidence/source-update-20261025*.json` record exact published bytes. Receipt paths identify the original local execution workspace. Raw captures, model weights and numerical caches remain local. Unaccepted test-driver and window-metric implementations are excluded; their source contracts describe planned, gated work.
 
-## Current work
+## Research checkpoint - October 23, 2026
 
 **October 23, 2026 update:** the latest work tests change-based and cross-signal representations after a completed nine-model ROAD study found that more context increased family recall but substantially worsened false alarms and F1. See the [current research checkpoint](docs/RESEARCH_PROGRESS_2026_10_23.md), [comparison figure](docs/figures/completed-detector-comparison.png), and [research source snapshot](research/autonomous_detector/). Six follow-up models are trained; calibration is incomplete and no follow-up accuracy improvement has been established. Autonomous work is paused at the researcher's request.
 
@@ -90,6 +111,8 @@ The generic [inventory and partition checker](docs/CAN_NEXT_MILESTONE.md) remain
 .\.venv-road-gpu\Scripts\python.exe -B -m scripts.audit_can_capture_inventory --inventory examples/can_capture_inventory_template.json --out runs/reports/can-mirgu-inventory-07
 ```
 
+</details>
+
 ## Security engineering track
 
 The [CAN-MIRGU acceptance and reporting review](docs/CAN_MIRGU_ACCEPTANCE_REVIEW.md) is complete: 59 synthetic acceptance checks and 11 reporting-audit fixtures passed. A separate saved-output report corrects density coverage and constant-control details while preserving all original headline metrics. The earlier run remains exploratory because its fixture gate was not executed before scoring. Future evaluations now require that gate and retain calibration, coverage, trigger, source, and recovery evidence. No real-capture rescoring or training occurred in this review.
@@ -98,7 +121,7 @@ The [supervised passive replay](docs/CAN_SUPERVISED_REPLAY.md) is implemented an
 
 The [supervised timing adapter](docs/CAN_TIMING_SUPERVISED_REPLAY.md) is implemented and verified. All 136 focused checks passed; 24,576 exposed ROAD rows and 762 native windows matched the original timing arithmetic, and the installed replay returned all 762 scores without losses or restarts. The prefixes contained no labeled attacks, so this establishes engineering parity only. Eligible timing evidence is reported separately from whole-window support; existing runtime modules and historical evidence remain preserved.
 
-Alongside the fixed model comparison, I am building a passive recorded-frame monitor with separate model decisions, training-vocabulary coverage, and processing health. A malformed frame, incomplete window, unfamiliar ID, or unavailable scorer must remain visible in the evidence. Alerts do not issue vehicle commands.
+Alongside the fixed model comparison, I built a passive recorded-frame monitor with separate model decisions, training-vocabulary coverage, and processing health. A malformed frame, incomplete window, unfamiliar ID, or unavailable scorer must remain visible in the evidence. Alerts do not issue vehicle commands.
 
 - [Security engineering plan](docs/SECURITY_ENGINEERING.md): scope, threat assumptions, separate error and timing requirements, and evidence still needed.
 - [Passive replay](docs/CAN_REPLAY.md): package a completed model and replay recorded prefixes through the monitoring boundary.
@@ -131,7 +154,7 @@ py -3.12 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements-can.txt
 ```
 
-The local environment is already installed. Its current PyTorch build uses CPU; a GPU is optional for the dense model and useful for the larger GRU study. Each run records the actual software versions, device and thread count.
+A CPU build is sufficient for the dense model. A GPU can speed up the larger GRU study. Each run records the actual software versions, device and thread count.
 
 Prepare a dataset once, into a new directory:
 
@@ -139,7 +162,7 @@ Prepare a dataset once, into a new directory:
 & .\.venv\Scripts\python.exe -m cavlab.can_experiment prepare --manifest examples/car_hacking_manifest.json --out data/processed/car_hacking
 ```
 
-`data/processed/car_hacking` is already populated on my laptop. Preparation refuses a nonempty output. Keep source captures and generated data out of Git. See [Data format](docs/DATA_FORMAT.md), [Capture audit](docs/CAPTURE_AUDIT.md), and the [frozen comparison protocol](docs/CAN_PROTOCOL.md).
+Preparation refuses a nonempty output. Keep source captures and generated data out of Git. See [Data format](docs/DATA_FORMAT.md), [Capture audit](docs/CAPTURE_AUDIT.md), and the [frozen comparison protocol](docs/CAN_PROTOCOL.md).
 
 Prepare the external AutoHack C-CAN session and validate its inputs/loaders without training:
 
@@ -180,17 +203,11 @@ For failure analysis using existing scores:
 & .\.venv\Scripts\python.exe -m cavlab.can_diagnostics --run runs/dev/can10/car_hacking/dense/seed-42 --data data/processed/car_hacking --out runs/analysis/dense10-review
 ```
 
-## Desktop workspace
-
-The existing **CAVLAB Sim Control** shortcut opens the CAN research workspace. **CAN experiments** creates recipes and commands; **Evidence** reads saved results. Training begins when I run a generated command in PowerShell. The interface uses a separate Python 3.7 environment so the optional simulator controls can share the same window.
-
-[Workspace guide](docs/RESEARCH_WORKSPACE.md) · [CARLA companion guide](docs/CARLA_GUIDE.md) · [Collision measurements](docs/COLLISION_RESEARCH.md)
-
 ## Interpreting the evidence
 
 The existing benign recording is short and supplies all three benign splits. Overlapping windows and repeated random seeds do not create independent drives. False-alert rates should be read with their observed exposure, and timing features may reflect differences between capture environments. The diagnostic findings motivate the predeclared comparisons; they are not a reason to select a threshold against held-out attacks.
 
-Raw data, weights and detailed run artifacts remain local under `data/` and `runs/`. Documentation retains the methods and measured findings needed to interpret them.
+The repository tracks the methods, selected evidence, and measured findings. The dataset links below provide the source recordings. Detailed run artifacts are in the project archive.
 
 ## References
 

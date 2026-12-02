@@ -86,4 +86,4 @@ The raw per-window score vectors are not retained; saved evidence includes per-c
 
 This analysis uses offline recorded public ROAD CAN from one previously inspected vehicle. It is not live hardware, CARLA, cross-vehicle validation, a real-time monitor benchmark, vehicle-safety validation, or fleet validation. No neural models were trained and no latency was measured.
 
-The [checksummed result packet](../runs/reports/road-per-id-timing-v2-20260929-final/report.md) contains capture- and family-level metrics, corrected event details, target-frame distributions, paired-capture comparisons, frozen calibration artifacts, input hashes, and output checksums. The [implementation plan](ROAD_TIMING_V2_PLAN.md) records the pre-analysis decisions and limits.
+The checksummed result packet (`runs/reports/road-per-id-timing-v2-20260929-final/report.md`) contains capture- and family-level metrics, corrected event details, target-frame distributions, paired-capture comparisons, frozen calibration artifacts, input hashes, and output checksums. The [implementation plan](ROAD_TIMING_V2_PLAN.md) records the pre-analysis decisions and limits.

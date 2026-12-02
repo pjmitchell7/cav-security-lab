@@ -6,11 +6,11 @@ Verification date: 2026-09-30. Scope: synthetic implementation checks and an aud
 
 The completed run at `runs/can/can-mirgu-timing-v1-20260930-fixed1` is preserved byte for byte. Its required synthetic acceptance gate was not run before scoring. Checks performed afterward cannot repair that historical protocol omission. Its detached launcher also did not retain an integer operating-system exit code.
 
-The source HEAD was `6431985eb43f03727ae0ca7bfe8df2c85b8c4693`, with substantial pre-existing uncommitted work. Before changing the evaluator, its original implementation/config/protocol bytes were matched to the completed run and copied to [the frozen source record](../runs/reports/can-mirgu-frozen-evaluator-v1-20260930/snapshot.json). This is a source record, not a standalone execution environment. The frozen protocol and JSON contract remain unchanged. No commit or push was made in this pass.
+The source HEAD was `6431985eb43f03727ae0ca7bfe8df2c85b8c4693`, with substantial pre-existing uncommitted work. Before changing the evaluator, its original implementation/config/protocol bytes were matched to the completed run and copied to the frozen source record (`runs/reports/can-mirgu-frozen-evaluator-v1-20260930/snapshot.json`). This is a source record, not a standalone execution environment. The frozen protocol and JSON contract remain unchanged. No commit or push was made in this pass.
 
 ## Saved-output corrections
 
-The [separate correction report](../runs/reports/can-mirgu-reporting-correction-20260930/summary.md) verifies all 105 original checksum entries twice, including prepared caches as opaque files. It opens the 45 saved evaluation score archives and hash-pinned annotation metadata, without reading raw CAN captures or loading prepared frame arrays. The correction report has its own checksums and audit-code hashes.
+The separate correction report (`runs/reports/can-mirgu-reporting-correction-20260930/summary.md`) verifies all 105 original checksum entries twice, including prepared caches as opaque files. It opens the 45 saved evaluation score archives and hash-pinned annotation metadata, without reading raw CAN captures or loading prepared frame arrays. The correction report has its own checksums and audit-code hashes.
 
 | Check | Supported result |
 | --- | --- |
@@ -43,7 +43,7 @@ Run only the synthetic gate and save a fresh receipt:
 .\.venv-road-gpu\Scripts\python.exe -B -m scripts.check_can_mirgu_acceptance --out runs\reports\can-mirgu-acceptance-20260930\acceptance.json
 ```
 
-The [receipt](../runs/reports/can-mirgu-acceptance-20260930/acceptance.json) records the exact test count, case names, versions, outcome, and source hashes. The saved-output audit has a separate synthetic fixture module, `tests/test_can_mirgu_reporting_audit.py`.
+The receipt (`runs/reports/can-mirgu-acceptance-20260930/acceptance.json`) records the exact test count, case names, versions, outcome, and source hashes. The saved-output audit has a separate synthetic fixture module, `tests/test_can_mirgu_reporting_audit.py`.
 
 All 59 acceptance checks passed with no skips or errors on Python 3.12.6 / NumPy 2.5.3. The reporting-audit module's 11 fixtures also passed, for 70 focused checks across the two scopes. Four acceptance cases exercise complete invented runs, including saturated calibration, interrupted recovery, and cutoff metadata tampering. Temporary captures are invented fixtures; the external source contract, annotation boundary, Git metadata, and nested acceptance call are mocked in those integration cases.
 

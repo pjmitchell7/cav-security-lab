@@ -1,8 +1,10 @@
 # CAN detection research update, November 18, 2026
 
-The study now includes the completed reverse-light diagnostics through Experiment 022 and the reviewed research report. The main finding is that better evidence for one manipulated field can coexist with unacceptable alarms during legitimate operation. The whole-detector recall and F1 targets remain unmet.
+This November 18 update records the reverse-light experiments through 022. The field score detected nearly all changed reverse-light frames but raised too many alarms on legitimate ON frames. The whole-detector recall and F1 targets remained unmet.
 
-## Reports and evidence
+The committee version and defense slides are available in the [final project materials](../README.md#final-report-and-presentation).
+
+## November 18 reports and evidence
 
 - [Professor-facing draft, 11 pages](../research/reports/Paul_Mitchell_Draft.pdf)
 - [Full report, 14 pages](../research/reports/Paul_Mitchell_Full_Report.pdf) and [editable manuscript](../research/reports/Paul_Mitchell_Full_Report.md)

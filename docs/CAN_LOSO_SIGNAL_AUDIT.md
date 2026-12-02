@@ -65,7 +65,7 @@ That pattern does not prove unfamiliar IDs cause false alarms. There are no zero
 
 ## Follow-up: attack-frame coverage and GEM check
 
-A separate [coverage supplement](../runs/reports/can-loso-signal-audit-supplement-v1-20260929/summary.md) completed on 2026-09-29. It counts each prepared capture/frame and capture/window identity once, rather than multiplying observations by variants, seeds, or threshold directions. Across 40 held-out target captures, it covers 38,027,859 prepared frames and 1,188,311 overlapping windows. Capture identities can still share recorded content; these are not independent-sample counts.
+A separate coverage supplement (`runs/reports/can-loso-signal-audit-supplement-v1-20260929/summary.md`) completed on 2026-09-29. It counts each prepared capture/frame and capture/window identity once, rather than multiplying observations by variants, seeds, or threshold directions. Across 40 held-out target captures, it covers 38,027,859 prepared frames and 1,188,311 overlapping windows. Capture identities can still share recorded content; these are not independent-sample counts.
 
 Of 49,581 attack-positive windows, 25,911 contain an unfamiliar ID on an attack-labeled frame. In the other 23,670, unfamiliar IDs occur only on benign-labeled background frames. Thus whole-window unfamiliar-ID coverage cannot by itself identify which attack frames use unseen IDs.
 

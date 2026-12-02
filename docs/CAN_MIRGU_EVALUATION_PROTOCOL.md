@@ -2,7 +2,7 @@
 
 Protocol frozen 2026-09-30, before detector fitting or scoring on CAN-MIRGU. Status: implementation pending. This is a bounded exploratory study on a previously inspected source. It is not an independent-session validation or a deployment acceptance test.
 
-The machine-readable contract is [can_mirgu_timing_v1.json](../examples/can_mirgu_timing_v1.json). Capture assignments and acquired-file hashes are authoritative there. The [design evidence](../data/manifests/can-mirgu-protocol-evidence-20260930.json) records checks derived from the completed intake reports, without another raw-data scan. Current source HEAD is 6431985eb43f03727ae0ca7bfe8df2c85b8c4693, with substantial pre-existing uncommitted work; file hashes identify the actual baseline and parser more precisely than HEAD alone.
+The machine-readable contract is [can_mirgu_timing_v1.json](../examples/can_mirgu_timing_v1.json). Capture assignments and acquired-file hashes are authoritative there. The design evidence (`data/manifests/can-mirgu-protocol-evidence-20260930.json`) records checks derived from the completed intake reports, without another raw-data scan. Current source HEAD is 6431985eb43f03727ae0ca7bfe8df2c85b8c4693, with substantial pre-existing uncommitted work; file hashes identify the actual baseline and parser more precisely than HEAD alone.
 
 ## Question and reason
 

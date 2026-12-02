@@ -66,7 +66,7 @@ The expected direction is stronger short-gap evidence in original fabrication ca
 
 ## Execution outcome (2026-09-29)
 
-The fixed rule was implemented in cavlab/can_timing_baseline.py, evaluated by scripts/evaluate_road_per_id_timing.py, and tested in tests/test_can_timing_baseline.py and tests/test_road_per_id_timing_eval.py. See the [human-readable report](../runs/reports/road-per-id-timing-v1-20260929-final-v2/summary.md), [machine-readable summary](../runs/reports/road-per-id-timing-v1-20260929-final-v2/summary.json), and checksums.sha256.
+The fixed rule was implemented in cavlab/can_timing_baseline.py, evaluated by scripts/evaluate_road_per_id_timing.py, and tested in tests/test_can_timing_baseline.py and tests/test_road_per_id_timing_eval.py. See the human-readable report (`runs/reports/road-per-id-timing-v1-20260929-final-v2/summary.md`), machine-readable summary (`runs/reports/road-per-id-timing-v1-20260929-final-v2/summary.json`), and checksums.sha256.
 
 The profile used seven benign training captures and supported 106 of 106 observed IDs. A cutoff of 0.9998425 was set from 62,387 finite benign calibration windows across two captures. On 32 test captures (13,984,650 frames; 436,971 overlapping windows), the rule had 0.28% unconditional positive-window recall, 0.33% pooled clean-test FPR, and 0.35% FPR on negative windows inside attack captures. Its permissive annotated-event hit count was 24/29, but in the 22 hit events with a specific target ID, the maximum-scoring alert ID matched none of the target IDs. In 13 related original/derived masquerade pairs, original recall was higher in zero pairs, lower in 11, and tied in two; the mean original-minus-masquerade difference was -0.00011. The expected mechanism was not supported.
 

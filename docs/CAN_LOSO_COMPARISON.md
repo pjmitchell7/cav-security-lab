@@ -139,11 +139,11 @@ those families while retaining the saturated negative-window FPR. On Traverse,
 timing recall is 14.1% overall but ranges from near zero for several families
 to 70.1% for systematic attacks. Across target captures, recall and
 attack-context FPR also vary considerably within the same model. Consult the
-[family metrics](../runs/reports/can-train-test-set01-loso-v1-20260925/family_metrics.csv)
-and [per-capture metrics](../runs/reports/can-train-test-set01-loso-v1-20260925/capture_metrics.csv)
+family metrics (`runs/reports/can-train-test-set01-loso-v1-20260925/family_metrics.csv`)
+and per-capture metrics (`runs/reports/can-train-test-set01-loso-v1-20260925/capture_metrics.csv`)
 before interpreting an aggregate. The
-[paired report](../runs/reports/can-train-test-set01-loso-v1-20260925/summary.md)
-and [vehicle/model summary](../runs/reports/can-train-test-set01-loso-v1-20260925/vehicle_model_summary.csv)
+paired report (`runs/reports/can-train-test-set01-loso-v1-20260925/summary.md`)
+and vehicle/model summary (`runs/reports/can-train-test-set01-loso-v1-20260925/vehicle_model_summary.csv`)
 compare these results with saved Impala-only weights and thresholds on the same
 captures and seeds. Adding benign training vehicles improved some FPRs but
 often reduced recall; it did not consistently solve transfer.

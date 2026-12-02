@@ -45,7 +45,7 @@ The corrected values are saved in the [v2 results](ROAD_TIMING_V2_RESULTS.md) an
 
 ## Reproducibility and limits
 
-The [diagnostic report folder](../runs/reports/road-timing-mechanism-audit-20260929/summary.json) contains `audit.py`, `verify_diagnostic.py`, `verify_sources.py`, the scope recorded before frame analysis, per-ID calibration ownership, per-target interval/score distributions, raw timestamp examples, and verification records. The report keeps the previous experiment intact.
+The diagnostic report folder (`runs/reports/road-timing-mechanism-audit-20260929/summary.json`) contains `audit.py`, `verify_diagnostic.py`, `verify_sources.py`, the scope recorded before frame analysis, per-ID calibration ownership, per-target interval/score distributions, raw timestamp examples, and verification records. The report keeps the previous experiment intact.
 
 Prepared calibration/test inputs matched the prior report hashes. All 28 sampled raw source files matched preparation metadata hashes, and all 36 raw timestamp/ID examples matched their stored intervals. The 32 test capture count/decision checks and the calibration cutoff reproduction passed. These are analysis consistency checks; no new software test suite or neural experiment ran in this diagnostic pass.
 

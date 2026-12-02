@@ -54,11 +54,11 @@ This is not causal attribution. A current benign-labeled frame's interval also d
 
 Local ignored evidence is preserved separately from earlier runs:
 
-- [Frozen plan](../runs/bundles/road-attack-replay-v1-20261003/capture-plan.json).
-- [Eight-fixture receipt](../runs/reports/can-attack-replay-v1-20261003/boundary-tests-v2.json) and [log](../runs/reports/can-attack-replay-v1-20261003/boundary-tests-v2.log).
-- [Native parity](../runs/reports/can-attack-replay-v1-20261003/native-parity.json), [supervised parity](../runs/reports/can-attack-replay-v1-20261003/supervised-parity.json), and [independent acceptance](../runs/reports/can-attack-replay-v1-20261003/acceptance.json).
-- [Replay summary](../runs/replay/road-attack-supervised-v1-20261003/summary.json) and [external shutdown receipt](../runs/replay/road-attack-supervised-v1-20261003.launcher.json).
-- [Final runtime regression gate](../runs/reports/can-attack-replay-v1-20261003/regression-gate/tests.json).
+- Frozen plan (`runs/bundles/road-attack-replay-v1-20261003/capture-plan.json`).
+- Eight-fixture receipt (`runs/reports/can-attack-replay-v1-20261003/boundary-tests-v2.json`) and log (`runs/reports/can-attack-replay-v1-20261003/boundary-tests-v2.log`).
+- Native parity (`runs/reports/can-attack-replay-v1-20261003/native-parity.json`), supervised parity (`runs/reports/can-attack-replay-v1-20261003/supervised-parity.json`), and independent acceptance (`runs/reports/can-attack-replay-v1-20261003/acceptance.json`).
+- Replay summary (`runs/replay/road-attack-supervised-v1-20261003/summary.json`) and external shutdown receipt (`runs/replay/road-attack-supervised-v1-20261003.launcher.json`).
+- Final runtime regression gate (`runs/reports/can-attack-replay-v1-20261003/regression-gate/tests.json`).
 
 | Artifact | SHA-256 |
 | --- | --- |

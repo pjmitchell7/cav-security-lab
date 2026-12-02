@@ -49,7 +49,7 @@ No CAN-MIRGU frames have been downloaded or scored in this planning pass. A loca
 
 ## Implementation result
 
-Completed 2026-09-29. The [measured results](ROAD_TIMING_V2_RESULTS.md) and [checksummed report](../runs/reports/road-per-id-timing-v2-20260929-final/report.md) cover all three fixed conditions. The B/C source-aware rules exclude only ID 0xFFF while retaining row and window alignment. Exact timestamp parsing reproduced the same classification decisions as float timing. The source-aware timing rule remains weak: 0.324% positive-window recall at 0.646% pooled clean FPR, with 17 of 29 annotated events hit.
+Completed 2026-09-29. The [measured results](ROAD_TIMING_V2_RESULTS.md) and checksummed report (`runs/reports/road-per-id-timing-v2-20260929-final/report.md`) cover all three fixed conditions. The B/C source-aware rules exclude only ID 0xFFF while retaining row and window alignment. Exact timestamp parsing reproduced the same classification decisions as float timing. The source-aware timing rule remains weak: 0.324% positive-window recall at 0.646% pooled clean FPR, with 17 of 29 annotated events hit.
 
 The event-delay field now uses the earliest hit-window end minus the event's first positive-frame timestamp. Historical v1 reports and data remain unchanged. Focused unit tests cover filler exclusion, raw-to-prepared alignment, exact timestamps, and event-onset delay.
 

@@ -14,7 +14,7 @@ Captured and verified: **2026-10-03**, America/New_York; verification receipts u
 
 The other assistant's chat, “Continue CAN security research,” was idle with a completed turn before snapshotting. Its final receipt says no task-owned commands remained running. Its attack-check script, tests, report and documentation were preserved. This is evidence about that task's completion, not an exhaustive operating-system process inventory.
 
-The publication review covered 185 existing candidate files. Personal correspondence, raw data, run outputs and environments were excluded. Publication-only README/research notes reconcile dated plans and remove links to an omitted advisor email draft; source originals remain unchanged. Small aggregate result records and a sanitized [continuation evidence index](results/continuation-evidence-20261003.json) are included. Git line endings are preserved for byte-sensitive runtime hashes.
+The publication review covered 185 existing candidate files. Personal correspondence, raw data, run outputs and environments were excluded. Publication-only README/research notes reconcile dated plans and remove links to an omitted advisor email draft; source originals remain unchanged. The handoff included small aggregate result records and a sanitized continuation evidence index at `docs/results/continuation-evidence-20261003.json`. Git line endings are preserved for byte-sensitive runtime hashes.
 
 ## 2. Research identity, question and constraints
 

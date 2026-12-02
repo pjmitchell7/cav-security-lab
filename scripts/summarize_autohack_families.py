@@ -57,7 +57,7 @@ def _load_frame_labels(sidecar: Path, expected_sha256: str, frame_count: int,
     codes = np.full(frame_count, -1, dtype=np.int8)
     counts = Counter()
     code_by_family = {"Normal": 0}
-    code_by_family.update({family: index + 1 for index, family in enumerate(ATTACK_FAMILIES)})
+    code_by_family.update({family: code for code, family in enumerate(ATTACK_FAMILIES, start=1)})
     with gzip.open(sidecar, "rt", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
         expected_header = [
@@ -77,17 +77,18 @@ def _load_frame_labels(sidecar: Path, expected_sha256: str, frame_count: int,
             counts[family] += 1
             if int(binary_labels[index]) != int(code != 0):
                 raise ValueError("frame labels disagree with the prepared binary labels at row {}".format(index))
-        if len(codes) != frame_count or np.any(codes < 0):
+        if np.any(codes < 0):
             raise ValueError("test label sidecar row count differs from prepared test frames")
     return codes, counts
 
 
-def _window_family_masks(frame_codes: np.ndarray, window: int, hop: int) -> dict:
+def _window_family_masks(
+    frame_codes: np.ndarray, window: int, hop: int,
+) -> tuple[np.ndarray, dict[str, np.ndarray]]:
     window_count = max(0, (len(frame_codes) - window) // hop + 1)
     starts = np.arange(window_count, dtype=np.int64) * hop
     masks = {}
-    for family in ATTACK_FAMILIES:
-        family_code = ATTACK_FAMILIES.index(family) + 1
+    for family_code, family in enumerate(ATTACK_FAMILIES, start=1):
         prefix = np.empty(len(frame_codes) + 1, dtype=np.int64)
         prefix[0] = 0
         np.cumsum(frame_codes == family_code, dtype=np.int64, out=prefix[1:])
@@ -131,11 +132,9 @@ def _run_result(run: dict, run_dir: Path, sidecar_hash: str,
             or not np.allclose(ends_s, frame_timestamps[starts + window - 1], rtol=0, atol=1e-7)):
         raise ValueError("{} score timestamps do not match the source-frame windows".format(run_dir))
 
-    test_binary = np.zeros(len(frame_codes), dtype=np.int64)
-    test_binary[frame_codes != 0] = 1
-    prefix = np.empty(len(test_binary) + 1, dtype=np.int64)
+    prefix = np.empty(len(frame_codes) + 1, dtype=np.int64)
     prefix[0] = 0
-    np.cumsum(test_binary, dtype=np.int64, out=prefix[1:])
+    np.cumsum(frame_codes != 0, dtype=np.int64, out=prefix[1:])
     derived_labels = prefix[starts + window] > prefix[starts]
     if not np.array_equal(labels, derived_labels):
         raise ValueError("{} binary score labels do not align with the frame-label sidecar".format(run_dir))

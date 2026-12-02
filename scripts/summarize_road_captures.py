@@ -78,7 +78,8 @@ def _capture_report(study: dict, metadata: dict, data_dir: Path) -> tuple[list[d
                 or config["data_manifest_sha256"] != metadata["manifest_sha256"]):
             raise ValueError("run dataset metadata hash differs from ROAD preparation")
         names = np.asarray(scores["capture"]).astype(str)
-        if set(names.tolist()) != set(segment_rows):
+        captures = set(names.tolist())
+        if captures != set(segment_rows):
             raise ValueError("saved test captures differ from prepared ROAD test captures")
         labels = np.asarray(scores["label"], dtype=bool)
         flags = np.asarray(scores["flagged"], dtype=bool)
@@ -87,9 +88,7 @@ def _capture_report(study: dict, metadata: dict, data_dir: Path) -> tuple[list[d
             if total[key] != metrics[key]:
                 raise ValueError("capture counts do not sum to the saved aggregate metric: {}".format(key))
         normal_rows = []
-        for capture in sorted(set(names.tolist())):
-            if capture not in segment_rows:
-                raise ValueError("saved test score capture missing from ROAD metadata: {}".format(capture))
+        for capture in sorted(captures):
             mask = names == capture
             segment = segment_rows[capture]
             timing = timing_rows[capture]

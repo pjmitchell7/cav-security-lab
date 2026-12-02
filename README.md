@@ -13,6 +13,10 @@ I compared five CAN intrusion detectors for my CSCI 710 research project at Will
 
 The ID configuration had the highest mean attack-window recall on both datasets. I fitted each model on benign traffic from its own dataset and fixed the cutoff on separate benign calibration traffic before testing.
 
+![Attack-window recall versus clean-window false-positive rate for five configurations on Car Hacking and ROAD](research/reports/figures/fig01_recall_false_positives.png)
+
+*Open markers show individual seeds. Filled markers show the three-seed mean. The dashed line marks the 1% calibration target. The horizontal axis shows the false-positive rate actually measured on clean test windows.*
+
 | Dataset | Mean attack-window recall (ID) | Mean clean-window false-positive rate (ID) |
 | --- | ---: | ---: |
 | Car Hacking | 94.42% | 0.85% |
@@ -25,6 +29,10 @@ On one ROAD coolant recording, the joint-byte score flagged all 43 changed frame
 For the reverse-light score, a single cutoff had to meet recall requirements on the original ON and OFF targets and on their sustained subsets. Every cutoff that met those requirements would flag at least 76 of the 7,245 legitimate ON frames on the long clean drive. The 1% limit allowed 72. The whole-detector ROAD recall and F1 targets remained unmet.
 
 ## Reproduce the comparison
+
+![The Combined GRU takes overlapping windows from a recorded CAN log, sums feature error and weighted ID error, and raises an alarm when the score exceeds the cutoff](docs/figures/combined-gru-architecture.png)
+
+*The Combined configuration includes both categorical message IDs and timing. The cutoff comes from separate benign calibration traffic.*
 
 | Configuration | Sequence processing | CAN ID representation | Bus and per-ID timing |
 | --- | --- | --- | --- |
